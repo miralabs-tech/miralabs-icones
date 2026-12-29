@@ -76,7 +76,7 @@ bun add @miralabs-tech/icones
 | Sprites SVG | `@miralabs-tech/icones/sprite/<graisse>-<forme>.svg` | zéro JS, `<use href="…#trash"/>` |
 | Données brutes | `symbols.json`, `ir.json`, `metadata.json` | moteurs non-JS, recherche, outils de design |
 | Frameworks | `adapters/{react,vue,svelte,angular}` | ~30 lignes chacun, aucun SVG dupliqué |
-| Le m de miralabs, comme lettre | `@miralabs-tech/icones/miralabs-m.css` | U+E1B4, posé sur la ligne de base de [Mira Sans](https://github.com/miralabs-tech/mira-sans) ; police de 1,5 ko |
+| Le m de miralabs, comme lettre | `@miralabs-tech/icones/miralabs-m.css` | U+E1B4, posé sur la ligne de base de [Mira Sans](https://github.com/miralabs-tech/mira-sans) ; police de 1,7 ko |
 | Natif | [`native/`](./native/README.md) | un en-tête C99, tout langage par FFI |
 
 ```html

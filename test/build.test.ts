@@ -128,7 +128,7 @@ describe("miralabs-m", () => {
   it("la CSS porte le point de code de m.shard", () => {
     const code = JSON.parse(byPath.get("font/codepoints.json")!)["m.shard"].slice(2);
     const css = byPath.get("font/miralabs-m.css")!;
-    expect(css).toContain(`unicode-range: U+${code};`);
+    expect(css).not.toContain("unicode-range");
     expect(css).toContain(`content: "\\${code}" / "m";`);
   });
 
