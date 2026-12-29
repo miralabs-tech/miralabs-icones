@@ -4,6 +4,14 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Changed
+
+- Vue adapter: needs Vue 3.5 or later (`useId`). Svelte adapter: written with runes, needs Svelte 5.20 or later (`$props.id`).
+
+### Fixed
+
+- Vue, Svelte and Angular adapters: each instance has its own mask ids, as in the React adapter since 0.5.0. A second instance of a symbol with another weight, or one placed after a hidden one, was drawn with the wrong mask.
+
 ## [0.5.0] - 2026-12-29
 
 ### Added
