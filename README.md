@@ -2,15 +2,15 @@
 
 [![npm](https://img.shields.io/npm/v/@miralabs-tech/icones)](https://www.npmjs.com/package/@miralabs-tech/icones)
 [![CI](https://github.com/miralabs-tech/miralabs-icones/actions/workflows/ci.yml/badge.svg)](https://github.com/miralabs-tech/miralabs-icones/actions/workflows/ci.yml)
-[![icons](https://img.shields.io/badge/icons-437-purple)](https://miralabs-tech.github.io/miralabs-icones/)
+[![icons](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmiralabs-tech%2Fmiralabs-icones%2Fmain%2Fdist%2Fmetadata.json&query=%24.symbols.length&label=icons&color=purple)](https://miralabs-tech.github.io/miralabs-icones/)
 [![native](https://img.shields.io/badge/native-C99-blue)](./native/README.md)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-> 437 icons drawn by hand on a grid of 24. Each one is drawn once and comes in six weights, outline and fill, on the web and in native code.
+> Icons drawn by hand on a grid of 24. Each one is drawn once and comes in six weights, outline and fill, on the web and in native code.
 
 📖 English · [Français](./README.fr.md) · [Site](https://miralabs-tech.github.io/miralabs-icones/)
 
-<p align="center"><a href="https://miralabs-tech.github.io/miralabs-icones/"><img src="docs/preview.png" alt="The m of miralabs filled with the 437 icons of the set, a large rocket in its right arch and the names of the six weights beside it" width="100%"></a></p>
+<p align="center"><a href="https://miralabs-tech.github.io/miralabs-icones/"><img src="docs/preview.png" alt="The m of miralabs filled with every icon of the set, a large rocket in its right arch and the names of the six weights beside it" width="100%"></a></p>
 
 They are all in the m. The [site](https://miralabs-tech.github.io/miralabs-icones/) finds them by name or by French word, shows each one in every variant and gives the code to copy: SVG, React, HTML or C.
 
@@ -25,7 +25,7 @@ An icon is described once, in layers. The variants are computed when it is displ
 - **Two tones**, `mono` and `hier`. The second one fades one of the layers to 42%.
 - **The colour of the text**, always (`currentColor`).
 
-The names follow the SF convention, `object.modifier`: `square.and.arrow.up`. The 25 collections go from navigation and files to weather, clothes and game controllers. No path comes from another set.
+The names follow the SF convention, `object.modifier`: `square.and.arrow.up`. The collections go from navigation and files to weather, clothes and game controllers. No path comes from another set.
 
 ## Use it
 
