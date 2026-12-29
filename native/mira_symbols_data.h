@@ -69,7 +69,7 @@ static const MiraOp mira_ops_f_18[] = { { 1, 1.0f, 0.0f, "M12 19V5M6 11l6-6 6 6"
 static const char *const mira_tags_19[] = { "bas", "descendre", "t\303\251l\303\251charger" };
 static const MiraOp mira_ops_o_19[] = { { 1, 1.0f, 0.0f, "M12 5v14M6 13l6 6 6-6", 0, 0 } };
 static const MiraOp mira_ops_f_19[] = { { 1, 1.0f, 0.0f, "M12 5v14M6 13l6 6 6-6", 0, 0 } };
-static const char *const mira_tags_20[] = { "lien externe", "ouvrir", "sortant", "nouvelle fen\303\252tre" };
+static const char *const mira_tags_20[] = { "lien externe", "ouvrir", "sortant", "nouvelle fen\303\252tre", "haut droite" };
 static const MiraOp mira_ops_o_20[] = { { 1, 1.0f, 0.0f, "M5 19 19 5M7 5h12v12", 0, 0 } };
 static const MiraOp mira_ops_f_20[] = { { 1, 1.0f, 0.0f, "M5 19 19 5M7 5h12v12", 0, 0 } };
 static const char *const mira_tags_21[] = { "coin", "haut gauche" };
@@ -105,7 +105,7 @@ static const MiraOp mira_ops_f_30[] = { { 1, 1.0f, 0.0f, "M4 12a8 8 0 1 0 2.34-5
 static const char *const mira_tags_31[] = { "synchroniser", "sync", "boucle", "mettre \303\240 jour" };
 static const MiraOp mira_ops_o_31[] = { { 1, 1.0f, 0.0f, "M4 12a8 8 0 0 1 13.66-5.66M17.66 6.34V2.5M17.66 6.34h-3.84M20 12a8 8 0 0 1-13.66 5.66M6.34 17.66V21.5M6.34 17.66h3.84", 0, 0 } };
 static const MiraOp mira_ops_f_31[] = { { 1, 1.0f, 0.0f, "M4 12a8 8 0 0 1 13.66-5.66M17.66 6.34V2.5M17.66 6.34h-3.84M20 12a8 8 0 0 1-13.66 5.66M6.34 17.66V21.5M6.34 17.66h3.84", 0, 0 } };
-static const char *const mira_tags_32[] = { "t\303\251l\303\251charger", "enregistrer", "download", "importer" };
+static const char *const mira_tags_32[] = { "t\303\251l\303\251charger", "enregistrer", "download", "importer", "bas" };
 static const MiraOp mira_ops_o_32[] = { { 1, 1.0f, 0.0f, "M12 3.5v12M6.5 10l5.5 5.5 5.5-5.5M5 20.5h14", 0, 0 } };
 static const MiraOp mira_ops_f_32[] = { { 1, 1.0f, 0.0f, "M12 3.5v12M6.5 10l5.5 5.5 5.5-5.5M5 20.5h14", 0, 0 } };
 static const char *const mira_tags_33[] = { "t\303\251l\303\251verser", "upload", "haut de page", "premier" };
@@ -120,26 +120,26 @@ static const MiraOp mira_ops_f_35[] = { { 1, 1.0f, 0.0f, "M4 10V4h6M4 4l6 6M20 1
 static const char *const mira_tags_36[] = { "r\303\251duire", "quitter le plein \303\251cran", "minimiser" };
 static const MiraOp mira_ops_o_36[] = { { 1, 1.0f, 0.0f, "M10 4v6H4M10 10 4 4M14 20v-6h6M14 14l6 6", 0, 0 } };
 static const MiraOp mira_ops_f_36[] = { { 1, 1.0f, 0.0f, "M10 4v6H4M10 10 4 4M14 20v-6h6M14 14l6 6", 0, 0 } };
-static const char *const mira_tags_37[] = { "suivant", "continuer", "aller" };
+static const char *const mira_tags_37[] = { "suivant", "continuer", "aller", "droite" };
 static const MiraOp mira_ops_o_37[] = { { 1, 1.0f, 0.0f, "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z", 0, 0 }, { 1, 1.0f, 0.0f, "M8 12h8M13 8.5l3.5 3.5-3.5 3.5", 0, 0 } };
 static const MiraOp mira_cut_37_f0[] = { { 1, 1.0f, 0.0f, "M8 12h8M13 8.5l3.5 3.5-3.5 3.5", 0, 0 } };
 static const MiraOp mira_ops_f_37[] = { { 0, 0.0f, 0.0f, "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z", mira_cut_37_f0, 1 } };
-static const char *const mira_tags_38[] = { "retour", "pr\303\251c\303\251dent" };
+static const char *const mira_tags_38[] = { "retour", "pr\303\251c\303\251dent", "gauche" };
 static const MiraOp mira_ops_o_38[] = { { 1, 1.0f, 0.0f, "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z", 0, 0 }, { 1, 1.0f, 0.0f, "M16 12H8M11 8.5 7.5 12l3.5 3.5", 0, 0 } };
 static const MiraOp mira_cut_38_f0[] = { { 1, 1.0f, 0.0f, "M16 12H8M11 8.5 7.5 12l3.5 3.5", 0, 0 } };
 static const MiraOp mira_ops_f_38[] = { { 0, 0.0f, 0.0f, "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z", mira_cut_38_f0, 1 } };
-static const char *const mira_tags_39[] = { "envoyer", "monter", "publier" };
+static const char *const mira_tags_39[] = { "envoyer", "monter", "publier", "haut" };
 static const MiraOp mira_ops_o_39[] = { { 1, 1.0f, 0.0f, "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z", 0, 0 }, { 1, 1.0f, 0.0f, "M12 16V8M8.5 11.5 12 8l3.5 3.5", 0, 0 } };
 static const MiraOp mira_cut_39_f0[] = { { 1, 1.0f, 0.0f, "M12 16V8M8.5 11.5 12 8l3.5 3.5", 0, 0 } };
 static const MiraOp mira_ops_f_39[] = { { 0, 0.0f, 0.0f, "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z", mira_cut_39_f0, 1 } };
-static const char *const mira_tags_40[] = { "t\303\251l\303\251charger", "descendre", "recevoir" };
+static const char *const mira_tags_40[] = { "t\303\251l\303\251charger", "descendre", "recevoir", "bas" };
 static const MiraOp mira_ops_o_40[] = { { 1, 1.0f, 0.0f, "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z", 0, 0 }, { 1, 1.0f, 0.0f, "M12 8v8M8.5 12.5l3.5 3.5 3.5-3.5", 0, 0 } };
 static const MiraOp mira_cut_40_f0[] = { { 1, 1.0f, 0.0f, "M12 8v8M8.5 12.5l3.5 3.5 3.5-3.5", 0, 0 } };
 static const MiraOp mira_ops_f_40[] = { { 0, 0.0f, 0.0f, "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z", mira_cut_40_f0, 1 } };
-static const char *const mira_tags_41[] = { "fl\303\250che pleine", "suivant", "direction" };
+static const char *const mira_tags_41[] = { "fl\303\250che pleine", "suivant", "direction", "droite" };
 static const MiraOp mira_ops_o_41[] = { { 1, 1.0f, 0.0f, "M14 5l7 7-7 7v-4H3V9h11z", 0, 0 } };
 static const MiraOp mira_ops_f_41[] = { { 0, 0.0f, 0.0f, "M14 5l7 7-7 7v-4H3V9h11z", 0, 0 }, { 1, 1.0f, -1.5f, "M14 5l7 7-7 7v-4H3V9h11z", 0, 0 } };
-static const char *const mira_tags_42[] = { "fl\303\250che pleine", "retour", "direction" };
+static const char *const mira_tags_42[] = { "fl\303\250che pleine", "retour", "direction", "gauche" };
 static const MiraOp mira_ops_o_42[] = { { 1, 1.0f, 0.0f, "M10 5 3 12l7 7v-4h11V9H10z", 0, 0 } };
 static const MiraOp mira_ops_f_42[] = { { 0, 0.0f, 0.0f, "M10 5 3 12l7 7v-4h11V9H10z", 0, 0 }, { 1, 1.0f, -1.5f, "M10 5 3 12l7 7v-4h11V9H10z", 0, 0 } };
 static const char *const mira_tags_43[] = { "ajouter", "nouveau", "cr\303\251er" };
@@ -1531,7 +1531,7 @@ static const MiraSymbolRec MIRA_SYMBOLS[MIRA_SYMBOL_COUNT] = {
   { { "arrow.right", "fleches", mira_tags_17, 3, 1 }, mira_ops_o_17, 1, mira_ops_f_17, 1 },
   { { "arrow.up", "fleches", mira_tags_18, 3, 0 }, mira_ops_o_18, 1, mira_ops_f_18, 1 },
   { { "arrow.down", "fleches", mira_tags_19, 3, 0 }, mira_ops_o_19, 1, mira_ops_f_19, 1 },
-  { { "arrow.up.right", "fleches", mira_tags_20, 4, 1 }, mira_ops_o_20, 1, mira_ops_f_20, 1 },
+  { { "arrow.up.right", "fleches", mira_tags_20, 5, 1 }, mira_ops_o_20, 1, mira_ops_f_20, 1 },
   { { "arrow.up.left", "fleches", mira_tags_21, 2, 1 }, mira_ops_o_21, 1, mira_ops_f_21, 1 },
   { { "arrow.down.right", "fleches", mira_tags_22, 2, 1 }, mira_ops_o_22, 1, mira_ops_f_22, 1 },
   { { "arrow.down.left", "fleches", mira_tags_23, 2, 1 }, mira_ops_o_23, 1, mira_ops_f_23, 1 },
@@ -1543,17 +1543,17 @@ static const MiraSymbolRec MIRA_SYMBOLS[MIRA_SYMBOL_COUNT] = {
   { { "arrow.clockwise", "fleches", mira_tags_29, 4, 0 }, mira_ops_o_29, 1, mira_ops_f_29, 1 },
   { { "arrow.counterclockwise", "fleches", mira_tags_30, 4, 0 }, mira_ops_o_30, 1, mira_ops_f_30, 1 },
   { { "arrow.triangle.2.circlepath", "fleches", mira_tags_31, 4, 0 }, mira_ops_o_31, 1, mira_ops_f_31, 1 },
-  { { "arrow.down.to.line", "fleches", mira_tags_32, 4, 0 }, mira_ops_o_32, 1, mira_ops_f_32, 1 },
+  { { "arrow.down.to.line", "fleches", mira_tags_32, 5, 0 }, mira_ops_o_32, 1, mira_ops_f_32, 1 },
   { { "arrow.up.to.line", "fleches", mira_tags_33, 4, 0 }, mira_ops_o_33, 1, mira_ops_f_33, 1 },
   { { "arrow.up.and.down.and.arrow.left.and.right", "fleches", mira_tags_34, 4, 0 }, mira_ops_o_34, 1, mira_ops_f_34, 1 },
   { { "arrow.up.left.and.arrow.down.right", "fleches", mira_tags_35, 4, 1 }, mira_ops_o_35, 1, mira_ops_f_35, 1 },
   { { "arrow.down.right.and.arrow.up.left", "fleches", mira_tags_36, 3, 1 }, mira_ops_o_36, 1, mira_ops_f_36, 1 },
-  { { "arrow.right.circle", "fleches", mira_tags_37, 3, 1 }, mira_ops_o_37, 2, mira_ops_f_37, 1 },
-  { { "arrow.left.circle", "fleches", mira_tags_38, 2, 1 }, mira_ops_o_38, 2, mira_ops_f_38, 1 },
-  { { "arrow.up.circle", "fleches", mira_tags_39, 3, 0 }, mira_ops_o_39, 2, mira_ops_f_39, 1 },
-  { { "arrow.down.circle", "fleches", mira_tags_40, 3, 0 }, mira_ops_o_40, 2, mira_ops_f_40, 1 },
-  { { "arrowshape.right", "fleches", mira_tags_41, 3, 1 }, mira_ops_o_41, 1, mira_ops_f_41, 2 },
-  { { "arrowshape.left", "fleches", mira_tags_42, 3, 1 }, mira_ops_o_42, 1, mira_ops_f_42, 2 },
+  { { "arrow.right.circle", "fleches", mira_tags_37, 4, 1 }, mira_ops_o_37, 2, mira_ops_f_37, 1 },
+  { { "arrow.left.circle", "fleches", mira_tags_38, 3, 1 }, mira_ops_o_38, 2, mira_ops_f_38, 1 },
+  { { "arrow.up.circle", "fleches", mira_tags_39, 4, 0 }, mira_ops_o_39, 2, mira_ops_f_39, 1 },
+  { { "arrow.down.circle", "fleches", mira_tags_40, 4, 0 }, mira_ops_o_40, 2, mira_ops_f_40, 1 },
+  { { "arrowshape.right", "fleches", mira_tags_41, 4, 1 }, mira_ops_o_41, 1, mira_ops_f_41, 2 },
+  { { "arrowshape.left", "fleches", mira_tags_42, 4, 1 }, mira_ops_o_42, 1, mira_ops_f_42, 2 },
   { { "plus", "actions", mira_tags_43, 3, 0 }, mira_ops_o_43, 1, mira_ops_f_43, 1 },
   { { "minus", "actions", mira_tags_44, 4, 0 }, mira_ops_o_44, 1, mira_ops_f_44, 1 },
   { { "xmark", "actions", mira_tags_45, 4, 0 }, mira_ops_o_45, 1, mira_ops_f_45, 1 },
