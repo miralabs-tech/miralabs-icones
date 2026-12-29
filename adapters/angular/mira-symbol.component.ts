@@ -3,6 +3,8 @@ import { Component, ElementRef, Input, OnChanges, inject } from "@angular/core";
 import { symbolToElement } from "@miralabs-tech/icones/render";
 import type { SymbolData, SymbolOptions } from "@miralabs-tech/icones";
 
+let seq = 0;
+
 @Component({
   selector: "mira-symbol",
   standalone: true,
@@ -18,6 +20,7 @@ export class MiraSymbolComponent implements OnChanges {
   @Input() label?: string;
   @Input() mirror?: boolean;
 
+  private id = `mira-ng-${++seq}`;
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   ngOnChanges(): void {
@@ -25,6 +28,6 @@ export class MiraSymbolComponent implements OnChanges {
     el.replaceChildren();
     if (!this.symbol) return;
     const mirror = this.mirror ?? (!!this.symbol.rtl && getComputedStyle(el).direction === "rtl");
-    el.appendChild(symbolToElement(this.symbol, { weight: this.weight, shape: this.shape, tone: this.tone, size: this.size, label: this.label, mirror }));
+    el.appendChild(symbolToElement(this.symbol, { weight: this.weight, shape: this.shape, tone: this.tone, size: this.size, label: this.label, mirror, id: this.id }));
   }
 }
