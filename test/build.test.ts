@@ -1,7 +1,9 @@
 import { describe, expect, it } from "bun:test";
+import { existsSync } from "node:fs";
 import * as data from "../src/data.js";
 import * as render from "../src/render.js";
 import { generate, generateNativeHeader, codepoint } from "../scripts/build-core.js";
+import { miralabsMFont } from "../scripts/miralabs-m.js";
 
 const pkg = JSON.parse(await Bun.file("package.json").text());
 const opts = { version: pkg.version, name: pkg.name };
@@ -14,8 +16,8 @@ describe("generate() — déterminisme et forme", () => {
     expect(again).toEqual(files);
   });
 
-  it("456 fichiers", () => {
-    expect(files.length).toBe(456);
+  it("457 fichiers", () => {
+    expect(files.length).toBe(457);
   });
 
   it("chaque fichier généré == le fichier commité sous dist/, octet pour octet", async () => {
@@ -67,6 +69,71 @@ describe("mira-symbols.css", () => {
     }
     const rules = [...css.matchAll(/::before/g)];
     expect(rules.length).toBe(data.SYMBOLS.length);
+  });
+});
+
+describe("miralabs-m", () => {
+  const font = miralabsMFont(data);
+  const view = new DataView(font.buffer, font.byteOffset, font.byteLength);
+  const table = (tag: string): number => {
+    for (let i = 0; i < view.getUint16(4); i++) {
+      const record = 12 + 16 * i;
+      if (String.fromCharCode(...font.subarray(record, record + 4)) === tag) return view.getUint32(record + 8);
+    }
+    throw new Error(`table ${tag} absente`);
+  };
+
+  const onCurveBox = (): number[] => {
+    let p = table("glyf");
+    const contours = view.getInt16(p);
+    const count = view.getUint16(p + 10 + 2 * (contours - 1)) + 1;
+    p += 10 + 2 * contours;
+    p += 2 + view.getUint16(p);
+    const flags: number[] = [];
+    while (flags.length < count) {
+      const flag = font[p++]!;
+      flags.push(flag);
+      if (flag & 8) for (let n = font[p++]!; n > 0; n--) flags.push(flag);
+    }
+    const axis = (short: number, same: number): number[] => {
+      let at = 0;
+      const all = flags.map((flag) => {
+        if (flag & short) at += flag & same ? font[p++]! : -font[p++]!;
+        else if (!(flag & same)) {
+          at += view.getInt16(p);
+          p += 2;
+        }
+        return at;
+      });
+      return all.filter((_, i) => flags[i]! & 1);
+    };
+    const x = axis(2, 16), y = axis(4, 32);
+    return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)];
+  };
+
+  it("deux générations identiques, égales à dist/font/miralabs-m.ttf, octet pour octet", async () => {
+    expect(miralabsMFont(data)).toEqual(font);
+    const committed = new Uint8Array(await Bun.file("dist/font/miralabs-m.ttf").arrayBuffer());
+    expect(Buffer.from(committed).equals(font)).toBe(true);
+  });
+
+  it("le glyphe tient sur les métriques de Mira Sans", () => {
+    const hhea = table("hhea"), hmtx = table("hmtx");
+    expect(onCurveBox()).toEqual([76, -202, 972, 532]);
+    expect(view.getInt16(hhea + 4)).toBe(960);
+    expect(view.getInt16(hhea + 6)).toBe(-240);
+    expect(view.getUint16(hmtx + 4)).toBe(1048);
+  });
+
+  it("la CSS porte le point de code de m.shard", () => {
+    const code = JSON.parse(byPath.get("font/codepoints.json")!)["m.shard"].slice(2);
+    const css = byPath.get("font/miralabs-m.css")!;
+    expect(css).toContain(`unicode-range: U+${code};`);
+    expect(css).toContain(`content: "\\${code}" / "m";`);
+  });
+
+  it("les exports miralabs-m pointent sur des fichiers présents", () => {
+    for (const key of ["./miralabs-m.css", "./miralabs-m.ttf"]) expect(existsSync(pkg.exports[key])).toBe(true);
   });
 });
 

@@ -113,6 +113,12 @@ export function generate(data: DataModule, render: RenderModule, opts: GenerateO
     ...SYMBOLS.map((s, i) => `.mira-symbol-${s.name.replace(/\./g, "-")}::before { content: "\\${codepoint(i).slice(2)}"; }`),
   ].join("\n") + "\n");
 
+  const m = codepoint(SYMBOLS.findIndex((s) => s.name === "m.shard")).slice(2);
+  add("font/miralabs-m.css", [
+    `@font-face { font-family: "Miralabs M"; src: url("./miralabs-m.ttf") format("truetype"); font-weight: 1 1000; font-display: block; unicode-range: U+${m}; }`,
+    `.miralabs-m::before { font-family: "Miralabs M"; font-style: normal; content: "\\${m}"; content: "\\${m}" / "m"; }`,
+  ].join("\n") + "\n");
+
   return out;
 }
 

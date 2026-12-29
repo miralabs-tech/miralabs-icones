@@ -1,6 +1,7 @@
 node_modules/
 dist/svg/
 dist/font/*.ttf
+!dist/font/miralabs-m.ttf
 dist/font/*.woff2
 dist/font/_*/
 release/

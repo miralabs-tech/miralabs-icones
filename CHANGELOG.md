@@ -4,6 +4,10 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Added
+
+- `miralabs-m.css` and `miralabs-m.ttf`, to write the miralabs m as a letter on the baseline of Mira Sans: class `miralabs-m`, codepoint U+E1B4 (the same as in the icon font). Like `m.shard`, it is not covered by the MIT licence ([LICENSE-BRANDS](./LICENSE-BRANDS)).
+
 ### Changed
 
 - Vue adapter: needs Vue 3.5 or later (`useId`). Svelte adapter: written with runes, needs Svelte 5.20 or later (`$props.id`).

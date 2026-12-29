@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // Build de @miralabs-tech/icones.
-//   bun scripts/build.ts            → dist/ (modules transpilés, déclarations, metadata, symbols.json, ir.json, esm, sprites, css police) + native/mira_symbols_data.h
+//   bun scripts/build.ts            → dist/ (modules transpilés, déclarations, metadata, symbols.json, ir.json, esm, sprites, css police, miralabs-m.ttf) + native/mira_symbols_data.h
 //   bun scripts/build.ts --static   → + dist/svg/<graisse>/<forme>/<nom>.svg
 //   bun scripts/build.ts --font     → + dist/font/mira-symbols.{ttf,woff2} (héritage ; dépendances optionnelles)
 //   bun scripts/build.ts --check    → n'écrit rien : compare la génération à ce qui est sur le disque, sort 1 en cas d'écart
@@ -14,12 +14,14 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generate, generateNativeHeader } from "./build-core.js";
 import { NAMES_REL, namesSource, readNames, writeNames } from "./codegen.js";
+import { miralabsMFont } from "./miralabs-m.js";
 import * as data from "../src/data.js";
 import * as render from "../src/render.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url)).replace(/\\/g, "/").replace(/\/+$/, "");
 const dist = `${root}/dist`;
 const header = `${root}/native/mira_symbols_data.h`;
+const M_FONT = "font/miralabs-m.ttf";
 const args = new Set(process.argv.slice(2));
 const pkg = (await Bun.file(`${root}/package.json`).json().catch(() => ({ name: "@miralabs-tech/icones", version: "0.3.0" }))) as { name: string; version: string };
 const opts = { version: pkg.version, name: pkg.name, staticSvg: args.has("--static") };
@@ -60,6 +62,8 @@ if (args.has("--check")) {
   const files = generate(data, render, opts);
   for (const f of files) if ((await textOf(`${dist}/${f.path}`)) !== f.content) drift.push(`dist/${f.path}`);
   if ((await textOf(header)) !== generateNativeHeader(data, render, { version: pkg.version })) drift.push("native/mira_symbols_data.h");
+  const mFont = Bun.file(`${dist}/${M_FONT}`);
+  if (!(await mFont.exists()) || !Buffer.from(await mFont.arrayBuffer()).equals(miralabsMFont(data))) drift.push(`dist/${M_FONT}`);
 
   // dist/*.js and dist/*.d.ts have no in-memory generator: recompile to a throwaway directory and diff.
   const tmp = await mkdtemp(join(tmpdir(), "mira-icones-check-"));
@@ -92,6 +96,7 @@ if (args.has("--check")) {
 
   const files = generate(data, render, opts);
   for (const f of files) await Bun.write(`${dist}/${f.path}`, f.content);
+  await Bun.write(`${dist}/${M_FONT}`, miralabsMFont(data));
   await Bun.write(header, generateNativeHeader(data, render, { version: pkg.version }));
   console.log(`✓ ${files.length} fichiers → dist/ + native/mira_symbols_data.h (${data.SYMBOLS.length} symboles)`);
 

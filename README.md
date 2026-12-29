@@ -76,6 +76,7 @@ bun add @miralabs-tech/icones
 | SVG sprites | `@miralabs-tech/icones/sprite/<weight>-<shape>.svg` | zero JS, `<use href="…#trash"/>` |
 | Raw data | `symbols.json`, `ir.json`, `metadata.json` | for non-JS engines, search, design tools |
 | Frameworks | `adapters/{react,vue,svelte,angular}` | ~30 lines each, no duplicated SVG |
+| The miralabs m, as a letter | `@miralabs-tech/icones/miralabs-m.css` | U+E1B4, sits on the baseline of [Mira Sans](https://github.com/miralabs-tech/mira-sans); 1.5 kB font |
 | Native | [`native/`](./native/README.md) | single C99 header, any language through FFI |
 
 ```html
@@ -90,6 +91,18 @@ import { magnifyingglass } from "@miralabs-tech/icones";
 
 <Symbol symbol={magnifyingglass} weight="medium" tone="hier" label="Search" />
 ```
+
+A site set in [Mira Sans](https://github.com/miralabs-tech/mira-sans) can write the miralabs m as a letter, on the baseline, with one import and one class:
+
+```css
+@import "@miralabs-tech/icones/miralabs-m.css";
+```
+
+```html
+<span class="miralabs-m"></span>iralabs
+```
+
+The other way is to put `"Miralabs M"` after `"Mira Sans"` in `font-family` and write `&#xE1B4;` in the text. The letter has one weight, the SemiBold of Mira Sans.
 
 Symbols marked `rtl` (arrows, lists…) are mirrored when the document is right-to-left.
 
@@ -124,7 +137,7 @@ Each release attaches what the npm package leaves out ([release.yml](./.github/w
 | Archive | Content |
 | --- | --- |
 | `mira-icones-svg-<version>.zip` | `svg/<weight>/<shape>/<name>.svg` — 12 × 437 files |
-| `mira-icones-font-<version>.zip` | `mira-symbols.ttf`, `.woff2`, `.css`, `codepoints.json` |
+| `mira-icones-font-<version>.zip` | `mira-symbols.ttf`, `.woff2`, `.css`, `codepoints.json`, `miralabs-m.ttf`, `.css` |
 | `mira-icones-sprite-<version>.zip` | the 12 `<use>` sprites |
 | `mira-icones-metadata-<version>.zip` | `metadata.json`, `symbols.json`, `ir.json` |
 
@@ -150,4 +163,4 @@ bun test         # unit + geometry audit (~1 s)
 
 ## 📜 License
 
-Drawings, code and data: [MIT](./LICENSE). Third-party brands are never included — see [LICENSE-BRANDS](./LICENSE-BRANDS). `native/vendor/nanosvg*`: zlib.
+Drawings, code and data: [MIT](./LICENSE). Third-party brands are never included — see [LICENSE-BRANDS](./LICENSE-BRANDS). The miralabs m is the exception to the MIT licence. `native/vendor/nanosvg*`: zlib.

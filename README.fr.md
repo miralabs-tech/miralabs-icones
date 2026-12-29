@@ -76,6 +76,7 @@ bun add @miralabs-tech/icones
 | Sprites SVG | `@miralabs-tech/icones/sprite/<graisse>-<forme>.svg` | zéro JS, `<use href="…#trash"/>` |
 | Données brutes | `symbols.json`, `ir.json`, `metadata.json` | moteurs non-JS, recherche, outils de design |
 | Frameworks | `adapters/{react,vue,svelte,angular}` | ~30 lignes chacun, aucun SVG dupliqué |
+| Le m de miralabs, comme lettre | `@miralabs-tech/icones/miralabs-m.css` | U+E1B4, posé sur la ligne de base de [Mira Sans](https://github.com/miralabs-tech/mira-sans) ; police de 1,5 ko |
 | Natif | [`native/`](./native/README.md) | un en-tête C99, tout langage par FFI |
 
 ```html
@@ -90,6 +91,18 @@ import { magnifyingglass } from "@miralabs-tech/icones";
 
 <Symbol symbol={magnifyingglass} weight="medium" tone="hier" label="Rechercher" />
 ```
+
+Un site composé en [Mira Sans](https://github.com/miralabs-tech/mira-sans) peut écrire le m de miralabs comme une lettre, sur la ligne de base, avec un import et une classe :
+
+```css
+@import "@miralabs-tech/icones/miralabs-m.css";
+```
+
+```html
+<span class="miralabs-m"></span>iralabs
+```
+
+L'autre façon est de placer `"Miralabs M"` après `"Mira Sans"` dans `font-family` et d'écrire `&#xE1B4;` dans le texte. La lettre n'a qu'une graisse, le SemiBold de Mira Sans.
 
 Les symboles marqués `rtl` (flèches, listes…) sont mis en miroir quand le document est de droite à gauche.
 
@@ -124,7 +137,7 @@ Chaque release attache ce que le paquet npm laisse de côté ([release.yml](./.g
 | Archive | Contenu |
 | --- | --- |
 | `mira-icones-svg-<version>.zip` | `svg/<graisse>/<forme>/<nom>.svg` — 12 × 437 fichiers |
-| `mira-icones-font-<version>.zip` | `mira-symbols.ttf`, `.woff2`, `.css`, `codepoints.json` |
+| `mira-icones-font-<version>.zip` | `mira-symbols.ttf`, `.woff2`, `.css`, `codepoints.json`, `miralabs-m.ttf`, `.css` |
 | `mira-icones-sprite-<version>.zip` | les 12 sprites `<use>` |
 | `mira-icones-metadata-<version>.zip` | `metadata.json`, `symbols.json`, `ir.json` |
 
@@ -150,4 +163,4 @@ bun test         # tests unitaires + audit géométrique (~1 s)
 
 ## 📜 Licence
 
-Dessins, code et données : [MIT](./LICENSE). Marques de tiers : jamais incluses, voir [LICENSE-BRANDS](./LICENSE-BRANDS). `native/vendor/nanosvg*` : zlib.
+Dessins, code et données : [MIT](./LICENSE). Marques de tiers : jamais incluses, voir [LICENSE-BRANDS](./LICENSE-BRANDS). Le m de miralabs est l'exception à la licence MIT. `native/vendor/nanosvg*` : zlib.

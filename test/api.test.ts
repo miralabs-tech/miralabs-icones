@@ -7,8 +7,8 @@ const pkg = JSON.parse(await Bun.file("package.json").text());
 const exportsMap = pkg.exports as Record<string, string | Record<string, string>>;
 
 describe("exports package.json", () => {
-  it("12 sous-chemins", () => {
-    expect(Object.keys(exportsMap).length).toBe(12);
+  it("14 sous-chemins", () => {
+    expect(Object.keys(exportsMap).length).toBe(14);
   });
 
   // svg/ et les binaires de police sont des artefacts de release : les exporter promettrait des
