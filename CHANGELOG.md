@@ -11,6 +11,7 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 ### Fixed
 
 - `package.json`: `repository` is now an object, as npm expects (it was auto-corrected at publish time).
+- Size tokens read `--sui-icon-size-*` first, with `--mira-icon-size-*` as the fallback: without an explicit length, icons filled their container under a theme that only defines the new names.
 
 ## [0.4.0] - 2026-11-06
 

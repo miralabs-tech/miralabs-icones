@@ -6,7 +6,7 @@ import type { SvgNode, SymbolData, SymbolOp, SymbolOptions, SymbolSize } from ".
 import { symbolOps, WEIGHT_STROKE } from "./ir.js";
 export { symbolOps, WEIGHT_STROKE };
 
-export const SIZE_TOKENS: Record<"sm" | "md" | "lg", string> = { sm: "var(--mira-icon-size-sm)", md: "var(--mira-icon-size-md)", lg: "var(--mira-icon-size-lg)" };
+export const SIZE_TOKENS: Record<"sm" | "md" | "lg", string> = { sm: "var(--sui-icon-size-sm, var(--mira-icon-size-sm))", md: "var(--sui-icon-size-md, var(--mira-icon-size-md))", lg: "var(--sui-icon-size-lg, var(--mira-icon-size-lg))" };
 
 const R2 = (n: number) => Math.round(n * 100) / 100;
 const N = (tag: string, attrs: Record<string, string | number>, children: SvgNode[] = []): SvgNode => ({ tag, attrs, children });

@@ -79,7 +79,7 @@ bun add @miralabs-tech/icones
 | Native | [`native/`](./native/README.md) | single C99 header, any language through FFI |
 
 ```html
-<svg style="inline-size:var(--mira-icon-size-md);block-size:var(--mira-icon-size-md)">
+<svg style="inline-size:var(--sui-icon-size-md, var(--mira-icon-size-md));block-size:var(--sui-icon-size-md, var(--mira-icon-size-md))">
   <use href="/icons/sprite/semibold-fill.svg#trash"/>
 </svg>
 ```

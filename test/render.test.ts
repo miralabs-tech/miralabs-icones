@@ -62,6 +62,7 @@ describe("treeToString", () => {
 });
 
 describe("sizeStyle", () => {
+  it.each(["sm", "md", "lg"] as const)("jeton %s : --sui-* d'abord, --mira-* en repli", (s) => expect(SIZE_TOKENS[s]).toBe(`var(--sui-icon-size-${s}, var(--mira-icon-size-${s}))`));
   it("jeton par défaut (md)", () => expect(sizeStyle()).toBe(`inline-size:${SIZE_TOKENS.md};block-size:${SIZE_TOKENS.md}`));
   it("jeton sm", () => expect(sizeStyle("sm")).toBe(`inline-size:${SIZE_TOKENS.sm};block-size:${SIZE_TOKENS.sm}`));
   it("longueur CSS", () => expect(sizeStyle("24px")).toBe("inline-size:24px;block-size:24px"));

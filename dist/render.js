@@ -1,7 +1,7 @@
 import { symbolOps, WEIGHT_STROKE } from "./ir.js";
 
 export { symbolOps, WEIGHT_STROKE };
-export const SIZE_TOKENS = { sm: "var(--mira-icon-size-sm)", md: "var(--mira-icon-size-md)", lg: "var(--mira-icon-size-lg)" };
+export const SIZE_TOKENS = { sm: "var(--sui-icon-size-sm, var(--mira-icon-size-sm))", md: "var(--sui-icon-size-md, var(--mira-icon-size-md))", lg: "var(--sui-icon-size-lg, var(--mira-icon-size-lg))" };
 const R2 = (n) => Math.round(n * 100) / 100;
 const N = (tag, attrs, children = []) => ({ tag, attrs, children });
 const side = (layer) => layer === "e" || layer === "c" ? "e" : "p";
