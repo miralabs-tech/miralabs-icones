@@ -2,15 +2,15 @@
 
 [![npm](https://img.shields.io/npm/v/@miralabs-tech/icones)](https://www.npmjs.com/package/@miralabs-tech/icones)
 [![CI](https://github.com/miralabs-tech/miralabs-icones/actions/workflows/ci.yml/badge.svg)](https://github.com/miralabs-tech/miralabs-icones/actions/workflows/ci.yml)
-[![icônes](https://img.shields.io/badge/ic%C3%B4nes-437-purple)](https://miralabs-tech.github.io/miralabs-icones/)
+[![icônes](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmiralabs-tech%2Fmiralabs-icones%2Fmain%2Fdist%2Fmetadata.json&query=%24.symbols.length&label=ic%C3%B4nes&color=purple)](https://miralabs-tech.github.io/miralabs-icones/)
 [![natif](https://img.shields.io/badge/natif-C99-blue)](./native/README.fr.md)
 [![licence](https://img.shields.io/badge/licence-MIT-blue)](./LICENSE)
 
-> 437 icônes dessinées à la main sur une grille de 24. Chacune est dessinée une seule fois et existe en six graisses, en contour et pleine, sur le web et en code natif.
+> Des icônes dessinées à la main sur une grille de 24. Chacune est dessinée une seule fois et existe en six graisses, en contour et pleine, sur le web et en code natif.
 
 📖 [English](./README.md) · Français · [Site](https://miralabs-tech.github.io/miralabs-icones/)
 
-<p align="center"><a href="https://miralabs-tech.github.io/miralabs-icones/"><img src="docs/preview.png" alt="Le m de miralabs rempli des 437 icônes du jeu, une grande fusée dans son arche droite et le nom des six graisses à côté" width="100%"></a></p>
+<p align="center"><a href="https://miralabs-tech.github.io/miralabs-icones/"><img src="docs/preview.png" alt="Le m de miralabs rempli de toutes les icônes du jeu, une grande fusée dans son arche droite et le nom des six graisses à côté" width="100%"></a></p>
 
 Elles sont toutes dans le m. Le [site](https://miralabs-tech.github.io/miralabs-icones/) les trouve par leur nom ou par un mot français, montre chacune dans toutes ses variantes et donne le code à copier : SVG, React, HTML ou C.
 
@@ -25,7 +25,7 @@ Une icône est décrite une seule fois, en couches. Les variantes sont calculée
 - **Deux tons**, `mono` et `hier`. Le second atténue une des couches à 42 %.
 - **La couleur du texte**, toujours (`currentColor`).
 
-Les noms suivent la convention SF, `objet.modificateur` : `square.and.arrow.up`. Les 25 collections vont de la navigation et des fichiers à la météo, aux vêtements et aux manettes. Aucun tracé ne vient d'un autre jeu d'icônes.
+Les noms suivent la convention SF, `objet.modificateur` : `square.and.arrow.up`. Les collections vont de la navigation et des fichiers à la météo, aux vêtements et aux manettes. Aucun tracé ne vient d'un autre jeu d'icônes.
 
 ## Les utiliser
 
