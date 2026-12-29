@@ -69,6 +69,14 @@ const LOCK = "M6.5 10.5h11A1.5 1.5 0 0 1 19 12v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1
 const CAL = "M3.5 7A2.5 2.5 0 0 1 6 4.5h12A2.5 2.5 0 0 1 20.5 7v11a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18z";
 const EYES = `${circle(9.25, 9.75, 0.9)}${circle(14.75, 9.75, 0.9)}`;
 const CHECK = "M8.5 12l2.5 2.5 4.5-5";
+const CLOUD_LOW = "M6.5 20.5h9a3.5 3.5 0 0 0 .6-6.95A5.25 5.25 0 0 0 6.1 13 3.8 3.8 0 0 0 6.5 20.5z";
+const PHONE = "M6.5 3.5h3l1.5 4-2 1.5a10 10 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4.5 5.5a2 2 0 0 1 2-2z";
+const VIDEO = "M3.5 8A1.5 1.5 0 0 1 5 6.5h9A1.5 1.5 0 0 1 15.5 8v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 16zM15.5 10.5 20.5 8v8l-5-2.5z";
+const PERSON_SIDE = `${circle(10, 7.5, 4)}M2.5 20.5a7.5 7.5 0 0 1 15 0z`;
+const DASHES = Array.from({ length: 8 }, (_, i) => {
+  const at = (deg) => `${R(12 + Math.cos(deg * Math.PI / 180) * 9)} ${R(12 + Math.sin(deg * Math.PI / 180) * 9)}`;
+  return `M${at(i * 45 - 11)}A9 9 0 0 1 ${at(i * 45 + 11)}`;
+}).join("");
 const BEADS = Array.from({ length: 8 }, (_, i) => {
   const a = i * Math.PI / 4 - Math.PI / 2;
   return circle(R(12 + Math.cos(a) * 7.75), R(12 + Math.sin(a) * 7.75), 1.6);
@@ -220,8 +228,8 @@ export const SYMBOLS = [
   { name: "envelope.open", cat: "communication", tags: ["mail lu", "ouvrir", "courrier"], e: "M3.5 10 12 4l8.5 6v8.5A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5z", c: "M3.5 10.5 12 16l8.5-5.5" },
   { name: "bubble.left", cat: "communication", tags: ["message", "discussion", "chat", "commentaire", "bulle"], e: "M12 4c5 0 8.5 3 8.5 6.8S17 17.5 12 17.5c-1 0-2-.1-2.8-.4L5 19l1-3.4C4.6 14.3 3.5 12.6 3.5 10.8 3.5 7 7 4 12 4z" },
   { name: "bubble.left.and.bubble.right", cat: "communication", tags: ["conversation", "discussion", "chat", "messagerie", "discord"], e: "M6.5 5h6a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H8.5L5 16.5v-2.9A3 3 0 0 1 3.5 11V8a3 3 0 0 1 3-3z", p: "M17.5 9.5a3 3 0 0 1 3 3v3a3 3 0 0 1-1.5 2.6v2.4l-3-2.5H12a3 3 0 0 1-2.5-1.5", cut: false, fade: "p" },
-  { name: "phone", cat: "communication", tags: ["téléphone", "appeler", "appel"], p: "M6.5 3.5h3l1.5 4-2 1.5a10 10 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4.5 5.5a2 2 0 0 1 2-2z", pf: "=" },
-  { name: "video", cat: "communication", tags: ["visio", "caméra", "appel vidéo", "enregistrer"], e: "M3.5 8A1.5 1.5 0 0 1 5 6.5h9A1.5 1.5 0 0 1 15.5 8v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 16zM15.5 10.5 20.5 8v8l-5-2.5z" },
+  { name: "phone", cat: "communication", tags: ["téléphone", "appeler", "appel"], p: PHONE, pf: "=" },
+  { name: "video", cat: "communication", tags: ["visio", "caméra", "appel vidéo", "enregistrer"], e: VIDEO },
   { name: "at", cat: "communication", tags: ["arobase", "mention", "adresse e-mail"], p: "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM16 8v5.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1" },
   { name: "number", cat: "communication", tags: ["dièse", "hashtag", "canal", "numéro", "slack"], p: "M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16" },
   { name: "bell", cat: "communication", tags: ["notifications", "alerte", "cloche", "rappel"], e: BELL },
@@ -241,7 +249,7 @@ export const SYMBOLS = [
   { name: "hand.wave", cat: "gestes", tags: ["saluer", "coucou", "bonjour", "au revoir", "main"], p: "M9 15V6a1.5 1.5 0 0 1 3 0v5M12 11V4.5a1.5 1.5 0 0 1 3 0V11M15 11V6a1.5 1.5 0 0 1 3 0v6M18 12V8.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.7-2.3l-2.9-3.7a1.5 1.5 0 0 1 2.4-1.9L9 14.8M5.5 5A6 6 0 0 0 4 8.5M3 2.5A9 9 0 0 0 1.5 7" },
   { name: "person", cat: "personnes", tags: ["utilisateur", "profil", "compte", "contact", "personne"], e: PERSON },
   { name: "person.2", cat: "personnes", tags: ["groupe", "équipe", "contacts", "partagé"], e: `${circle(9, 8, 3.5)}M2.5 19.5a6.5 6.5 0 0 1 13 0z`, p: "M15.5 4.6a3.5 3.5 0 0 1 0 6.8M17.5 13.5a6 6 0 0 1 4 6", keep: true, fade: "p" },
-  { name: "person.badge.plus", cat: "personnes", tags: ["ajouter un contact", "inviter", "nouvel utilisateur"], e: `${circle(10, 7.5, 4)}M2.5 20.5a7.5 7.5 0 0 1 15 0z`, p: "M19.5 12v6M16.5 15h6", cut: false },
+  { name: "person.badge.plus", cat: "personnes", tags: ["ajouter un contact", "inviter", "nouvel utilisateur"], e: PERSON_SIDE, p: "M19.5 12v6M16.5 15h6", cut: false },
   { name: "person.crop.circle", cat: "personnes", tags: ["profil", "compte", "utilisateur", "avatar", "personne"], e: CIRCLE, p: `${circle(12, 9.5, 3)}M6.2 18.2a6.4 6.4 0 0 1 11.6 0` },
   { name: "person.crop.square", cat: "personnes", tags: ["portrait", "photo d'identité", "avatar carré"], e: SQ, p: `${circle(12, 10, 3)}M6.2 20.5a6.3 6.3 0 0 1 11.6 0` },
   { name: "person.wave.2", cat: "personnes", tags: ["présentation", "bienvenue", "saluer", "onboarding"], e: `${circle(10.5, 7.5, 4)}M3 20.5a7.5 7.5 0 0 1 15 0z`, p: "M17 8.5a4 4 0 0 1 0 5.5M19.3 6a7.5 7.5 0 0 1 0 10.5", keep: true, fade: "p" },
@@ -545,7 +553,27 @@ export const SYMBOLS = [
   { name: "checklist", cat: "texte", tags: ["liste de tâches", "à faire", "todo", "cocher", "tâches"], rtl: true, p: "M11 6h9M11 12h9M11 18h9M3.5 6 5 7.5 7.5 5M3.5 12 5 13.5 7.5 11M3.5 18 5 19.5 7.5 17" },
   { name: "clock.arrow.circlepath", cat: "temps", tags: ["historique", "récents", "restaurer", "versions", "annuler"], p: "M4 12a8 8 0 1 0 2.4-5.7L4 8.5M4 4v4.5h4.5M12 8v4l3 2" },
   { name: "paintpalette", cat: "reglages", tags: ["palette", "couleurs", "thème", "peinture", "design"], e: "M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 2-2 0-1.5-1.5-2-1.5-3.5 0-1 .8-1.5 2-1.5h2.5a3.5 3.5 0 0 0 3.5-3.5c0-3.8-3.8-6.5-8.5-6.5z", c: `${circle(8, 10.5, 1.1)}${circle(11, 7, 1.1)}${circle(15.5, 7.5, 1.1)}${circle(7.5, 15, 1.1)}` },
-  { name: "m.shard", cat: "marques", tags: ["miralabs", "miralabs.tech", "mira", "logo", "lettre m", "éclat"], f: "M4 15.5V6h4.5A4.5 4.5 0 0 1 12 7.67a4.5 4.5 0 0 1 8 2.83v5h-2v-5a2.5 2.5 0 0 0-5 0v5h-2v-5a2.5 2.5 0 0 0-2.5-2.5H6v6.22zM4 16.8l2-1.28v2.3l-2 1.28z" }
+  { name: "m.shard", cat: "marques", tags: ["miralabs", "miralabs.tech", "mira", "logo", "lettre m", "éclat"], f: "M4 15.5V6h4.5A4.5 4.5 0 0 1 12 7.67a4.5 4.5 0 0 1 8 2.83v5h-2v-5a2.5 2.5 0 0 0-5 0v5h-2v-5a2.5 2.5 0 0 0-2.5-2.5H6v6.22zM4 16.8l2-1.28v2.3l-2 1.28z" },
+  { name: "phone.down", cat: "communication", tags: ["raccrocher", "fin d'appel", "refuser", "téléphone"], p: "M12 8.5c3.6 0 6.8 1.2 9 3.4a1.5 1.5 0 0 1 .4 1.3l-.4 2a1.5 1.5 0 0 1-1.9 1.1l-2.9-.9a1.5 1.5 0 0 1-1-1.2l-.3-1.9a10 10 0 0 0-5.8 0l-.3 1.9a1.5 1.5 0 0 1-1 1.2l-2.9.9a1.5 1.5 0 0 1-1.9-1.1l-.4-2a1.5 1.5 0 0 1 .4-1.3c2.2-2.2 5.4-3.4 9-3.4z", pf: "=" },
+  { name: "phone.arrow.down.left", cat: "communication", tags: ["appel entrant", "appel reçu", "téléphone"], e: PHONE, p: "M20.5 3.5 15 9M15 5v4h4", cut: false },
+  { name: "phone.arrow.up.right", cat: "communication", tags: ["appel sortant", "appel émis", "téléphone"], e: PHONE, p: "M15 9l5.5-5.5M16.5 3.5h4v4", cut: false },
+  { name: "video.slash", cat: "communication", tags: ["caméra coupée", "sans vidéo", "visio"], e: VIDEO, p: "M4 4l16 16", keep: true },
+  { name: "cloud.sun", cat: "meteo", tags: ["éclaircies", "partiellement nuageux", "nuage et soleil", "météo"], e: CLOUD_LOW, p: "M12.49 7.28a3.25 3.25 0 1 1 5.18 3.63M15.5 2.75v-.5M21.25 8.5h.5M19.57 4.43l.35-.35M11.43 4.43l-.35-.35", cut: false, fade: "p" },
+  { name: "cloud.moon", cat: "meteo", tags: ["nuit nuageuse", "nuage et lune", "météo"], e: CLOUD_LOW, p: "M13.39 7.43A4 4 0 0 1 15.73 2.92A4 4 0 0 0 20.98 8.17A4 4 0 0 1 17.3 10.6", cut: false, fade: "p" },
+  { name: "cloud.fog", cat: "meteo", tags: ["brouillard", "brume", "météo"], e: CLOUD_HI, p: "M5.5 18.75h13M8.5 21.75h7", cut: false, fade: "p" },
+  { name: "cloud.snow", cat: "meteo", tags: ["neige", "flocons", "hiver", "météo"], e: CLOUD_HI, p: "M7.5 18.75h.01M12 18.75h.01M16.5 18.75h.01M9.75 21.75h.01M14.25 21.75h.01", cut: false, fade: "p" },
+  { name: "doc.badge.plus", cat: "fichiers", tags: ["nouveau fichier", "ajouter un document", "créer"], e: DOC, c: `${FOLD}M12 11.5v6M9 14.5h6` },
+  { name: "arrow.up.doc", cat: "fichiers", tags: ["envoyer un fichier", "importer un document", "téléverser", "upload"], e: DOC, c: `${FOLD}M12 17.5V11M9.5 13.5 12 11l2.5 2.5` },
+  { name: "folder.badge.minus", cat: "fichiers", tags: ["retirer un dossier", "supprimer un dossier"], e: FOLDER, c: "M9 14h6" },
+  { name: "person.badge.minus", cat: "personnes", tags: ["retirer un contact", "exclure", "supprimer un utilisateur"], e: PERSON_SIDE, p: "M18 15h3.5", cut: false },
+  { name: "plusminus", cat: "dev", tags: ["modifications", "différences", "diff", "plus ou moins"], p: "M12 4.5v10M7 9.5h10M7 19h10" },
+  { name: "rectangle.split.3x1", cat: "formes", tags: ["tableau", "kanban", "trois colonnes", "vue divisée"], e: rr(3, 5, 18, 14, 2.5), c: "M9 5v14M15 5v14" },
+  { name: "rectangle.split.1x2", cat: "formes", tags: ["deux rangées", "séparer", "haut et bas", "vue divisée"], e: rr(3, 5, 18, 14, 2.5), c: "M3 12h18" },
+  { name: "chevron.down.chevron.up", cat: "navigation", tags: ["tout replier", "refermer", "réduire"], p: "M8 5.5l4 4 4-4M8 18.5l4-4 4 4" },
+  { name: "piggybank", cat: "commerce", tags: ["tirelire", "épargne", "économies", "livret"], e: "M10 6.5h4.5l3.5-2v3.7c.9.7 1.6 1.6 2 2.6h1.5v4h-1.9c-.5.9-1.2 1.7-2.1 2.3V20H14v-1.5h-4V20H6.5v-2.6A6 6 0 0 1 10 6.5z", c: "M10.5 9.5H14M16.5 11.5h.01", p: "M4.5 10a2 2 0 0 1-2-2", cut: false },
+  { name: "powerplug", cat: "appareils", tags: ["prise", "brancher", "connexion", "secteur", "alimentation"], e: "M6.5 7.5h11V11a5.5 5.5 0 0 1-11 0z", p: "M9 3v4.5M15 3v4.5M12 16.5V21", cut: false },
+  { name: "progress.indicator", cat: "statut", tags: ["chargement", "en cours", "patienter", "spinner", "loader"], p: "M12 3a9 9 0 1 0 9 9" },
+  { name: "circle.dashed", cat: "formes", tags: ["vide", "inconnu", "emplacement", "pointillés"], p: DASHES }
 ];
 export const ICONS = SYMBOLS;
 export const byName = Object.fromEntries(SYMBOLS.map((s) => [s.name, s]));

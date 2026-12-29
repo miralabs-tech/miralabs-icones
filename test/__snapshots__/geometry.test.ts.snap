@@ -5243,3 +5243,243 @@ exports[`geometrie m.shard 1`] = `
   "y1": 75,
 }
 `;
+
+exports[`geometrie phone.down 1`] = `
+{
+  "cx": 0,
+  "cy": 0.5,
+  "n": 1348,
+  "x0": 7,
+  "x1": 88,
+  "y0": 31,
+  "y1": 68,
+}
+`;
+
+exports[`geometrie phone.arrow.down.left 1`] = `
+{
+  "cx": 0.5,
+  "cy": -0.5,
+  "n": 1867,
+  "x0": 15,
+  "x1": 84,
+  "y0": 11,
+  "y1": 80,
+}
+`;
+
+exports[`geometrie phone.arrow.up.right 1`] = `
+{
+  "cx": 0.5,
+  "cy": -0.5,
+  "n": 1867,
+  "x0": 15,
+  "x1": 84,
+  "y0": 11,
+  "y1": 80,
+}
+`;
+
+exports[`geometrie video.slash 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 1981,
+  "x0": 11,
+  "x1": 84,
+  "y0": 13,
+  "y1": 82,
+}
+`;
+
+exports[`geometrie cloud.sun 1`] = `
+{
+  "cx": 0.38,
+  "cy": -0.62,
+  "n": 1645,
+  "x0": 9,
+  "x1": 89,
+  "y0": 6,
+  "y1": 84,
+}
+`;
+
+exports[`geometrie cloud.moon 1`] = `
+{
+  "cx": 0,
+  "cy": -0.37,
+  "n": 1655,
+  "x0": 9,
+  "x1": 86,
+  "y0": 8,
+  "y1": 84,
+}
+`;
+
+exports[`geometrie cloud.fog 1`] = `
+{
+  "cx": 0.38,
+  "cy": 0.5,
+  "n": 1850,
+  "x0": 10,
+  "x1": 88,
+  "y0": 10,
+  "y1": 89,
+}
+`;
+
+exports[`geometrie cloud.snow 1`] = `
+{
+  "cx": 0.38,
+  "cy": 0.5,
+  "n": 1466,
+  "x0": 10,
+  "x1": 88,
+  "y0": 10,
+  "y1": 89,
+}
+`;
+
+exports[`geometrie doc.badge.plus 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 1960,
+  "x0": 17,
+  "x1": 78,
+  "y0": 9,
+  "y1": 86,
+}
+`;
+
+exports[`geometrie arrow.up.doc 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 1990,
+  "x0": 17,
+  "x1": 78,
+  "y0": 9,
+  "y1": 86,
+}
+`;
+
+exports[`geometrie folder.badge.minus 1`] = `
+{
+  "cx": 0,
+  "cy": 0.25,
+  "n": 1572,
+  "x0": 11,
+  "x1": 84,
+  "y0": 19,
+  "y1": 78,
+}
+`;
+
+exports[`geometrie person.badge.minus 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 1752,
+  "x0": 7,
+  "x1": 88,
+  "y0": 11,
+  "y1": 84,
+}
+`;
+
+exports[`geometrie plusminus 1`] = `
+{
+  "cx": 0,
+  "cy": -0.25,
+  "n": 780,
+  "x0": 25,
+  "x1": 70,
+  "y0": 15,
+  "y1": 78,
+}
+`;
+
+exports[`geometrie rectangle.split.3x1 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 2072,
+  "x0": 9,
+  "x1": 86,
+  "y0": 17,
+  "y1": 78,
+}
+`;
+
+exports[`geometrie rectangle.split.1x2 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 1868,
+  "x0": 9,
+  "x1": 86,
+  "y0": 17,
+  "y1": 78,
+}
+`;
+
+exports[`geometrie chevron.down.chevron.up 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 636,
+  "x0": 29,
+  "x1": 66,
+  "y0": 19,
+  "y1": 76,
+}
+`;
+
+exports[`geometrie piggybank 1`] = `
+{
+  "cx": 0,
+  "cy": 0.25,
+  "n": 1738,
+  "x0": 7,
+  "x1": 88,
+  "y0": 15,
+  "y1": 82,
+}
+`;
+
+exports[`geometrie powerplug 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 1201,
+  "x0": 23,
+  "x1": 72,
+  "y0": 9,
+  "y1": 86,
+}
+`;
+
+exports[`geometrie progress.indicator 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 1168,
+  "x0": 9,
+  "x1": 86,
+  "y0": 9,
+  "y1": 86,
+}
+`;
+
+exports[`geometrie circle.dashed 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 1017,
+  "x0": 9,
+  "x1": 86,
+  "y0": 9,
+  "y1": 86,
+}
+`;
