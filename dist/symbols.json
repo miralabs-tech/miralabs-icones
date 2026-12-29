@@ -623,7 +623,8 @@
         "lien externe",
         "ouvrir",
         "sortant",
-        "nouvelle fenêtre"
+        "nouvelle fenêtre",
+        "haut droite"
       ],
       "rtl": true,
       "layers": [
@@ -855,7 +856,8 @@
         "télécharger",
         "enregistrer",
         "download",
-        "importer"
+        "importer",
+        "bas"
       ],
       "rtl": false,
       "layers": [
@@ -953,7 +955,8 @@
       "tags": [
         "suivant",
         "continuer",
-        "aller"
+        "aller",
+        "droite"
       ],
       "rtl": true,
       "layers": [
@@ -973,7 +976,8 @@
       "collection": "fleches",
       "tags": [
         "retour",
-        "précédent"
+        "précédent",
+        "gauche"
       ],
       "rtl": true,
       "layers": [
@@ -994,7 +998,8 @@
       "tags": [
         "envoyer",
         "monter",
-        "publier"
+        "publier",
+        "haut"
       ],
       "rtl": false,
       "layers": [
@@ -1015,7 +1020,8 @@
       "tags": [
         "télécharger",
         "descendre",
-        "recevoir"
+        "recevoir",
+        "bas"
       ],
       "rtl": false,
       "layers": [
@@ -1036,7 +1042,8 @@
       "tags": [
         "flèche pleine",
         "suivant",
-        "direction"
+        "direction",
+        "droite"
       ],
       "rtl": true,
       "layers": [
@@ -1057,7 +1064,8 @@
       "tags": [
         "flèche pleine",
         "retour",
-        "direction"
+        "direction",
+        "gauche"
       ],
       "rtl": true,
       "layers": [

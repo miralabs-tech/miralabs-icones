@@ -4,6 +4,10 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Fixed
+
+- Tags: eight arrows (`arrow.up.right`, `arrow.down.to.line`, `arrow.{up,down,left,right}.circle`, `arrowshape.{left,right}`) now carry their direction in French, so a search for « flèche haut » or « flèche gauche » finds them.
+
 ## [0.6.0] - 2026-12-29
 
 ### Added
