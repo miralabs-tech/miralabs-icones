@@ -4,6 +4,8 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-29
+
 ### Added
 
 - `m.shard`, the miralabs.tech « m » with its detached shard, drawn from its construction grid. It is the only logo in the set: fixed filled shape, not covered by the MIT licence ([LICENSE-BRANDS](./LICENSE-BRANDS)).
@@ -17,6 +19,8 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 - `package.json`: `repository` is now an object, as npm expects (it was auto-corrected at publish time).
 - Size tokens read `--sui-icon-size-*` first, with `--mira-icon-size-*` as the fallback: without an explicit length, icons filled their container under a theme that only defines the new names.
 - React adapter: each instance has its own mask ids (`useId`, React 18 or later). Two instances of a symbol shared them, so a second one with another weight, or one placed after a hidden one, was drawn with the wrong mask.
+
+The set grows from 436 to 437 symbols; existing names and codepoints are unchanged.
 
 ## [0.4.0] - 2026-11-06
 
@@ -41,6 +45,7 @@ The set grows from 359 to 436 symbols and from 22 to 25 collections; existing na
 
 - First public release under the `@miralabs-tech` scope: layered source on a 24 grid, six weights, outline and fill, mono and hierarchical tones; web renderer, `<mira-symbol>` web component, sprites, font, JSON data, framework adapters and the C99 native engine.
 
-[Unreleased]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/miralabs-tech/miralabs-icones/releases/tag/v0.3.0
