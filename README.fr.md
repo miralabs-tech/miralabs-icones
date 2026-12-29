@@ -4,7 +4,7 @@
 [![downloads](https://img.shields.io/npm/dw/@miralabs-tech/icones.svg)](https://www.npmjs.com/package/@miralabs-tech/icones)
 [![CI](https://github.com/miralabs-tech/miralabs-icones/actions/workflows/ci.yml/badge.svg)](https://github.com/miralabs-tech/miralabs-icones/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/miralabs-tech/miralabs-icones?color=blue)](https://github.com/miralabs-tech/miralabs-icones/releases)
-[![symboles](https://img.shields.io/badge/symboles-437-purple)](https://miralabs-tech.github.io/miralabs-icones/docs/)
+[![symboles](https://img.shields.io/badge/symboles-437-purple)](https://miralabs-tech.github.io/miralabs-icones/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-types%20inclus-blue.svg)](https://www.typescriptlang.org/)
 [![natif](https://img.shields.io/badge/natif-C99-green)](./native/README.md)
 [![licence](https://img.shields.io/badge/licence-MIT-blue)](./LICENSE)
@@ -13,7 +13,7 @@
 
 📖 [English](./README.md) · Français
 
-[Explorateur](https://miralabs-tech.github.io/miralabs-icones/docs/) · [Démarrage](#-démarrage) · [Collections](#-collections) · [Natif](./native/README.md) · [Changelog](./CHANGELOG.md) · [Contribuer](./CONTRIBUTING.md)
+[Explorateur](https://miralabs-tech.github.io/miralabs-icones/) · [Démarrage](#-démarrage) · [Collections](#-collections) · [Natif](./native/README.md) · [Changelog](./CHANGELOG.md) · [Contribuer](./CONTRIBUTING.md)
 
 <p align="center"><img src="docs/preview.png" alt="Un échantillon des symboles Miralabs Icônes, en contour et en plein" width="100%"></p>
 
@@ -126,7 +126,7 @@ Les symboles marqués `rtl` (flèches, listes…) sont mis en miroir quand le do
 | Temps & agenda | 8 | Évocations de marques | 16 |
 | Développement | 22 | | |
 
-Recherche par nom ou par étiquette française dans l'[explorateur](https://miralabs-tech.github.io/miralabs-icones/docs/).
+Recherche par nom ou par étiquette française dans l'[explorateur](https://miralabs-tech.github.io/miralabs-icones/).
 
 ---
 
