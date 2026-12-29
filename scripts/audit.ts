@@ -1,156 +1,264 @@
-/** Measures the defects of the drawings on the 24 grid: bun scripts/audit.ts [name…]. Exits 1 when one is found. */
+/**
+ * Measures the laws of the drawings (CONTRIBUTING.md) on the 24 grid: bun scripts/audit.ts [--fix] [name…]
+ * Exits 1 on a defect. --fix first moves the line ends it can in src/data.ts and lists the others "by hand".
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { Resvg } from "@resvg/resvg-js";
 import svgpath from "svgpath";
 import { SYMBOLS } from "../src/data.js";
 import { symbolToString, WEIGHT_STROKE } from "../src/render.js";
-import type { SymbolSource } from "../src/types.js";
-import { Resvg } from "@resvg/resvg-js";
+import type { SymbolShape, SymbolSource, SymbolWeight } from "../src/types.js";
 
 type Point = readonly [number, number];
 interface Line {
-  readonly layer: "p" | "e" | "c";
+  /** The subpath as written in the layer, from its M to the next one. */
+  readonly text: string;
   readonly points: readonly Point[];
   readonly closed: boolean;
 }
-
+interface End {
+  readonly line: Line;
+  readonly side: "start" | "end";
+  readonly target: Point | undefined;
+}
 export interface Defect {
   readonly symbol: string;
   readonly kind: "sticks out" | "falls short" | "nearly touches" | "clogs" | "margin";
   readonly at: string;
   readonly size: number;
+  readonly end?: End;
 }
 
-const STEP = 0.05;
+/** Symbols that cannot hold a law without losing their drawing: name → reason. */
+export const ACCEPTED: Readonly<Record<string, string>> = {};
+
 const STROKE = WEIGHT_STROKE.regular;
+const LANDED = 0.08, CLEAR = STROKE + 0.5, CROSSED = 1.25;
+const MIN_WHITE = 0.4;
+const [LOW, HIGH] = [1.75, 22.25];
+
 const round = (n: number) => Math.round(n * 100) / 100;
 const far = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const between = (a: Point, b: Point, t: number): Point => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const length = (points: readonly Point[]) => points.slice(1).reduce((sum, p, i) => sum + far(points[i]!, p), 0);
 
-function flatten(layer: Line["layer"], d: string): Line[] {
-  const lines: Line[] = [];
-  let points: Point[] = [];
-  let closed = false;
-  const end = () => {
-    if (points.length > 1) lines.push({ layer, points, closed });
-    points = [];
-    closed = false;
-  };
-  const straight = (a: Point, b: Point) => {
-    const n = Math.max(1, Math.ceil(far(a, b) / STEP));
-    for (let i = 1; i <= n; i++) points.push([a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n]);
-  };
+function linesOf(d: string): Line[] {
+  const texts = d.match(/[Mm][^Mm]*/g) ?? [];
+  const lines: { text: string; points: Point[]; closed: boolean }[] = [];
   svgpath(d).abs().unshort().unarc().iterate((s, _i, x, y) => {
     const v = s.slice(1) as number[];
-    const from: Point = [x, y];
-    if (s[0] === "M") {
-      end();
-      points = [[v[0]!, v[1]!]];
-    } else if (s[0] === "Z") {
-      straight(points.at(-1)!, points[0]!);
-      closed = true;
-      const first = points[0]!;
-      end();
-      points = [first];
-    } else if (s[0] === "H") straight(from, [v[0]!, y]);
-    else if (s[0] === "V") straight(from, [x, v[0]!]);
-    else if (s[0] === "L") straight(from, [v[0]!, v[1]!]);
+    if (s[0] === "M") return void lines.push({ text: texts[lines.length]!, points: [[v[0]!, v[1]!]], closed: false });
+    const { points } = lines.at(-1)!;
+    if (s[0] === "Z") {
+      lines.at(-1)!.closed = true;
+      points.push(points[0]!);
+    } else if (s[0] === "H") points.push([v[0]!, y]);
+    else if (s[0] === "V") points.push([x, v[0]!]);
+    else if (s[0] === "L") points.push([v[0]!, v[1]!]);
     else {
-      const [a, b, c, e, f, g] = (s[0] === "Q" ? [x + (2 / 3) * (v[0]! - x), y + (2 / 3) * (v[1]! - y), v[2]! + (2 / 3) * (v[0]! - v[2]!), v[3]! + (2 / 3) * (v[1]! - v[3]!), v[2]!, v[3]!] : v) as [number, number, number, number, number, number];
-      const n = Math.max(4, Math.ceil((far(from, [a, b]) + far([a, b], [c, e]) + far([c, e], [f, g])) / STEP));
+      const from: Point = [x, y], to: Point = [v.at(-2)!, v.at(-1)!], a: Point = [v[0]!, v[1]!];
+      const b: Point = s[0] === "Q" ? a : [v[2]!, v[3]!];
+      const n = Math.max(4, Math.ceil((far(from, a) + far(a, b) + far(b, to)) / 0.1));
       for (let i = 1; i <= n; i++) {
-        const t = i / n, u = 1 - t;
-        points.push([u * u * u * x + 3 * u * u * t * a + 3 * u * t * t * c + t * t * t * f, u * u * u * y + 3 * u * u * t * b + 3 * u * t * t * e + t * t * t * g]);
+        const t = i / n, ab = between(a, b, t);
+        const [p, q] = s[0] === "Q" ? [between(from, a, t), between(a, to, t)] : [between(between(from, a, t), ab, t), between(ab, between(b, to, t), t)];
+        points.push(between(p, q, t));
       }
     }
   });
-  end();
   return lines;
 }
 
-const length = (points: readonly Point[]) => points.slice(1).reduce((sum, p, i) => sum + far(points[i]!, p), 0);
+function nearest(points: readonly Point[], p: Point): { gap: number; at: Point } {
+  let best = { gap: Infinity, at: p };
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1]!, b = points[i]!, size = far(a, b) ** 2;
+    const t = size ? Math.min(1, Math.max(0, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / size)) : 0;
+    const at = between(a, b, t), gap = far(p, at);
+    if (gap < best.gap) best = { gap, at };
+  }
+  return best;
+}
 
-/** An end is judged against every other line, and against its own line past its first two units. */
-function ends(symbol: SymbolSource, lines: readonly Line[]): Defect[] {
+/** Follows a line from its tip for as long as it comes closer to the other one: where they meet, and after which length. */
+function meeting(points: readonly Point[], other: readonly Point[], gap: number): { after: number; at: Point } | undefined {
+  let gone = 0;
+  for (let i = 1; i < points.length; i++) {
+    const size = far(points[i - 1]!, points[i]!), n = Math.ceil(size / 0.05);
+    for (let k = 1; k <= n; k++) {
+      const near = nearest(other, between(points[i - 1]!, points[i]!, k / n));
+      if (near.gap < 0.04) return { after: gone + (size * k) / n, at: near.at };
+      if (near.gap > gap + 0.25) return undefined;
+    }
+    gone += size;
+  }
+  return undefined;
+}
+
+/** Where a tip that falls short should land: straight ahead within 1.5, else on the nearest point. */
+function landing(points: readonly Point[], other: readonly Point[]): Point {
+  const tip = points[0]!, back = points.find((p) => far(p, tip) > 0.05)!, size = far(tip, back);
+  for (let step = 0.01; step <= 1.5; step += 0.01) {
+    const ahead = between(back, tip, 1 + step / size), near = nearest(other, ahead);
+    if (near.gap < 0.006) return ahead;
+  }
+  return nearest(other, tip).at;
+}
+
+/** Law 1: an end lands on the line it aims at, crosses it on purpose, or stays clear of it. */
+function ends(symbol: string, lines: readonly Line[]): Defect[] {
+  const long = lines.filter((l) => length(l.points) >= 0.5);
   const found: Defect[] = [];
-  for (const line of lines) {
-    if (line.closed || length(line.points) < 0.5) continue;
-    for (const points of [line.points, [...line.points].reverse()]) {
-      const tip = points[0]!;
-      let gone = 0;
-      const own = points.filter((p, i) => (gone += i ? far(points[i - 1]!, p) : 0) > 2.5);
-      const others = [...lines.filter((l) => l !== line && length(l.points) >= 0.5).map((l) => l.points), own].filter((l) => l.length > 1);
-      const gap = Math.min(...others.map((l) => Math.min(...l.map((p) => far(p, tip)))));
-      if (gap <= 0.08 || gap >= STROKE + 0.5) continue;
-      gone = 0;
-      let crossing: number | undefined;
-      for (let i = 0; i < points.length && gone <= 1.6; i++) {
-        if (i) gone += far(points[i - 1]!, points[i]!);
-        if (others.some((l) => l.some((p) => far(p, points[i]!) < STEP * 0.75))) {
-          crossing = gone;
-          break;
-        }
-      }
-      const at = `${round(tip[0])} ${round(tip[1])}`;
-      if (crossing !== undefined && crossing > 0.1 && crossing < 1.25) found.push({ symbol: symbol.name, kind: "sticks out", at, size: round(crossing) });
-      else if (crossing === undefined && gap < STROKE) found.push({ symbol: symbol.name, kind: "falls short", at, size: round(gap) });
-      else if (crossing === undefined) found.push({ symbol: symbol.name, kind: "nearly touches", at, size: round(gap - STROKE) });
+  for (const line of long.filter((l) => !l.closed)) {
+    for (const side of ["start", "end"] as const) {
+      const points = side === "start" ? line.points : [...line.points].reverse();
+      const tip = points[0]!, left = points.findIndex((p) => far(p, tip) >= CLEAR);
+      const others = [...long.filter((l) => l !== line).map((l) => l.points), left < 0 ? [] : points.slice(left)];
+      const near = others.map((other) => ({ other, gap: nearest(other, tip).gap }));
+      if (near.some(({ gap }) => gap <= LANDED)) continue;
+      const bad = near.filter(({ gap }) => gap < CLEAR).map(({ other, gap }) => ({ other, gap, met: meeting(points, other, gap) })).filter(({ met }) => !met || met.after < CROSSED);
+      const worst = bad.sort((a, b) => a.gap - b.gap)[0];
+      if (!worst) continue;
+      const { other, gap, met } = worst, at = tip.map(round).join(" ");
+      if (met) found.push({ symbol, kind: "sticks out", at, size: round(met.after), end: { line, side, target: met.at } });
+      else if (gap < STROKE) found.push({ symbol, kind: "falls short", at, size: round(gap), end: { line, side, target: landing(points, other) } });
+      else found.push({ symbol, kind: "nearly touches", at, size: round(gap - STROKE) });
     }
   }
   return found;
 }
 
-const SCALE = 16;
-/** The white areas closed in by the ink: their number, and the area of the smallest in square units. */
-function whites(symbol: SymbolSource, weight: "thin" | "regular" | "bold", shape: "outline" | "fill") {
-  const size = 24 * SCALE;
-  const image = new Resvg(symbolToString(symbol, { weight, shape, size: `${size}px` }).replaceAll("currentColor", "#000"), { font: { loadSystemFonts: false }, fitTo: { mode: "width", value: size } }).render();
-  const { pixels, width, height } = image;
-  const seen = new Uint8Array(width * height);
-  const areas: number[] = [];
-  let edge = 0;
-  for (let start = 0; start < seen.length; start++) {
-    if (seen[start] || pixels[start * 4 + 3]! > 127) continue;
-    const stack = [start];
-    seen[start] = 1;
-    let area = 0, open = false;
-    while (stack.length) {
-      const i = stack.pop()!;
-      const x = i % width, y = (i / width) | 0;
-      area++;
-      if (!x || !y || x === width - 1 || y === height - 1) open = true;
-      for (const j of [x ? i - 1 : -1, x < width - 1 ? i + 1 : -1, i - width, i + width]) {
-        if (j < 0 || j >= seen.length || seen[j] || pixels[j * 4 + 3]! > 127) continue;
-        seen[j] = 1;
-        stack.push(j);
-      }
-    }
-    if (open) edge++;
-    else areas.push(area / SCALE ** 2);
-  }
-  return { areas, edge };
+const SCALE = 16, SIZE = 24 * SCALE;
+/** The ink of a variant, one byte a pixel. */
+function ink(symbol: SymbolSource, weight: SymbolWeight, shape: SymbolShape): Uint8Array {
+  const svg = symbolToString(symbol, { weight, shape, size: `${SIZE}px` }).replaceAll("currentColor", "#000");
+  const { pixels } = new Resvg(svg, { font: { loadSystemFonts: false }, fitTo: { mode: "width", value: SIZE } }).render();
+  const image = new Uint8Array(SIZE * SIZE);
+  for (let i = 0; i < image.length; i++) image[i] = pixels[i * 4 + 3]! > 127 ? 1 : 0;
+  return image;
 }
+
+/** The white areas closed in by the ink, each as the list of its pixels. */
+function whites(image: Uint8Array): number[][] {
+  const seen = image.slice(), closed: number[][] = [];
+  for (let start = 0; start < seen.length; start++) {
+    if (seen[start]) continue;
+    const area = [start];
+    let open = false;
+    seen[start] = 1;
+    for (let k = 0; k < area.length; k++) {
+      const i = area[k]!, x = i % SIZE;
+      if (!x || x === SIZE - 1 || i < SIZE || i >= seen.length - SIZE) open = true;
+      for (const j of [i - 1, i + 1, i - SIZE, i + SIZE]) if (seen[j] === 0) area.push(j), (seen[j] = 1);
+    }
+    if (!open) closed.push(area);
+  }
+  return closed;
+}
+
+function middle(area: readonly number[]): string {
+  const mean = (of: (i: number) => number) => (area.reduce((sum, i) => sum + of(i), 0) / area.length / SCALE).toFixed(1);
+  return `${mean((i) => i % SIZE)} ${mean((i) => Math.floor(i / SIZE))}`;
+}
+
+/** Law 2: a white closed in Thin is still there in Bold, and none is a pinhole in Regular. */
+function clogs(symbol: SymbolSource): Defect[] {
+  const bold = ink(symbol, "bold", "outline");
+  const defect = (variant: string, area: readonly number[]): Defect => ({ symbol: symbol.name, kind: "clogs", at: `${middle(area)} ${variant}`, size: round(area.length / SCALE ** 2) });
+  const lost = whites(ink(symbol, "thin", "outline")).filter((area) => area.every((i) => bold[i])).map((area) => defect("bold outline", area));
+  const pinholes = (["outline", "fill"] as const).flatMap((shape) =>
+    whites(ink(symbol, "regular", shape)).filter((area) => area.length < MIN_WHITE * SCALE ** 2).map((area) => defect(`regular ${shape}`, area)));
+  return [...lost, ...pinholes];
+}
+
+/** Law 3: the centre lines keep the margins. */
+function margins(symbol: string, lines: readonly Line[]): Defect[] {
+  return (["x", "y"] as const).flatMap((axis, k) => {
+    const all = lines.flatMap((l) => l.points.map((p) => p[k]!));
+    const over = Math.max(LOW - Math.min(...all), Math.max(...all) - HIGH);
+    return over > 0.01 ? [{ symbol, kind: "margin" as const, at: axis, size: round(over) }] : [];
+  });
+}
+
+const strokes = (symbol: SymbolSource) => [symbol.e, symbol.c, symbol.p].flatMap((d) => (d ? linesOf(d) : []));
 
 export function audit(symbol: SymbolSource): Defect[] {
-  const lines = (["e", "c", "p"] as const).flatMap((layer) => (symbol[layer] ? flatten(layer, symbol[layer]) : []));
-  const found = ends(symbol, lines);
-  const [xs, ys] = [0, 1].map((k) => lines.flatMap((l) => l.points.map((p) => p[k]!)));
-  for (const [axis, all] of [["x", xs!], ["y", ys!]] as const) {
-    if (!all.length) continue;
-    const over = Math.max(1.75 - Math.min(...all), Math.max(...all) - 22.25);
-    if (over > 0.01) found.push({ symbol: symbol.name, kind: "margin", at: axis, size: round(over) });
+  const lines = strokes(symbol);
+  return [...ends(symbol.name, lines), ...clogs(symbol), ...margins(symbol.name, lines)];
+}
+
+const DATA = new URL("../src/data.ts", import.meta.url);
+const ARITY: Readonly<Record<string, number>> = { m: 2, l: 2, h: 1, v: 1, c: 6, s: 4, q: 4, a: 7 };
+
+/** The subpath with one end moved and nothing else, by its numbers only; undefined when its commands cannot say it. */
+function moved(text: string, side: End["side"], to: Point): string | undefined {
+  const numbers = [...text.matchAll(/([a-z])|-?(?:\d*\.\d+|\d+)/gi)].reduce<{ command: string; value: number; index: number; size: number }[]>((all, m) => {
+    const command = m[1] ?? all.at(-1)!.command;
+    return [...all, { command, value: m[1] ? NaN : Number(m[0]), index: m.index, size: m[0].length }];
+  }, []).filter((n) => !Number.isNaN(n.value));
+  const line = linesOf(text)[0]!, tip = side === "start" ? line.points[0]! : line.points.at(-1)!;
+  const by = [to[0] - tip[0], to[1] - tip[1]] as const;
+  const edits = new Map<number, number>();
+  const shift = (at: number, amount: number) => edits.set(at, numbers[at]!.value + amount);
+
+  const at = side === "start" ? 2 : numbers.length - ARITY[numbers.at(-1)!.command.toLowerCase()]!;
+  const { command } = numbers[at]!, name = command.toLowerCase(), arity = ARITY[name]!;
+  if ((name === "h" && Math.abs(by[1]) > 0.005) || (name === "v" && Math.abs(by[0]) > 0.005)) return undefined;
+  const sign = side === "start" ? -1 : 1;
+  if (side === "start") shift(0, by[0]), shift(1, by[1]);
+  if (side === "end" || command === name) {
+    if (name === "h") shift(at, sign * by[0]);
+    else if (name === "v") shift(at, sign * by[1]);
+    else {
+      const first = side === "start" && name !== "a" ? 0 : name === "c" || name === "s" ? arity - 4 : arity - 2;
+      for (let k = first; k < arity; k++) shift(at + k, sign * by[(arity - k) % 2]!);
+    }
   }
-  for (const shape of ["outline", "fill"] as const) {
-    const [thin, bold] = [whites(symbol, "thin", shape), whites(symbol, "bold", shape)];
-    const lost = thin.areas.length - bold.areas.length;
-    const tiny = whites(symbol, "regular", shape).areas.filter((a) => a < 0.4);
-    if (lost > 0) found.push({ symbol: symbol.name, kind: "clogs", at: `${shape}, bold`, size: lost });
-    if (tiny.length) found.push({ symbol: symbol.name, kind: "clogs", at: `${shape}, regular`, size: tiny.length });
+  return [...edits].sort(([a], [b]) => b - a).reduce((out, [k, value]) => {
+    const { index, size } = numbers[k]!, before = out.slice(0, index), after = out.slice(index + size), shown = `${round(value)}`;
+    return `${before}${/[\d.]$/.test(before) && !shown.startsWith("-") ? " " : ""}${shown}${after.startsWith(".") ? " " : ""}${after}`;
+  }, text);
+}
+
+/** Replaces a subpath on the line of its symbol, else in the one constant that holds it. */
+function replaced(source: string, name: string, from: string, to: string): string | undefined {
+  const whole = new RegExp(`${from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=[M"\`$])`, "g");
+  const start = source.indexOf(`{ name: "${name}"`), end = source.indexOf("\n", start), own = source.slice(start, end);
+  if (own.match(whole)) return source.slice(0, start) + own.replace(whole, () => to) + source.slice(end);
+  return source.match(whole)?.length === 1 ? source.replace(whole, () => to) : undefined;
+}
+
+const LAYERS = ["p", "e", "c", "pf"] as const;
+const patched = (symbol: SymbolSource, from: string, to: string): SymbolSource =>
+  LAYERS.reduce((s, layer) => (s[layer]?.includes(from) ? { ...s, [layer]: s[layer]!.replaceAll(from, to) } : s), symbol);
+
+function fix(symbols: readonly SymbolSource[]): void {
+  let source = readFileSync(DATA, "utf8");
+  const edits: [string, string][] = [];
+  for (const drawn of symbols) {
+    let symbol = edits.reduce((s, [from, to]) => patched(s, from, to), drawn);
+    const judge = (s: SymbolSource) => ends(s.name, strokes(s));
+    for (const defect of judge(symbol)) {
+      const { text } = defect.end?.line ?? {}, to = defect.end?.target;
+      const now = text && edits.reduce((t, [from, into]) => (t === from ? into : t), text);
+      const better = now && to && moved(now, defect.end!.side, to);
+      const next = better && replaced(source, symbol.name, now, better), after = better && patched(symbol, now, better);
+      const done = next && after && judge(after).length < judge(symbol).length;
+      if (done) (source = next), (symbol = after), edits.push([now, better]);
+      console.log(`${defect.symbol.padEnd(34)} ${defect.kind.padEnd(15)} ${defect.at.padEnd(14)} ${done ? `${now} → ${better}` : "by hand"}`);
+    }
   }
-  return found;
+  writeFileSync(DATA, source);
 }
 
 if (import.meta.main) {
-  const names = process.argv.slice(2);
-  const all = SYMBOLS.filter((s) => !names.length || names.includes(s.name)).flatMap(audit);
-  for (const d of all) console.log(`${d.symbol.padEnd(34)} ${d.kind.padEnd(15)} ${d.at.padEnd(18)} ${d.size}`);
-  console.log(`${all.length} defects in ${new Set(all.map((d) => d.symbol)).size} symbols`);
-  process.exit(all.length ? 1 : 0);
+  const names = process.argv.slice(2).filter((a) => a !== "--fix");
+  const symbols = SYMBOLS.filter((s) => (names.length ? names.includes(s.name) : true));
+  if (process.argv.includes("--fix")) fix(symbols.filter((s) => !ACCEPTED[s.name]));
+  else {
+    const all = symbols.flatMap(audit), open = all.filter((d) => !ACCEPTED[d.symbol]);
+    for (const d of all) console.log(`${d.symbol.padEnd(34)} ${d.kind.padEnd(15)} ${d.at.padEnd(26)} ${`${d.size}`.padEnd(6)} ${ACCEPTED[d.symbol] ? `accepted: ${ACCEPTED[d.symbol]}` : ""}`.trimEnd());
+    console.log(`${open.length} defects in ${new Set(open.map((d) => d.symbol)).size} symbols, ${all.length - open.length} accepted`);
+    process.exit(open.length ? 1 : 0);
+  }
 }
