@@ -7,6 +7,7 @@ Made with [standarui](https://github.com/miralabs-tech/standarui) and [bun](http
 ```sh
 bun install
 bun run dev        # http://localhost:4174/miralabs-icones/
+bun run preview    # the icons of ../miralabs-icones, a checkout of main, before their release; bun install --force brings npm's back
 bun run test
 bun run e2e        # Chromium, Firefox and WebKit; needs bunx playwright install once
 bun update @miralabs-tech/icones   # after a release of the icons

@@ -6,6 +6,7 @@
   "scripts": {
     "build": "bun scripts/build.ts",
     "dev": "bun --watch scripts/serve.ts",
+    "preview": "bun scripts/preview.ts",
     "typecheck": "tsc",
     "test": "bun test tests",
     "e2e": "bun e2e/check.ts"
