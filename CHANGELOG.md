@@ -4,9 +4,17 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-29
+
+### Changed
+
+- READMEs rewritten: the examples give a size in pixels, because `size: "md"` needs its CSS variable, and the weight of the web engine is right (1.9 kB gzipped). `native/README.md` is in English, with `native/README.fr.md` beside it.
+
 ### Fixed
 
 - Tags: eight arrows (`arrow.up.right`, `arrow.down.to.line`, `arrow.{up,down,left,right}.circle`, `arrowshape.{left,right}`) now carry their direction in French, so a search for « flèche haut » or « flèche gauche » finds them.
+
+The set stays at 437 symbols; existing names and codepoints are unchanged.
 
 ## [0.6.0] - 2026-12-29
 
