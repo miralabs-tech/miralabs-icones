@@ -2,7 +2,7 @@
 #ifndef MIRA_SYMBOLS_DATA_H
 #define MIRA_SYMBOLS_DATA_H
 
-#define MIRA_SYMBOL_COUNT 436
+#define MIRA_SYMBOL_COUNT 437
 #define MIRA_GRID 24
 static const float MIRA_WEIGHT_STROKE[6] = { 1.0f, 1.25f, 1.5f, 1.75f, 2.0f, 2.4f };
 
@@ -1506,6 +1506,9 @@ static const char *const mira_tags_435[] = { "palette", "couleurs", "th\303\250m
 static const MiraOp mira_ops_o_435[] = { { 1, 1.0f, 0.0f, "M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 2-2 0-1.5-1.5-2-1.5-3.5 0-1 .8-1.5 2-1.5h2.5a3.5 3.5 0 0 0 3.5-3.5c0-3.8-3.8-6.5-8.5-6.5z", 0, 0 }, { 1, 1.0f, 0.0f, "M6.9 10.5a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0zM9.9 7a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0zM14.4 7.5a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0zM6.4 15a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0z", 0, 0 } };
 static const MiraOp mira_cut_435_f0[] = { { 1, 1.0f, 0.0f, "M6.9 10.5a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0zM9.9 7a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0zM14.4 7.5a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0zM6.4 15a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0z", 0, 0 } };
 static const MiraOp mira_ops_f_435[] = { { 0, 0.0f, 0.0f, "M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 2-2 0-1.5-1.5-2-1.5-3.5 0-1 .8-1.5 2-1.5h2.5a3.5 3.5 0 0 0 3.5-3.5c0-3.8-3.8-6.5-8.5-6.5z", mira_cut_435_f0, 1 } };
+static const char *const mira_tags_436[] = { "miralabs", "miralabs.tech", "mira", "logo", "lettre m", "\303\251clat" };
+static const MiraOp mira_ops_o_436[] = { { 0, 0.0f, 0.0f, "M4 15.5V6h4.5A4.5 4.5 0 0 1 12 7.67a4.5 4.5 0 0 1 8 2.83v5h-2v-5a2.5 2.5 0 0 0-5 0v5h-2v-5a2.5 2.5 0 0 0-2.5-2.5H6v6.22zM4 16.8l2-1.28v2.3l-2 1.28z", 0, 0 } };
+static const MiraOp mira_ops_f_436[] = { { 0, 0.0f, 0.0f, "M4 15.5V6h4.5A4.5 4.5 0 0 1 12 7.67a4.5 4.5 0 0 1 8 2.83v5h-2v-5a2.5 2.5 0 0 0-5 0v5h-2v-5a2.5 2.5 0 0 0-2.5-2.5H6v6.22zM4 16.8l2-1.28v2.3l-2 1.28z", 0, 0 } };
 
 static const MiraSymbolRec MIRA_SYMBOLS[MIRA_SYMBOL_COUNT] = {
   { { "chevron.left", "navigation", mira_tags_0, 4, 1 }, mira_ops_o_0, 1, mira_ops_f_0, 1 },
@@ -1944,6 +1947,7 @@ static const MiraSymbolRec MIRA_SYMBOLS[MIRA_SYMBOL_COUNT] = {
   { { "checklist", "texte", mira_tags_433, 5, 1 }, mira_ops_o_433, 1, mira_ops_f_433, 1 },
   { { "clock.arrow.circlepath", "temps", mira_tags_434, 5, 0 }, mira_ops_o_434, 1, mira_ops_f_434, 1 },
   { { "paintpalette", "reglages", mira_tags_435, 5, 0 }, mira_ops_o_435, 2, mira_ops_f_435, 1 },
+  { { "m.shard", "marques", mira_tags_436, 6, 0 }, mira_ops_o_436, 1, mira_ops_f_436, 1 },
 };
 
 #endif /* MIRA_SYMBOLS_DATA_H */

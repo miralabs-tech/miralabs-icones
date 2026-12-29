@@ -434,3 +434,4 @@ export { default as squareAndPencil } from "./square.and.pencil.js";
 export { default as checklist } from "./checklist.js";
 export { default as clockArrowCirclepath } from "./clock.arrow.circlepath.js";
 export { default as paintpalette } from "./paintpalette.js";
+export { default as mShard } from "./m.shard.js";

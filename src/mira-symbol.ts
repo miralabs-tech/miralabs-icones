@@ -1,4 +1,4 @@
-// <mira-symbol> — web component vanilla, light DOM (hérite de currentColor et des jetons --mira-*).
+// <mira-symbol> — web component vanilla, light DOM (hérite de currentColor et des jetons --sui-* ou --mira-*).
 // Ne charge aucun symbole par lui-même : enregistrez ceux que l'app utilise (tree-shaking),
 // ou importez `mira-symbol.all.js` pour tout le jeu.
 //

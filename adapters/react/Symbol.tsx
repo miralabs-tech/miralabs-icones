@@ -1,5 +1,5 @@
 // @miralabs/ui-react — <Symbol/> : enveloppe fine autour du renderer commun (aucun SVG dupliqué côté React).
-import { createElement, type CSSProperties, type ReactElement } from "react";
+import { createElement, useId, type CSSProperties, type ReactElement } from "react";
 import { symbolTree, SIZE_TOKENS } from "@miralabs-tech/icones/render";
 import type { SymbolData, SymbolOptions } from "@miralabs-tech/icones";
 
@@ -22,7 +22,7 @@ function toReact(n: Node, key?: number): ReactElement {
 }
 
 export function Symbol({ symbol, weight = "regular", shape = "outline", tone = "mono", size = "md", label, mirror, className, style }: SymbolProps) {
-  const tree = symbolTree(symbol, { weight, shape, tone }) as Node;
+  const tree = symbolTree(symbol, { weight, shape, tone, id: useId() }) as Node;
   const dim = (SIZE_TOKENS as Record<string, string>)[size] ?? size;
   const rtl = mirror ?? (!!symbol.rtl && typeof document !== "undefined" && document.dir === "rtl");
   const root = toReact(tree);

@@ -436,7 +436,8 @@ export type SymbolName =
   | "square.and.pencil"
   | "checklist"
   | "clock.arrow.circlepath"
-  | "paintpalette";
+  | "paintpalette"
+  | "m.shard";
 
 export type SymbolCollection =
   | "navigation"

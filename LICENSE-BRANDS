@@ -2,12 +2,16 @@
 
 ## Ce que contient le jeu
 
-Aucun logo. Tous les symboles de Miralabs Icônes sont des dessins originaux. La collection
+Aucun logo de tiers. Tous les symboles de Miralabs Icônes sont des dessins originaux. La collection
 « Évocations de marques » (`marques`) ne contient que des **idées génériques** — un chat, une
 bulle à visage, un renard, un losange de branches… — dont les étiquettes de recherche portent
 le nom d'une marque (`github`, `discord`, `firefox`, `git`…) pour être trouvables. Ce nom est
 un usage descriptif : il désigne le concept que le symbole évoque, il ne reproduit rien qui
 appartienne à la marque et n'implique aucun lien avec elle.
+
+Seule exception dans cette collection : `m.shard`, le « m » de miralabs.tech, est un vrai logo,
+la marque de MiraLabs. Il n'est pas couvert par la licence MIT, ne sert qu'à désigner MiraLabs,
+et garde une forme fixe et pleine, hors des graisses paramétriques.
 
 ## Si des logos de tiers sont ajoutés un jour
 

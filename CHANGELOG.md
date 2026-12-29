@@ -4,6 +4,10 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Added
+
+- `m.shard`, the miralabs.tech « m » with its detached shard, drawn from its construction grid. It is the only logo in the set: fixed filled shape, not covered by the MIT licence ([LICENSE-BRANDS](./LICENSE-BRANDS)).
+
 ### Removed
 
 - The `docs` script (`bun x serve`, an undeclared download that duplicated `bun run dev`).
@@ -11,6 +15,8 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 ### Fixed
 
 - `package.json`: `repository` is now an object, as npm expects (it was auto-corrected at publish time).
+- Size tokens read `--sui-icon-size-*` first, with `--mira-icon-size-*` as the fallback: without an explicit length, icons filled their container under a theme that only defines the new names.
+- React adapter: each instance has its own mask ids (`useId`, React 18 or later). Two instances of a symbol shared them, so a second one with another weight, or one placed after a hidden one, was drawn with the wrong mask.
 
 ## [0.4.0] - 2026-11-06
 

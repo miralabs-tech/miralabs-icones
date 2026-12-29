@@ -4,7 +4,7 @@
 [![downloads](https://img.shields.io/npm/dw/@miralabs-tech/icones.svg)](https://www.npmjs.com/package/@miralabs-tech/icones)
 [![CI](https://github.com/miralabs-tech/miralabs-icones/actions/workflows/ci.yml/badge.svg)](https://github.com/miralabs-tech/miralabs-icones/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/miralabs-tech/miralabs-icones?color=blue)](https://github.com/miralabs-tech/miralabs-icones/releases)
-[![symboles](https://img.shields.io/badge/symboles-436-purple)](https://miralabs-tech.github.io/miralabs-icones/docs/)
+[![symboles](https://img.shields.io/badge/symboles-437-purple)](https://miralabs-tech.github.io/miralabs-icones/docs/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-types%20inclus-blue.svg)](https://www.typescriptlang.org/)
 [![natif](https://img.shields.io/badge/natif-C99-green)](./native/README.md)
 [![licence](https://img.shields.io/badge/licence-MIT-blue)](./LICENSE)
@@ -21,7 +21,7 @@
 
 ## 🧠 De quoi s'agit-il ?
 
-**436 symboles en 25 collections**, tous dessinés à la main sur une grille 24 × 24 (trait 1,5 en Régulier, extrémités et jointures rondes). Les noms suivent la convention SF (`objet.modificateur`, par exemple `square.and.arrow.up`) ; aucun tracé n'est repris d'un jeu existant, aucun logo n'est inclus ([LICENSE-BRANDS](./LICENSE-BRANDS)).
+**437 symboles en 25 collections**, tous dessinés à la main sur une grille 24 × 24 (trait 1,5 en Régulier, extrémités et jointures rondes). Les noms suivent la convention SF (`objet.modificateur`, par exemple `square.and.arrow.up`) ; aucun tracé n'est repris d'un jeu existant, aucun logo de tiers n'est inclus ([LICENSE-BRANDS](./LICENSE-BRANDS)).
 
 Un symbole est écrit **une seule fois, en couches** ; toutes les variantes sont dérivées au rendu :
 
@@ -79,7 +79,7 @@ bun add @miralabs-tech/icones
 | Natif | [`native/`](./native/README.md) | un en-tête C99, tout langage par FFI |
 
 ```html
-<svg style="inline-size:var(--mira-icon-size-md);block-size:var(--mira-icon-size-md)">
+<svg style="inline-size:var(--sui-icon-size-md, var(--mira-icon-size-md));block-size:var(--sui-icon-size-md, var(--mira-icon-size-md))">
   <use href="/icones/sprite/semibold-fill.svg#trash"/>
 </svg>
 ```
@@ -110,7 +110,7 @@ Les symboles marqués `rtl` (flèches, listes…) sont mis en miroir quand le do
 | Commerce & paiement | 15 | Survie | 14 |
 | Appareils & système | 28 | Formes | 14 |
 | Cartes & lieux | 17 | Manette | 32 |
-| Temps & agenda | 8 | Évocations de marques | 15 |
+| Temps & agenda | 8 | Évocations de marques | 16 |
 | Développement | 22 | | |
 
 Recherche par nom ou par étiquette française dans l'[explorateur](https://miralabs-tech.github.io/miralabs-icones/docs/).
@@ -123,7 +123,7 @@ Chaque release attache ce que le paquet npm laisse de côté ([release.yml](./.g
 
 | Archive | Contenu |
 | --- | --- |
-| `mira-icones-svg-<version>.zip` | `svg/<graisse>/<forme>/<nom>.svg` — 12 × 436 fichiers |
+| `mira-icones-svg-<version>.zip` | `svg/<graisse>/<forme>/<nom>.svg` — 12 × 437 fichiers |
 | `mira-icones-font-<version>.zip` | `mira-symbols.ttf`, `.woff2`, `.css`, `codepoints.json` |
 | `mira-icones-sprite-<version>.zip` | les 12 sprites `<use>` |
 | `mira-icones-metadata-<version>.zip` | `metadata.json`, `symbols.json`, `ir.json` |
