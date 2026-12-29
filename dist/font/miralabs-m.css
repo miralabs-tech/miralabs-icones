@@ -1,0 +1,2 @@
+@font-face { font-family: "Miralabs M"; src: url("./miralabs-m.ttf") format("truetype"); font-weight: 1 1000; font-display: block; }
+.miralabs-m::before { font-family: "Miralabs M"; font-style: normal; content: "\E1B4"; content: "\E1B4" / "m"; }

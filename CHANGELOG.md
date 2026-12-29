@@ -4,6 +4,12 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-29
+
+### Added
+
+- `miralabs-m.css` and `miralabs-m.ttf`, to write the miralabs m as a letter on the baseline of Mira Sans: class `miralabs-m`, codepoint U+E1B4 (the same as in the icon font). Like `m.shard`, it is not covered by the MIT licence ([LICENSE-BRANDS](./LICENSE-BRANDS)).
+
 ### Changed
 
 - Vue adapter: needs Vue 3.5 or later (`useId`). Svelte adapter: written with runes, needs Svelte 5.20 or later (`$props.id`).
@@ -11,6 +17,8 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 ### Fixed
 
 - Vue, Svelte and Angular adapters: each instance has its own mask ids, as in the React adapter since 0.5.0. A second instance of a symbol with another weight, or one placed after a hidden one, was drawn with the wrong mask.
+
+The set stays at 437 symbols; existing names and codepoints are unchanged.
 
 ## [0.5.0] - 2026-12-29
 
@@ -53,7 +61,8 @@ The set grows from 359 to 436 symbols and from 22 to 25 collections; existing na
 
 - First public release under the `@miralabs-tech` scope: layered source on a 24 grid, six weights, outline and fill, mono and hierarchical tones; web renderer, `<mira-symbol>` web component, sprites, font, JSON data, framework adapters and the C99 native engine.
 
-[Unreleased]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/miralabs-tech/miralabs-icones/releases/tag/v0.3.0
