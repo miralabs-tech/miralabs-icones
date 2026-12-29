@@ -4,7 +4,7 @@
 [![downloads](https://img.shields.io/npm/dw/@miralabs-tech/icones.svg)](https://www.npmjs.com/package/@miralabs-tech/icones)
 [![CI](https://github.com/miralabs-tech/miralabs-icones/actions/workflows/ci.yml/badge.svg)](https://github.com/miralabs-tech/miralabs-icones/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/miralabs-tech/miralabs-icones?color=blue)](https://github.com/miralabs-tech/miralabs-icones/releases)
-[![symbols](https://img.shields.io/badge/symbols-436-purple)](https://miralabs-tech.github.io/miralabs-icones/docs/)
+[![symbols](https://img.shields.io/badge/symbols-437-purple)](https://miralabs-tech.github.io/miralabs-icones/docs/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-types%20included-blue.svg)](https://www.typescriptlang.org/)
 [![native](https://img.shields.io/badge/native-C99-green)](./native/README.md)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
@@ -21,7 +21,7 @@
 
 ## 🧠 What is it?
 
-**436 symbols in 25 collections**, each drawn by hand on a 24 × 24 grid (1.5 stroke in Regular, round caps and joins). Names follow the SF convention (`object.modifier`, e.g. `square.and.arrow.up`); no path is copied from another icon set, and no logo is included ([LICENSE-BRANDS](./LICENSE-BRANDS)).
+**437 symbols in 25 collections**, each drawn by hand on a 24 × 24 grid (1.5 stroke in Regular, round caps and joins). Names follow the SF convention (`object.modifier`, e.g. `square.and.arrow.up`); no path is copied from another icon set, and no third-party logo is included ([LICENSE-BRANDS](./LICENSE-BRANDS)).
 
 A symbol is written **once, in layers**; every variant is derived at render time:
 
@@ -110,7 +110,7 @@ Symbols marked `rtl` (arrows, lists…) are mirrored when the document is right-
 | Commerce & payment | 15 | Survival | 14 |
 | Devices & system | 28 | Shapes | 14 |
 | Maps & places | 17 | Game controller | 32 |
-| Time & calendar | 8 | Brand evocations | 15 |
+| Time & calendar | 8 | Brand evocations | 16 |
 | Development | 22 | | |
 
 Search by name or by French tag in the [explorer](https://miralabs-tech.github.io/miralabs-icones/docs/).
@@ -123,7 +123,7 @@ Each release attaches what the npm package leaves out ([release.yml](./.github/w
 
 | Archive | Content |
 | --- | --- |
-| `mira-icones-svg-<version>.zip` | `svg/<weight>/<shape>/<name>.svg` — 12 × 436 files |
+| `mira-icones-svg-<version>.zip` | `svg/<weight>/<shape>/<name>.svg` — 12 × 437 files |
 | `mira-icones-font-<version>.zip` | `mira-symbols.ttf`, `.woff2`, `.css`, `codepoints.json` |
 | `mira-icones-sprite-<version>.zip` | the 12 `<use>` sprites |
 | `mira-icones-metadata-<version>.zip` | `metadata.json`, `symbols.json`, `ir.json` |

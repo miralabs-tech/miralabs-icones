@@ -4,6 +4,10 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Added
+
+- `m.shard`, the miralabs.tech « m » with its detached shard, drawn from its construction grid. It is the only logo in the set: fixed filled shape, not covered by the MIT licence ([LICENSE-BRANDS](./LICENSE-BRANDS)).
+
 ### Removed
 
 - The `docs` script (`bun x serve`, an undeclared download that duplicated `bun run dev`).

@@ -438,3 +438,4 @@ export declare const squareAndPencil: SymbolData & { name: "square.and.pencil" }
 export declare const checklist: SymbolData & { name: "checklist" };
 export declare const clockArrowCirclepath: SymbolData & { name: "clock.arrow.circlepath" };
 export declare const paintpalette: SymbolData & { name: "paintpalette" };
+export declare const mShard: SymbolData & { name: "m.shard" };

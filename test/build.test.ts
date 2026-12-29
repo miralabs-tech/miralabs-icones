@@ -14,8 +14,8 @@ describe("generate() — déterminisme et forme", () => {
     expect(again).toEqual(files);
   });
 
-  it("455 fichiers", () => {
-    expect(files.length).toBe(455);
+  it("456 fichiers", () => {
+    expect(files.length).toBe(456);
   });
 
   it("chaque fichier généré == le fichier commité sous dist/, octet pour octet", async () => {

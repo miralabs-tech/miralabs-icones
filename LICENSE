@@ -24,5 +24,6 @@ SOFTWARE.
 
 Portée. Cette licence couvre les dessins des symboles (src/data.ts et tout ce qui en
 est dérivé dans dist/), le code de rendu, les scripts et les adaptateurs de ce dépôt.
-Elle ne couvre pas les marques de tiers : voir LICENSE-BRANDS. Le code tiers embarqué
-(native/vendor/) conserve sa propre licence (nanosvg : zlib).
+Elle ne couvre ni les marques de tiers ni le symbole m.shard, marque de MiraLabs : voir
+LICENSE-BRANDS. Le code tiers embarqué (native/vendor/) conserve sa propre licence
+(nanosvg : zlib).

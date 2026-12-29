@@ -544,7 +544,8 @@ export const SYMBOLS = [
   { name: "square.and.pencil", cat: "actions", tags: ["rédiger", "modifier", "nouveau message", "éditer", "composer"], p: "M11 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h12a1.5 1.5 0 0 0 1.5-1.5v-5M17.5 3.5l3 3L12 15l-3.5.5L9 12z" },
   { name: "checklist", cat: "texte", tags: ["liste de tâches", "à faire", "todo", "cocher", "tâches"], rtl: true, p: "M11 6h9M11 12h9M11 18h9M3.5 6 5 7.5 7.5 5M3.5 12 5 13.5 7.5 11M3.5 18 5 19.5 7.5 17" },
   { name: "clock.arrow.circlepath", cat: "temps", tags: ["historique", "récents", "restaurer", "versions", "annuler"], p: "M4 12a8 8 0 1 0 2.4-5.7L4 8.5M4 4v4.5h4.5M12 8v4l3 2" },
-  { name: "paintpalette", cat: "reglages", tags: ["palette", "couleurs", "thème", "peinture", "design"], e: "M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 2-2 0-1.5-1.5-2-1.5-3.5 0-1 .8-1.5 2-1.5h2.5a3.5 3.5 0 0 0 3.5-3.5c0-3.8-3.8-6.5-8.5-6.5z", c: `${circle(8, 10.5, 1.1)}${circle(11, 7, 1.1)}${circle(15.5, 7.5, 1.1)}${circle(7.5, 15, 1.1)}` }
+  { name: "paintpalette", cat: "reglages", tags: ["palette", "couleurs", "thème", "peinture", "design"], e: "M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 2-2 0-1.5-1.5-2-1.5-3.5 0-1 .8-1.5 2-1.5h2.5a3.5 3.5 0 0 0 3.5-3.5c0-3.8-3.8-6.5-8.5-6.5z", c: `${circle(8, 10.5, 1.1)}${circle(11, 7, 1.1)}${circle(15.5, 7.5, 1.1)}${circle(7.5, 15, 1.1)}` },
+  { name: "m.shard", cat: "marques", tags: ["miralabs", "miralabs.tech", "mira", "logo", "lettre m", "éclat"], f: "M4 15.5V6h4.5A4.5 4.5 0 0 1 12 7.67a4.5 4.5 0 0 1 8 2.83v5h-2v-5a2.5 2.5 0 0 0-5 0v5h-2v-5a2.5 2.5 0 0 0-2.5-2.5H6v6.22zM4 16.8l2-1.28v2.3l-2 1.28z" }
 ];
 export const ICONS = SYMBOLS;
 export const byName = Object.fromEntries(SYMBOLS.map((s) => [s.name, s]));

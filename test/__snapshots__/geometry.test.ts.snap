@@ -4716,18 +4716,6 @@ exports[`geometrie beard 1`] = `
 }
 `;
 
-exports[`geometrie dress 1`] = `
-{
-  "cx": 0,
-  "cy": 0,
-  "n": 1564,
-  "x0": 13,
-  "x1": 82,
-  "y0": 11,
-  "y1": 84,
-}
-`;
-
 exports[`geometrie tattoo 1`] = `
 {
   "cx": 0,
@@ -4737,6 +4725,18 @@ exports[`geometrie tattoo 1`] = `
   "x1": 90,
   "y0": 18,
   "y1": 80,
+}
+`;
+
+exports[`geometrie dress 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 1564,
+  "x0": 13,
+  "x1": 82,
+  "y0": 11,
+  "y1": 84,
 }
 `;
 
@@ -4776,6 +4776,30 @@ exports[`geometrie pistol.magnum 1`] = `
 }
 `;
 
+exports[`geometrie revolver 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 1444,
+  "x0": 11,
+  "x1": 84,
+  "y0": 25,
+  "y1": 70,
+}
+`;
+
+exports[`geometrie rifle.ak47 1`] = `
+{
+  "cx": 0.25,
+  "cy": 0.13,
+  "n": 1703,
+  "x0": 5,
+  "x1": 92,
+  "y0": 28,
+  "y1": 68,
+}
+`;
+
 exports[`geometrie rifle.m4a1 1`] = `
 {
   "cx": 0,
@@ -4812,6 +4836,18 @@ exports[`geometrie rifle.kar98k 1`] = `
 }
 `;
 
+exports[`geometrie rifle.sniper 1`] = `
+{
+  "cx": 0.25,
+  "cy": 0,
+  "n": 1156,
+  "x0": 5,
+  "x1": 92,
+  "y0": 35,
+  "y1": 60,
+}
+`;
+
 exports[`geometrie shotgun 1`] = `
 {
   "cx": 0.25,
@@ -4833,6 +4869,30 @@ exports[`geometrie smg 1`] = `
   "x1": 84,
   "y0": 31,
   "y1": 70,
+}
+`;
+
+exports[`geometrie smg.drum 1`] = `
+{
+  "cx": 0,
+  "cy": 0.13,
+  "n": 1633,
+  "x0": 5,
+  "x1": 90,
+  "y0": 31,
+  "y1": 65,
+}
+`;
+
+exports[`geometrie launcher.rpg 1`] = `
+{
+  "cx": 0,
+  "cy": 0.5,
+  "n": 1380,
+  "x0": 7,
+  "x1": 88,
+  "y0": 35,
+  "y1": 64,
 }
 `;
 
@@ -4893,66 +4953,6 @@ exports[`geometrie crosshair 1`] = `
   "x1": 88,
   "y0": 7,
   "y1": 88,
-}
-`;
-
-exports[`geometrie revolver 1`] = `
-{
-  "cx": 0,
-  "cy": 0,
-  "n": 1444,
-  "x0": 11,
-  "x1": 84,
-  "y0": 25,
-  "y1": 70,
-}
-`;
-
-exports[`geometrie rifle.ak47 1`] = `
-{
-  "cx": 0.25,
-  "cy": 0.13,
-  "n": 1703,
-  "x0": 5,
-  "x1": 92,
-  "y0": 28,
-  "y1": 68,
-}
-`;
-
-exports[`geometrie rifle.sniper 1`] = `
-{
-  "cx": 0.25,
-  "cy": 0,
-  "n": 1156,
-  "x0": 5,
-  "x1": 92,
-  "y0": 35,
-  "y1": 60,
-}
-`;
-
-exports[`geometrie smg.drum 1`] = `
-{
-  "cx": 0,
-  "cy": 0.13,
-  "n": 1633,
-  "x0": 5,
-  "x1": 90,
-  "y0": 31,
-  "y1": 65,
-}
-`;
-
-exports[`geometrie launcher.rpg 1`] = `
-{
-  "cx": 0,
-  "cy": 0.5,
-  "n": 1380,
-  "x0": 7,
-  "x1": 88,
-  "y0": 35,
-  "y1": 64,
 }
 `;
 
@@ -5124,6 +5124,54 @@ exports[`geometrie binoculars 1`] = `
 }
 `;
 
+exports[`geometrie bicycle 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 2166,
+  "x0": 7,
+  "x1": 88,
+  "y0": 21,
+  "y1": 74,
+}
+`;
+
+exports[`geometrie motorcycle 1`] = `
+{
+  "cx": 0,
+  "cy": 0.13,
+  "n": 2014,
+  "x0": 6,
+  "x1": 89,
+  "y0": 21,
+  "y1": 75,
+}
+`;
+
+exports[`geometrie sailboat 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 2238,
+  "x0": 9,
+  "x1": 86,
+  "y0": 11,
+  "y1": 84,
+}
+`;
+
+exports[`geometrie helicopter 1`] = `
+{
+  "cx": 0,
+  "cy": 0,
+  "n": 1899,
+  "x0": 10,
+  "x1": 85,
+  "y0": 18,
+  "y1": 77,
+}
+`;
+
 exports[`geometrie truck.box 1`] = `
 {
   "cx": -0.25,
@@ -5184,50 +5232,14 @@ exports[`geometrie paintpalette 1`] = `
 }
 `;
 
-exports[`geometrie bicycle 1`] = `
+exports[`geometrie m.shard 1`] = `
 {
   "cx": 0,
-  "cy": 0,
-  "n": 2166,
-  "x0": 7,
-  "x1": 88,
-  "y0": 21,
-  "y1": 74,
-}
-`;
-
-exports[`geometrie motorcycle 1`] = `
-{
-  "cx": 0,
-  "cy": 0.13,
-  "n": 2014,
-  "x0": 6,
-  "x1": 89,
-  "y0": 21,
+  "cy": 0.5,
+  "n": 1261,
+  "x0": 16,
+  "x1": 79,
+  "y0": 24,
   "y1": 75,
-}
-`;
-
-exports[`geometrie sailboat 1`] = `
-{
-  "cx": 0,
-  "cy": 0,
-  "n": 2238,
-  "x0": 9,
-  "x1": 86,
-  "y0": 11,
-  "y1": 84,
-}
-`;
-
-exports[`geometrie helicopter 1`] = `
-{
-  "cx": 0,
-  "cy": 0,
-  "n": 1899,
-  "x0": 10,
-  "x1": 85,
-  "y0": 18,
-  "y1": 77,
 }
 `;

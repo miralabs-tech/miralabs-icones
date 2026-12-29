@@ -43,7 +43,7 @@ describe("exports package.json", () => {
 });
 
 describe("exports — noms exportés", () => {
-  it(". -> les 436 identifiants", async () => {
+  it(". -> les 437 identifiants", async () => {
     const mod = await import("../dist/esm/index.js");
     const expected = SYMBOLS.map((s) => identifier(s.name)).sort();
     expect(Object.keys(mod).sort()).toEqual(expected);
@@ -80,13 +80,13 @@ describe("exports — noms exportés", () => {
 });
 
 describe("invariants du jeu de données", () => {
-  it("436 noms uniques", () => {
-    expect(new Set(SYMBOLS.map((s) => s.name)).size).toBe(436);
-    expect(SYMBOLS.length).toBe(436);
+  it("437 noms uniques", () => {
+    expect(new Set(SYMBOLS.map((s) => s.name)).size).toBe(437);
+    expect(SYMBOLS.length).toBe(437);
   });
 
-  it("436 identifiants uniques", () => {
-    expect(new Set(SYMBOLS.map((s) => identifier(s.name))).size).toBe(436);
+  it("437 identifiants uniques", () => {
+    expect(new Set(SYMBOLS.map((s) => identifier(s.name))).size).toBe(437);
   });
 
   it("WEIGHT_STROKE exact", async () => {

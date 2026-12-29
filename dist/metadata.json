@@ -198,7 +198,7 @@
       "id": "marques",
       "label": "Évocations de marques",
       "glyph": "cat.circle",
-      "count": 15
+      "count": 16
     }
   ],
   "symbols": [
@@ -8027,6 +8027,25 @@
       ],
       "fill": true,
       "codepoint": "U+E1B3"
+    },
+    {
+      "name": "m.shard",
+      "id": "mShard",
+      "collection": "marques",
+      "tags": [
+        "miralabs",
+        "miralabs.tech",
+        "mira",
+        "logo",
+        "lettre m",
+        "éclat"
+      ],
+      "rtl": false,
+      "layers": [
+        "f"
+      ],
+      "fill": false,
+      "codepoint": "U+E1B4"
     }
   ]
 }
