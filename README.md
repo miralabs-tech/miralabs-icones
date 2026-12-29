@@ -155,7 +155,6 @@ Layers, drawing rules, build outputs and commands are in [CONTRIBUTING.md](./CON
 
 ```sh
 bun install
-bun run dev      # explorer with live rebuild
 bun test         # unit + geometry audit (~1 s)
 ```
 

@@ -155,7 +155,6 @@ Couches, règles de dessin, sorties du build et commandes : [CONTRIBUTING.md](./
 
 ```sh
 bun install
-bun run dev      # explorateur avec reconstruction à chaud
 bun test         # tests unitaires + audit géométrique (~1 s)
 ```
 

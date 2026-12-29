@@ -34,8 +34,7 @@
     "typecheck": "bun x tsc -p tsconfig.json --noEmit && bun x tsc -p tsconfig.tools.json --noEmit",
     "typecheck:dist": "bun x tsc -p tsconfig.dts.json --noEmit",
     "test": "bun test",
-    "test:browser": "bun x vitest run -c vitest.config.ts",
-    "dev": "bun scripts/dev.ts"
+    "test:browser": "bun x vitest run -c vitest.config.ts"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
