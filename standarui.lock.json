@@ -1,0 +1,261 @@
+{
+  "lockVersion": 1,
+  "items": {
+    "button": {
+      "source": "@standarui",
+      "version": "0.11.1",
+      "files": {
+        "core/components/button/button.anatomy.ts": "8ffc0d18c14f042d9018e9c5b9c55f9db33bd3c6d1522b191793b327d4913680",
+        "core/components/button/button.connect.ts": "ffadd4e42a65c827013e801d20a51f5813f59fb20e647ebdd1e08f5ef041e496",
+        "core/components/button/button.dom.ts": "493a8a829e3fddb05d996b075dbe34e6275291c352505642e0e26eb82d3ed392",
+        "core/components/button/button.machine.ts": "3638be6b1bcba4af303604d55a03a1cd8525499a08fe87c6036e27d67927e0e6",
+        "core/components/button/button.types.ts": "8a0b4b8dd08377e81d114747c9ccc6fbf3df8aea89420659da40a242e060cdf8",
+        "core/components/button/index.ts": "d615fc2f1e07ec162db892b2eec2b7ad38393588207f1166a4343f457f544335",
+        "react/components/button/button.tsx": "4a79b6ee2e002e4835d6d925c58231471de07b2c6196ef69a897b0bd0701824a",
+        "react/components/button/composed-parts.tsx": "5898657e66435bd8b6ca80cd346fe09f43331f0c1939e76b7594efae4a4122a8",
+        "react/components/button/composed.tsx": "fe2fc5833392f3499b8c2a0412f52487e694b30b270f1bc8c746dd2080087658",
+        "react/components/button/index.ts": "cbba12afc060aeadcf3bc6fe458f165020ef8b53f1b6331ea61c3efdea10db91"
+      }
+    },
+    "check-mark": {
+      "source": "@standarui",
+      "version": "0.11.1",
+      "files": {
+        "core/components/check-mark/check-mark.ts": "e86c8d62b975bb6d9c7d3a45a70ec907e8db9f1447017b7cc27e78119637329c",
+        "core/components/check-mark/index.ts": "a8a83e68e9c6672cdba7b542eabe0fdfd1229b079dbbf804e8c8879b493786dd",
+        "react/components/check-mark/check-mark.tsx": "b66c907762dc6e0c5b102edfe6c5a74b57fa281fd7cdab96dd4f589ab82bd2dd",
+        "react/components/check-mark/composed.tsx": "1fdd78d747dece0c6c0dfe7f6eee29636b40fe366678e2577541995b942c1028",
+        "react/components/check-mark/index.ts": "2b4f21b4bba13120c08310aed4707ff5469b828e2732ac3c35dc379f3fbd9141"
+      }
+    },
+    "checkbox": {
+      "source": "@standarui",
+      "version": "0.11.1",
+      "files": {
+        "core/components/checkbox/checkbox.anatomy.ts": "5f3c473faeda75fa0a3f80585ac01b42e7abec114f2cc07fdbd0d655f2859a4b",
+        "core/components/checkbox/checkbox.connect.ts": "592ad6ceada44f2724f4cfc4be87410450218b565b2955c9d00ab13a960b5600",
+        "core/components/checkbox/checkbox.dom.ts": "8e046b8259573cbbdd1435f408ff51677ca77b21f95b234325e11060ccd46800",
+        "core/components/checkbox/checkbox.machine.ts": "30d9c2f3a31279757aa34b0367afc43f7a5dbd76e5a668e215353b576272752c",
+        "core/components/checkbox/checkbox.types.ts": "0ac40991032b48decf5e0113eb03fcb6279506d934393c3cca8bd3460b1bf2e3",
+        "core/components/checkbox/index.ts": "84ea27d35829cfda1b3a280ea85874ebebf22e23d4d43fd28f948a2a7a4cfa8f",
+        "react/checkbox-group-context.tsx": "17c8d9c8c340c6d2d530da9c72311b06db759f17c98345a0c0cf27196ff89a7e",
+        "react/components/checkbox/checkbox.tsx": "c0de6ed0b0d83061f0253a9405ea14e09d8da966fe586208ee925ec36003475f",
+        "react/components/checkbox/composed.tsx": "b83f4c4d8fdd97bb496159ffc9215f0644114869d6fe548dc8cad87f93ca982d",
+        "react/components/checkbox/index.ts": "44617485a8887ab245b4e0c8e5a9901fa7fa395748dc7cdd3af367a25d97fbd6"
+      }
+    },
+    "checkbox-group": {
+      "source": "@standarui",
+      "version": "0.11.1",
+      "files": {
+        "core/components/checkbox-group/checkbox-group.anatomy.ts": "4b3a527d2b6932ebb569c7686c017d400b6d68fa9633adbd9864d043097138d7",
+        "core/components/checkbox-group/checkbox-group.connect.ts": "30ebcd7672cd5bbce74263384fba2ca93f6cbaf7168dabd0aef1209c495f17e9",
+        "core/components/checkbox-group/checkbox-group.dom.ts": "e212b4923e816f0b9ba7fb072a435b5bb5c49a1790a4645a5a746d15bca58357",
+        "core/components/checkbox-group/checkbox-group.machine.ts": "31001be5347219b27fdc67dfb0009f7ea51aca5e35d4ae2820ea2489b5463104",
+        "core/components/checkbox-group/checkbox-group.types.ts": "ffec6775c25171b920f511bef0d866db5faa3ae6a2490233e7f4618f4fa26ffa",
+        "core/components/checkbox-group/index.ts": "15ae52f2ecb33f7a44bff498d83a9b429cb309729e8308899ff51ced5e34dec2",
+        "react/components/checkbox-group/checkbox-group.tsx": "7616c0abda69e13ba84fdfb1f7d9b9122d530aff2fb354274a766a1ca0ecd9cc",
+        "react/components/checkbox-group/composed.tsx": "c0545a14b7a61e57db099ffc85b4a0917579206cdb55e78264c0fc8cc86877db",
+        "react/components/checkbox-group/index.ts": "cbdb3416fc0b3a1b198d4e2d6dfcd8be31246932b718d7910d12e8dcdc2ed88b"
+      }
+    },
+    "core-base": {
+      "source": "@standarui",
+      "version": "0.11.1",
+      "files": {
+        "core/a11y/accessible-name.ts": "29e171b86a8b409ea9dad57cc9f068d91615f14f976677d9d902895a231ad5ff",
+        "core/a11y/aria-hidden.ts": "27443be47aadd3dc3a9e573c380d027878a615cd516eba6ef9e20bccf8e7ccf9",
+        "core/a11y/live-announcer.ts": "57e09f1b97da7a61f87e42c1f7d3746c2f8435c6c294ea90da6f7e9294b41606",
+        "core/a11y/scroll-lock.ts": "db92afb81f51604536296292e1b7bece7aaff08b521106427aa3adb5690a31f1",
+        "core/a11y/visually-hidden.ts": "ffe22fdea73f040cdfdbb33749be361a5ac0af8766c5ff8751d2dd16c1d47c14",
+        "core/collection/dom-collection.ts": "4b12028296173acfba0d3cc3cae684dda9799cc9811bcc80532a9e389a5cbc90",
+        "core/collection/grid-collection.ts": "8cac2419f6ccb6ebd4e8151f040ef4add4be5236c4b71b8e38182d0909a77676",
+        "core/collection/list-collection.ts": "750e9f94d9e290ca25e0cf7998ee3bcce4452a50449e91290df8393bce2052b1",
+        "core/collection/options.ts": "4c7d608bee58d1d56df15312fbbe799e01496a0b8e7b65e05669b846b59e466a",
+        "core/collection/selection.ts": "6fb7112c3b200546b31141fd88f5bd80a4ce6c2138254f5e9deaa4ee9b0544af",
+        "core/collection/tree.ts": "726b2a384b219a19ee609856cf5d1124193a7d1757c1ee006b866b186ac935b9",
+        "core/collection/virtual-index.ts": "7bf243070459cfb1db50da2eaca0afce8cd706705a6843100032dd8faf3c1084",
+        "core/collection/virtualizer.ts": "25df319af173a068f51710225dec66839063016c35cfa606cc78f78941c7c30c",
+        "core/dom/apply.ts": "d0da3765ce4a55a001f1990944827c3f7752d125807841fe4379114ad2218cd8",
+        "core/dom/attrs.ts": "11cfb4b236595bbeaf9e92a2f8a265584442e5000ddcf5e2442b519606e03cf1",
+        "core/dom/control.ts": "ee0671c568908dddfe56009d07713c0aaba0cd0407127b5b7bc7c4b37da35799",
+        "core/dom/event.ts": "3929ce6806cd8d1e50d42cae694775b9a7ff5bafc53d5d95363dc8bbd37d4015",
+        "core/dom/observers.ts": "b008303ee499b81e71c6151efaeff38aa8299949cb64e954d5f761ca6f5956e4",
+        "core/dom/platform.ts": "a45f8a00a9c84f85e81b136c3d1daf04fd0fb3453d74d51346e23ab7c0e380e7",
+        "core/dom/query.ts": "8e9c07071f4fa33b68d5aff1632bf70f602b152c89813307fe26d7170ffbfaa2",
+        "core/dom/raf.ts": "6c67d68a93c0b3a6569caf5b7ea23487bae40e32fb67e5ad650061e6e819afd4",
+        "core/dom/text-dir.ts": "acf1fa7472da6fa7d3321744edd64ae476b8ccf0f0a261f6eb26c3d16039db81",
+        "core/dom/trigger.ts": "5f37399afbaa4a517ca184d19c4aab7652bf88a8359a774a5b1fb3ba0022bd09",
+        "core/environment/environment.ts": "d388fb691fb944afca20c58a425986807a608fda79cf0519bb957b2a35b6abbc",
+        "core/focus/focus-left.ts": "827b219cba3561cfa64b34f503ce216ea5d2291f0f9908260ff34bdad501957e",
+        "core/focus/focus-trap.ts": "32c8e896bb8eda27e7ae6ff4df0d46608d139f295b5be9a5677191f80ddc9720",
+        "core/focus/proxy-tab-focus.ts": "67a56d875427e9267f07bd36792f3652e64b9a249606065ce94b9c28f90748c5",
+        "core/focus/restore-focus.ts": "11115a41fb27fbee48572e65644784ddd53fef73b86b6c14cf8a3068b892c03a",
+        "core/focus/roving-focus.ts": "9f1e90a23e26a7602acdffdecd0387536207d7f87027105e666d4b7646e34f7e",
+        "core/focus/tab-handoff.ts": "233316797ca802154c63ac88bbc96a691d7117bb1a766ecf9e56b6f4267f84a0",
+        "core/gesture/rubber-band.ts": "4e09972f2025671af2437ecf3261136f2a494837dc0b805002f5ac6ecb0269d9",
+        "core/gesture/settle.ts": "a25843d89ac7ea97d49a5079feedaf3e716716790b9750ac99e41bd7145b1cad",
+        "core/gl/image-canvas.ts": "c1fa14a645a576a4b46ef04603d5546782235c7acd39ac6f365d34e24462318e",
+        "core/index.ts": "fef6e8a38ba4f29f2f1c7c10583337639abc5ef6af3a8479a4a2a1b167568a6d",
+        "core/interaction/collapse.ts": "f9cab5e14e0766789b65305e86c56b709466803fae523da2f47129a5ba700035",
+        "core/interaction/dismissable.ts": "6e5ddbc11c078ed63f25716cf4d7ee269fa8c9698f122cdcb3edbc0a935b3755",
+        "core/interaction/drag-axis.ts": "ac08714dca7c178d41e04553e566894c04d7d7060c3ff46e8dc9315d92a10f16",
+        "core/interaction/inline-scrollbar.ts": "c51cec23aa4751a59b2358bd560acd113a1a144f5d5d9fd584f1c4646238b971",
+        "core/interaction/interact-outside.ts": "26a7c4124acaa7766f7aa8965f3a3df5fee518d6be6bfd2c949ffdffbb33a211",
+        "core/interaction/layer-stack.ts": "ff60bbf4631fde64cb1eef26f87b81a1a269c1f8939052ecd0ecd487ec29aa04",
+        "core/interaction/long-press.ts": "67c3bec2b0e7bb61dbf9ac7503563643a4e2b02099729fb2480903ed394c12f2",
+        "core/interaction/press.ts": "e2c26b16dd06eac30f7dc23e0e86f01ecb72335eb4ea6ef6b4e2be2a3759a29a",
+        "core/interaction/safe-triangle.ts": "672cb913157e642819379b774de8fcd1764a419215d56611c63c87dd7bba23f1",
+        "core/interaction/scroll-edges.ts": "7d70d5de0e32f1fe1eb4ef68f7502a6b7bc6b12b1d554973be48dc75a035e80d",
+        "core/interaction/scroll-thumb.ts": "35b003e062f72b8d4ed8adae77d2e716386a71035dadae8dc7aa666e64655ac6",
+        "core/interaction/selection-indicator.ts": "2f1881d9284e383de4e8b1102c3b8a6310612cb75897f2d9911ec348b3aa85e3",
+        "core/interaction/typeahead.ts": "0ee1f2c69b429f49d3d125df8d4995ea6147d9ab771cfd990bd0f8f1118eca63",
+        "core/machine/anatomy.ts": "dbd2aad350c8b60949bcdb5a5bc2d479c281d99e1d5f6a6ff650cfee4479486f",
+        "core/machine/create-machine.ts": "b51af16ff8c080fa2ee1e0df701e8391dbf12e9e06901e133ca23d6611e41e41",
+        "core/machine/ids.ts": "7d3c344d76f0ff870ba32eba3176cc1d65d69545d925eff7faa14a7d7f73904b",
+        "core/machine/prop-types.ts": "70ff3dfaae28ee47dbccce20727c3dd332d69cedd752a2e52165043ae0eb34fa",
+        "core/machine/reactivity.ts": "5db40337d6db8fe29d24831475151498d1cce3cfe84ac0507c7c2aff0b4cfbe1",
+        "core/machine/scope.ts": "8433f7b9e0eab7f2bcc8f9bdd879a068a96761ee46144c0b979489aafea25df7",
+        "core/machine/service.ts": "666b86c203d5c53d5c4ceccce56d627f9c8fd4d41c45e70d164e61e5b970e961",
+        "core/machine/slot.ts": "a664dd23a5367047737485b22e45947ffbb1f561e8770fd5021fc4102adf1be9",
+        "core/machine/types.ts": "d1d93852c3777f4a42664f85f888cbce7924644547f9d4dbabf1c3fdaf40190a",
+        "core/positioner/compute-position.ts": "475f3cc355784d3a836c7aa7c476375a31f3040055b7d650e5a2d951183c03f0",
+        "core/positioner/track-position.ts": "fc90373b4a6b23fa4ca886687db3233cd10493d043a419b920c9ec9ec34b8871",
+        "core/presence/presence.ts": "34c1e6b0078753051c61cae39fd408aac41bc5239d33b7b9dfdb708d3dfb825f",
+        "core/reactivity.ts": "f1597668ee092da168816435b5dbd872a57c0eada843110a84c91725a0986d23",
+        "core/types.ts": "fec094e55d136fe2049daa6168b34d3df6ee0a0bd0b7bee7cc3494c27c386c0d",
+        "core/utils/chart-scale.ts": "1cc7df35508c0baf5b577ce9ea7e54797e096135a06a9035fd267b77ff327026",
+        "core/utils/color.ts": "7be30b2da3610d964d6cdf08a53cb35f361c1b8d02a844de64722f455a6f40ed",
+        "core/utils/date-format.ts": "7cb6240e0fa507a60ec38ba7d28f7747229859b395f72d53d340febd6c3fdfed",
+        "core/utils/deferral.ts": "d01a50e83f4ae96e28d0792150eb42b70c87fcaec2b4287c801b3a5ea0fee8b5",
+        "core/utils/env.ts": "effb53ba6e084e284d732731ee1a11f749aee7d3a93e0740d2605c48ef607546",
+        "core/utils/equality.ts": "87a77660b935c9c44974073d9bbbe9830b64f70e9aeb2716dcb6cae59b4d7754",
+        "core/utils/indicator-rect.ts": "28466640e9cff1cca695b9a1d75fd7e0cf466da71f4cc9b3760732a2bc213428",
+        "core/utils/invariant.ts": "13579d1d3c9dc0bf662c490752664ce268f5d07e7a47f50c55b2e5d74ff166f6",
+        "core/utils/level.ts": "4af6180ad100d55f7920ba449d26e23f266c4fab8152dce35058d6b0a9bf750d",
+        "core/utils/plain-date.ts": "e9f05c52b9725ec1ceff81039212341ddd35d7c5894aa02eb32c9d65d766e6e9",
+        "core/utils/range.ts": "ce0ca4eda5d90afe22730e1e5f0c31db08b984ba4d695462743b34ddf447971c",
+        "core/utils/string.ts": "fff9d200c492e4bd8f75721be28c15d12382b015b366b35812db653c1c2dbbb6"
+      }
+    },
+    "nav": {
+      "source": "@standarui",
+      "version": "0.11.1",
+      "files": {
+        "core/nav.ts": "ee71ea65237c415b8b420606ccd73cc515dac620ff411ca506dd5b14ccc07bbf",
+        "react/nav.tsx": "aa99dc7794d7b7fbab378801cc3a5dd15e40b9586e90ec2fa5cfd048d665fd6c"
+      }
+    },
+    "popover": {
+      "source": "@standarui",
+      "version": "0.11.1",
+      "files": {
+        "core/components/popover/index.ts": "3444b09c1c73dc35896d735d908cb5aa6055fd11b9eb6dbd630abdaf6d913994",
+        "core/components/popover/popover.anatomy.ts": "e8cf9d34be3e6cbe7b5fdd35ca4bd3d4e7b2989a5631d8ffc110694efa71629b",
+        "core/components/popover/popover.connect.ts": "0db47f32b20264f4c4328d2c37db462ea4258339e535b128893ee23a4a0577e9",
+        "core/components/popover/popover.dom.ts": "dfb55ebae663edd05cd34a32eab6938f399c4f794158813ab7cd05b3a34fd9fc",
+        "core/components/popover/popover.machine.ts": "276034cfeb2c9283bd348924374cfb00e9364e4cf6838431691ba0244ea8d3f7",
+        "core/components/popover/popover.types.ts": "84048302fc3369c1e7ec62f909ee7ab75116d8148160b1c8cae80f30beda5be8",
+        "react/components/popover/composed.tsx": "2f67cc032510888231e65de3a3ae3cb168be17bd0b0cd33411bd62bac663e1e4",
+        "react/components/popover/index.ts": "8f798f3f14dba104b98a7dfb2e306180f412d8f056bdbd9ba19272c3d0c56a58",
+        "react/components/popover/popover.tsx": "aca54f0605bebdcb943e901494e76e7ee659633c5212616de55c30fdecb76bdb"
+      }
+    },
+    "radio-group": {
+      "source": "@standarui",
+      "version": "0.11.1",
+      "files": {
+        "core/components/radio-group/index.ts": "35eb71706271cde57f76f37c5a1a89c065e71ca5857adb577e5ac3e55423e197",
+        "core/components/radio-group/radio-group.anatomy.ts": "a5bc76c982802028f5fec4bd209dfe9a93ca84ea20089992683ffef5dc6345b4",
+        "core/components/radio-group/radio-group.connect.ts": "aba35159674b9abdc5197e71a3d796a448487f821a4fa8b60197172ba701f0bd",
+        "core/components/radio-group/radio-group.dom.ts": "f7827b9753acacbc24cab7ac56f6f3719670a4eb5957dfbfacc5bed0f8ff73dd",
+        "core/components/radio-group/radio-group.machine.ts": "885dcd8a8ac414184c3b283f09cee679e32e4ec55077758f69395a223e0c244b",
+        "core/components/radio-group/radio-group.types.ts": "d89e0a38d5db60615ed22b8dd5da7065474dd3e93da76716a185df46ce71573e",
+        "react/components/radio-group/composed.tsx": "03171ed3438dda378f8ad8220e11213bb57bd05b97f44bbcca4a2ee0d01f2e71",
+        "react/components/radio-group/index.ts": "5f554295f0c07c4d6870ddfb8fd70786cb8a381e7e1f5e3d4b5bc31fd5eb3eef",
+        "react/components/radio-group/radio-group.tsx": "4ce896e8c3d35a38382614fab4893adf0832ea76138e2b779e52f37e965ecf71"
+      }
+    },
+    "react-base": {
+      "source": "@standarui",
+      "version": "0.11.1",
+      "files": {
+        "react/compose-refs.ts": "8816ee3a72e96a9e0df9df865b6ed40a894becb3e9cc6726e6484514cad13787",
+        "react/composed.ts": "f04c486a0cc6fa38a3ce8e193f8dffdbdb8c70e28c1de18d58e082c3ca877258",
+        "react/create-part.tsx": "095edbfed4cad1250919b3a3759b18bb07eb1162cac2b98d5c32bb88152d8ed5",
+        "react/environment.tsx": "ad9116e53e9e98eaf4ba33a19dc12f130ffd53015d146f696b42526e64f8b245",
+        "react/field-context.tsx": "8a3c74057adbd0501415527fee4cf00a0a5c5c010dca67638f693e6b48e255ad",
+        "react/index.ts": "564877e1fafea2249cba459a4436569aeac63875a273ba810d54a85a23b3bfd3",
+        "react/layer-context.tsx": "b153c98fbc82710e893f6c305341db89e4b4e308ae9bcea186d092cdf5383f91",
+        "react/normalize-props.ts": "1f9eef972ee0b97af9add02423999c2b5a2b1944f68932b4d6223c094f61ca13",
+        "react/part-context.tsx": "38687c01066d5ba888fc09fde3414fc2a5540b1e439f08b56d065c8e537b63d2",
+        "react/portal.tsx": "13788310663287aafdf15f938c35e2f6e754912ac2e631df1dbcb1675e558e73",
+        "react/presence.tsx": "4abcae72c6738929af69ae52e2536d68b341ed21e8d9d98dd8f5f005ecca34ec",
+        "react/reactivity.ts": "905cc3e5736ce80504be53e9101c34443505ab02ae2162b0af57e450579a593e",
+        "react/split-props.ts": "27508e0a9f39262c89698484b6e2865db64e9e3115d64ab0f87bbb11c75bfe6b",
+        "react/use-input-modality.ts": "7a914869d0fe46de9d76c01bc6ab9aae177a882c3d6ef7ea23c043af5b71a35a",
+        "react/use-machine.ts": "fe71873f585c0cd14355cdfb4eaffd616e258f116deb23eaa6cde2a86c08016b",
+        "react/use-render.ts": "47f55b3e3fcec9fb2a6b5ffd19fdb7fcadf1c9410018910bae886b661f1306a8",
+        "react/use-safe-layout-effect.ts": "1be86f184174134fcea9b2c84a8a1aeb676d25374261ed01fc91087c37207c99",
+        "react/use-virtualizer.ts": "4b7c194c39ab4e045a62df04a2a0b9ccc8372de249d034fee0b5ae707d4680c7"
+      }
+    },
+    "search-field": {
+      "source": "@standarui",
+      "version": "0.11.1",
+      "files": {
+        "core/components/search-field/index.ts": "454d80235ca22403946a2e4c43ee75b453614ee0251504cfc07dcd85c325d0a8",
+        "core/components/search-field/search-field.anatomy.ts": "69ac0400ee23a4668dcb4f4b2b32338280e7b33d76adfdc4240e23943e478969",
+        "core/components/search-field/search-field.connect.ts": "1b01c250fe68f3b7ee3301e263548f1f375c2a0b29a94f9c8dcc256d09c790ce",
+        "core/components/search-field/search-field.dom.ts": "8f86b089321b8140a63d493fa3dd7f521c17bfffd1d543f838ca489b8c386b60",
+        "core/components/search-field/search-field.hotkey.ts": "2fb0b3ed2f9060da26f44cf92ed1d58c4b5264c6f59f48874348628c11b974e9",
+        "core/components/search-field/search-field.machine.ts": "ac1d22ec3bf39667645e0f079f611ee609d0d5d2738f49b4fad301226873fb4c",
+        "core/components/search-field/search-field.types.ts": "8753b5bf945103d54c7c883c6ae341866527e49f6d9af6f23a7634b29453860d",
+        "react/components/search-field/composed.tsx": "713c51453c76ebaa183d292192a037b694fe1fcdda97b85dab0ea389029dfcdc",
+        "react/components/search-field/index.ts": "54c7b8e9285b87ea27ab61835fbfcfb0ce1beb273597e8c432ef44ab687f641a",
+        "react/components/search-field/search-field.tsx": "09a43763757f7ac2f5ce91424ad14bf2e68fdfc841d96fb55bd9b1ef1b48288b"
+      }
+    },
+    "separator": {
+      "source": "@standarui",
+      "version": "0.11.1",
+      "files": {
+        "core/components/separator/index.ts": "830d4d23c13c11f6e71101a895e08815c083cdcd86e18b52f85211d7c2e52b36",
+        "core/components/separator/separator.ts": "f2b2e96de4bda4487ae2cd8c9c511006becfde5b718c9716934e03b24f2702b5",
+        "react/components/separator/composed.tsx": "db30a9729eeb76fb3e6ba11adb451ad1b68b02673b2654311e55fe747a774822",
+        "react/components/separator/index.ts": "1089e558614125498f515cf434b975bd1f88b0bac6c004a232c53d38f88e0036",
+        "react/components/separator/separator.tsx": "f6a18ad1f601e325b260ac1b173c2ed363ce6939472feb6b9c848c0574bc0ed7"
+      }
+    },
+    "switch": {
+      "source": "@standarui",
+      "version": "0.11.1",
+      "files": {
+        "core/components/switch/index.ts": "b3ba991589cff87e7d9ed23e32920b98c8ad02c55de067c841e870de9d369c96",
+        "core/components/switch/switch.anatomy.ts": "ff2db22123d95958f813ef09e62bfa5af5c70efd4f365741f46dc13550ab4a92",
+        "core/components/switch/switch.connect.ts": "07db8c06916a0a61353910a736b19ca7065025538283d001a599b3fa53a7497c",
+        "core/components/switch/switch.dom.ts": "a322aa3dd92af3f66c22c6a6731f38af0fa47677691d81b5559f365b7162ec3c",
+        "core/components/switch/switch.machine.ts": "4d7b4ab97b448d368ddea8ccb98d48f2b708a4b93bdd28b655789a4edd72cc83",
+        "core/components/switch/switch.types.ts": "b60576d964f5221de03b2063e1a0385b5466acd7732f7077df8b4e8527757d7a",
+        "react/components/switch/composed.tsx": "787542f1cbaee7ac22713b913c1a19d048d8625ce44f5ffc9b9a31177f7666b2",
+        "react/components/switch/index.ts": "45d2642b1e639183ac85044bb814ac74dc5342fba6d753f8e2d97e42fdd38f05",
+        "react/components/switch/switch.tsx": "f53113ced26eea5ff66a54dfc759be14cbfa9bf02804214e4099d403c5e94419"
+      }
+    },
+    "toggle-group": {
+      "source": "@standarui",
+      "version": "0.11.1",
+      "files": {
+        "core/components/toggle-group/index.ts": "568cbe11a028b91c2a6b1a4ab9e10457a3c39536ed90be0dd4ab532a96a5abd3",
+        "core/components/toggle-group/toggle-group.anatomy.ts": "207828a269daf6cdd682efacb236afa9cb0e447e5f2f7549d8b5631e372e4a3a",
+        "core/components/toggle-group/toggle-group.connect.ts": "3ac97772212e1d102629f3de52f44955e8bc54b3ed3463e429084395ff469d31",
+        "core/components/toggle-group/toggle-group.dom.ts": "6c5edda9f10762a61bcf7dbfbb75b823dede5303a0121a62ae935c321a185fb0",
+        "core/components/toggle-group/toggle-group.machine.ts": "9987d2a5ba15c5a6bb31876553cc681f8685a58fa21639819e7d80d3d8780d12",
+        "core/components/toggle-group/toggle-group.types.ts": "67e549aedb3a06f898037e5862bfb99b79303be03e54cc7c94148ec664c09309",
+        "react/components/toggle-group/composed.tsx": "053cc7046868afdf9b4944d4b6a63666c3c435c8e1e09dfc49d87dfee07a9595",
+        "react/components/toggle-group/index.ts": "ac3ac6d675f1242928a876b5d91318c7f8da37eed8ed9300785c9876ddcb073c",
+        "react/components/toggle-group/toggle-group.tsx": "acc4dab959d66b0e075aef89f4c59190fea2f61a76b9af219a949f342fa3d851"
+      }
+    }
+  }
+}

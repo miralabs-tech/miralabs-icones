@@ -1,0 +1,12 @@
+{
+  "dirs": {
+    "core": "src/standarui/core",
+    "react": "src/standarui/react",
+    "styles": "src/standarui/styles"
+  },
+  "aliases": {
+    "core": "@/standarui/core",
+    "react": "@/standarui/react"
+  },
+  "registries": {}
+}
