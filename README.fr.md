@@ -1,98 +1,98 @@
 # Miralabs Icônes
 
-[![npm](https://img.shields.io/npm/v/@miralabs-tech/icones.svg)](https://www.npmjs.com/package/@miralabs-tech/icones)
-[![downloads](https://img.shields.io/npm/dw/@miralabs-tech/icones.svg)](https://www.npmjs.com/package/@miralabs-tech/icones)
+[![npm](https://img.shields.io/npm/v/@miralabs-tech/icones)](https://www.npmjs.com/package/@miralabs-tech/icones)
 [![CI](https://github.com/miralabs-tech/miralabs-icones/actions/workflows/ci.yml/badge.svg)](https://github.com/miralabs-tech/miralabs-icones/actions/workflows/ci.yml)
-[![release](https://img.shields.io/github/v/release/miralabs-tech/miralabs-icones?color=blue)](https://github.com/miralabs-tech/miralabs-icones/releases)
-[![symboles](https://img.shields.io/badge/symboles-437-purple)](https://miralabs-tech.github.io/miralabs-icones/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-types%20inclus-blue.svg)](https://www.typescriptlang.org/)
-[![natif](https://img.shields.io/badge/natif-C99-green)](./native/README.md)
+[![icônes](https://img.shields.io/badge/ic%C3%B4nes-437-purple)](https://miralabs-tech.github.io/miralabs-icones/)
+[![natif](https://img.shields.io/badge/natif-C99-blue)](./native/README.fr.md)
 [![licence](https://img.shields.io/badge/licence-MIT-blue)](./LICENSE)
 
-> Des symboles dessinés à la main sur une grille 24, décrits une fois en couches : six graisses, contour et plein, mono et hiérarchique, pour le web et le natif.
+> 437 icônes dessinées à la main sur une grille de 24. Chacune est dessinée une seule fois et existe en six graisses, en contour et pleine, sur le web et en code natif.
 
-📖 [English](./README.md) · Français
+📖 [English](./README.md) · Français · [Site](https://miralabs-tech.github.io/miralabs-icones/)
 
-[Explorateur](https://miralabs-tech.github.io/miralabs-icones/) · [Démarrage](#-démarrage) · [Collections](#-collections) · [Natif](./native/README.md) · [Changelog](./CHANGELOG.md) · [Contribuer](./CONTRIBUTING.md)
+<p align="center"><a href="https://miralabs-tech.github.io/miralabs-icones/"><img src="docs/preview.png" alt="Le m de miralabs rempli des 437 icônes du jeu, une grande fusée dans son arche droite et le nom des six graisses à côté" width="100%"></a></p>
 
-<p align="center"><img src="docs/preview.png" alt="Un échantillon des symboles Miralabs Icônes, en contour et en plein" width="100%"></p>
+Elles sont toutes dans le m. Le [site](https://miralabs-tech.github.io/miralabs-icones/) les trouve par leur nom ou par un mot français, montre chacune dans toutes ses variantes et donne le code à copier : SVG, React, HTML ou C.
 
----
+## Un dessin, toutes les variantes
 
-## 🧠 De quoi s'agit-il ?
+<p align="center"><img src="docs/variants.png" alt="L'icône d'appareil photo en six graisses, de thin à bold : en contour, pleine, et en deux tons" width="100%"></p>
 
-**437 symboles en 25 collections**, tous dessinés à la main sur une grille 24 × 24 (trait 1,5 en Régulier, extrémités et jointures rondes). Les noms suivent la convention SF (`objet.modificateur`, par exemple `square.and.arrow.up`) ; aucun tracé n'est repris d'un jeu existant, aucun logo de tiers n'est inclus ([LICENSE-BRANDS](./LICENSE-BRANDS)).
+Une icône est décrite une seule fois, en couches. Les variantes sont calculées à l'affichage.
 
-Un symbole est écrit **une seule fois, en couches** ; toutes les variantes sont dérivées au rendu :
+- **Six graisses**, de `thin` à `bold`. Elles suivent `font-weight` de 200 à 700 : une icône peut prendre la graisse du texte à côté d'elle.
+- **Deux formes**, `outline` (contour) et `fill` (pleine). La forme pleine est découpée dans les mêmes couches.
+- **Deux tons**, `mono` et `hier`. Le second atténue une des couches à 42 %.
+- **La couleur du texte**, toujours (`currentColor`).
 
-- **6 graisses** : `thin`, `light`, `regular`, `medium`, `semibold`, `bold`, alignées sur `font-weight` 200 → 700.
-- **2 formes** : `outline` et `fill` (le plein est découpé dans la même source, pas redessiné).
-- **2 tons** : `mono` et `hier` (hiérarchique : couches secondaires à 42 %).
-- **Couleur** : toujours `currentColor` ; **taille** : un jeton (`sm`, `md`, `lg`) ou n'importe quelle longueur CSS.
+Les noms suivent la convention SF, `objet.modificateur` : `square.and.arrow.up`. Les 25 collections vont de la navigation et des fichiers à la météo, aux vêtements et aux manettes. Aucun tracé ne vient d'un autre jeu d'icônes.
 
-Deux moteurs lisent la même IR de rendu, donc dessinent la même chose :
-
-```
-src/data.ts ──▶ IR (symbolOps) ──┬──▶ moteur web  → chaîne SVG / DOM / <mira-symbol>
- (couches)                        └──▶ moteur C99  → masque de couverture 8 bits (FFI)
-```
-
----
-
-## 🚀 Démarrage
-
-```js
-import { trash } from "@miralabs-tech/icones";
-import { symbolToString } from "@miralabs-tech/icones/render";
-
-el.innerHTML = symbolToString(trash, { weight: "semibold", shape: "fill", size: "md", label: "Supprimer" });
-```
-
-```html
-<script type="module" src="node_modules/@miralabs-tech/icones/dist/mira-symbol.all.js"></script>
-<mira-symbol name="trash" weight="semibold" shape="fill" size="md" label="Supprimer"></mira-symbol>
-```
-
----
-
-## 📦 Installation
+## Les utiliser
 
 ```sh
 bun add @miralabs-tech/icones
 ```
 
-`dist/` est committé : `github:miralabs-tech/miralabs-icones#v<version>` fonctionne aussi comme dépendance, sans étape de build.
+**En JavaScript.** Seules les icônes importées finissent dans votre bundle, avec un moteur de 1,9 ko compressé.
 
----
+```js
+import { trash } from "@miralabs-tech/icones";
+import { symbolToString } from "@miralabs-tech/icones/render";
 
-## ✨ Utilisation
-
-| Cible | Point d'entrée | Notes |
-| --- | --- | --- |
-| Données, tree-shakées | `@miralabs-tech/icones` | un export par symbole (`squareAndArrowUp`, `_5g`) |
-| Moteur (~1 kB) | `@miralabs-tech/icones/render` | `symbolToString`, `symbolToElement`, `symbolTree` |
-| Web component | `@miralabs-tech/icones/mira-symbol` | `<mira-symbol>`, light DOM ; on n'enregistre que ce qu'on utilise |
-| Jeu complet | `@miralabs-tech/icones/mira-symbol.all` | enregistre tous les symboles |
-| Sprites SVG | `@miralabs-tech/icones/sprite/<graisse>-<forme>.svg` | zéro JS, `<use href="…#trash"/>` |
-| Données brutes | `symbols.json`, `ir.json`, `metadata.json` | moteurs non-JS, recherche, outils de design |
-| Frameworks | `adapters/{react,vue,svelte,angular}` | ~30 lignes chacun, aucun SVG dupliqué |
-| Le m de miralabs, comme lettre | `@miralabs-tech/icones/miralabs-m.css` | U+E1B4, posé sur la ligne de base de [Mira Sans](https://github.com/miralabs-tech/mira-sans) ; police de 1,7 ko |
-| Natif | [`native/`](./native/README.md) | un en-tête C99, tout langage par FFI |
-
-```html
-<svg style="inline-size:var(--sui-icon-size-md, var(--mira-icon-size-md));block-size:var(--sui-icon-size-md, var(--mira-icon-size-md))">
-  <use href="/icones/sprite/semibold-fill.svg#trash"/>
-</svg>
+button.innerHTML = symbolToString(trash, { weight: "semibold", shape: "fill", size: "24px", label: "Supprimer" });
 ```
+
+**En React.** Vue, Svelte et Angular ont leur propre composant dans [`adapters/`](./adapters).
 
 ```tsx
 import { Symbol } from "@miralabs-tech/icones/adapters/react/Symbol.tsx";
 import { magnifyingglass } from "@miralabs-tech/icones";
 
-<Symbol symbol={magnifyingglass} weight="medium" tone="hier" label="Rechercher" />
+<Symbol symbol={magnifyingglass} weight="medium" tone="hier" size="24px" label="Rechercher" />
 ```
 
-Un site composé en [Mira Sans](https://github.com/miralabs-tech/mira-sans) peut écrire le m de miralabs comme une lettre, sur la ligne de base, avec un import et une classe :
+**En HTML**, avec une balise et sans framework.
+
+```html
+<script type="module" src="node_modules/@miralabs-tech/icones/dist/mira-symbol.all.js"></script>
+<mira-symbol name="trash" weight="semibold" shape="fill" size="24px" label="Supprimer"></mira-symbol>
+```
+
+**Sans JavaScript**, avec un sprite.
+
+```html
+<svg width="24" height="24" role="img" aria-label="Supprimer">
+  <use href="node_modules/@miralabs-tech/icones/dist/sprite/semibold-fill.svg#trash"/>
+</svg>
+```
+
+**En C**, et dans tout langage qui sait appeler du C, avec un seul en-tête : voir [`native/`](./native/README.fr.md).
+
+### Bon à savoir
+
+- **Taille** : `size` prend n'importe quelle longueur CSS. Il prend aussi `sm`, `md` et `lg`, qui lisent les variables `--sui-icon-size-*`, puis `--mira-icon-size-*`. `md` est la valeur par défaut : définissez sa variable, sinon l'icône remplit son conteneur.
+- **Accessibilité** : `label` est ce que dit un lecteur d'écran. Sans lui, l'icône est cachée aux lecteurs d'écran.
+- **De droite à gauche** : `<mira-symbol>` et les composants retournent les flèches et les listes dans une page qui se lit de droite à gauche. Avec le moteur seul, passez `mirror: true`.
+- **Noms en JavaScript** : `square.and.arrow.up` devient `squareAndArrowUp`, et `5g` devient `_5g`.
+
+### Ce que contient le paquet
+
+| Import | Contenu |
+| --- | --- |
+| `@miralabs-tech/icones` | les icônes, un export chacune |
+| `…/render` | le moteur web : `symbolToString`, `symbolToElement`, `symbolTree` |
+| `…/mira-symbol` | la balise seule ; `MiraSymbol.register(trash)` ajoute les icônes utilisées |
+| `…/mira-symbol.all` | la balise avec toutes les icônes |
+| `…/adapters/*` | les composants React, Vue, Svelte et Angular |
+| `…/sprite/<graisse>-<forme>.svg` | douze sprites |
+| `…/symbols.json`, `…/ir.json`, `…/metadata.json` | les couches, les opérations de dessin, les noms et étiquettes, pour d'autres outils |
+| `…/miralabs-m.css` | le m de miralabs comme lettre |
+
+Chaque [version publiée](https://github.com/miralabs-tech/miralabs-icones/releases) fournit aussi toutes les variantes en fichiers SVG séparés et la police d'icônes.
+
+### Le m comme lettre
+
+Une page composée en [Mira Sans](https://github.com/miralabs-tech/miralabs-font) peut écrire le m de miralabs sur la ligne de base, avec une police de 1,7 ko. Il n'a qu'une graisse, le SemiBold.
 
 ```css
 @import "@miralabs-tech/icones/miralabs-m.css";
@@ -102,64 +102,21 @@ Un site composé en [Mira Sans](https://github.com/miralabs-tech/mira-sans) peut
 <span class="miralabs-m"></span>iralabs
 ```
 
-L'autre façon est de placer `"Miralabs M"` après `"Mira Sans"` dans `font-family` et d'écrire `&#xE1B4;` dans le texte. La lettre n'a qu'une graisse, le SemiBold de Mira Sans.
+## Comment c'est fait
 
-Les symboles marqués `rtl` (flèches, listes…) sont mis en miroir quand le document est de droite à gauche.
+<p align="center"><img src="docs/engines.fr.png" alt="src/data.ts contient les couches et src/ir.ts les change en opérations de dessin, lues par render.js pour le web, par mira_symbols.h pour C, Rust et Python, et par tout autre moteur à travers ir.json" width="100%"></p>
 
----
+Les couches d'une icône deviennent une liste d'opérations de dessin. Le moteur web et le moteur C lisent tous deux cette liste : ils dessinent donc la même icône.
 
-## 📚 Collections
+[CONTRIBUTING.md](./CONTRIBUTING.md) (en anglais) explique comment dessiner une icône et ce que produit le build. Une nouvelle icône donne une version mineure, un dessin corrigé un correctif, une icône renommée ou retirée une version majeure : voir le [changelog](./CHANGELOG.md).
 
-| Collection | Symboles | Collection | Symboles |
-| --- | ---: | --- | ---: |
-| Navigation | 16 | Sécurité & accessibilité | 15 |
-| Flèches | 27 | Réglages | 8 |
-| Actions | 25 | Statut | 9 |
-| Texte & mise en page | 20 | Média | 20 |
-| Fichiers & données | 21 | Météo | 12 |
-| Communication | 15 | Objets | 15 |
-| Gestes & émotions | 8 | Vêtements & accessoires | 36 |
-| Personnes & comptes | 6 | Armes | 18 |
-| Commerce & paiement | 15 | Survie | 14 |
-| Appareils & système | 28 | Formes | 14 |
-| Cartes & lieux | 17 | Manette | 32 |
-| Temps & agenda | 8 | Évocations de marques | 16 |
-| Développement | 22 | | |
-
-Recherche par nom ou par étiquette française dans l'[explorateur](https://miralabs-tech.github.io/miralabs-icones/).
-
----
-
-## 📥 Artefacts de release
-
-Chaque release attache ce que le paquet npm laisse de côté ([release.yml](./.github/workflows/release.yml)) :
-
-| Archive | Contenu |
+| Branche | Ce qu'elle contient |
 | --- | --- |
-| `mira-icones-svg-<version>.zip` | `svg/<graisse>/<forme>/<nom>.svg` — 12 × 437 fichiers |
-| `mira-icones-font-<version>.zip` | `mira-symbols.ttf`, `.woff2`, `.css`, `codepoints.json`, `miralabs-m.ttf`, `.css` |
-| `mira-icones-sprite-<version>.zip` | les 12 sprites `<use>` |
-| `mira-icones-metadata-<version>.zip` | `metadata.json`, `symbols.json`, `ir.json` |
+| `main` | les icônes et leurs moteurs |
+| [`site`](https://github.com/miralabs-tech/miralabs-icones/tree/site) | le site |
 
----
+## Licence
 
-## 🔖 Versions
+[MIT](./LICENSE) pour les dessins, le code et les données. Le m de miralabs est un logo et n'est pas couvert par elle.
 
-Semver côté consommateur : ajouter un symbole = **mineure** ; corriger un tracé = **correctif** ; renommer ou retirer = **majeure**.
-
----
-
-## 🛠️ Contribuer
-
-Couches, règles de dessin, sorties du build et commandes : [CONTRIBUTING.md](./CONTRIBUTING.md).
-
-```sh
-bun install
-bun test         # tests unitaires + audit géométrique (~1 s)
-```
-
----
-
-## 📜 Licence
-
-Dessins, code et données : [MIT](./LICENSE). Marques de tiers : jamais incluses, voir [LICENSE-BRANDS](./LICENSE-BRANDS). Le m de miralabs est l'exception à la licence MIT. `native/vendor/nanosvg*` : zlib.
+Le jeu ne contient aucun logo de tiers : [LICENSE-BRANDS](./LICENSE-BRANDS) dit ce que signifient les noms de marques dans les mots de recherche. Pour faire modifier ou retirer un élément, [ouvrez une issue](https://github.com/miralabs-tech/miralabs-icones/issues). Le moteur C embarque [nanosvg](https://github.com/memononen/nanosvg), sous licence zlib.

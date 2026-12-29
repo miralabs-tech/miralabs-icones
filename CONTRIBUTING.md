@@ -25,7 +25,7 @@ Between the source and the engines sits an **IR** (`src/ir.ts`): one symbol × o
 2. Drawing rules: 24 grid, optical margins ≈ 3, 1.5 stroke, arcs over free curves, points on the half grid (x.5) for a sharp render at 12 px. A dot is a stroke of length 0.01 (it grows with the weight). Eyes, letters and inner lines go in `c`.
 3. Brand names go in tags only, never in a symbol name ([LICENSE-BRANDS](./LICENSE-BRANDS)).
 4. Run `bun run build` (it includes `codegen`), check the symbol on the site (`bun run preview` in a checkout of the [`site`](https://github.com/miralabs-tech/miralabs-icones/tree/site) branch, outline × fill × 6 weights), then `bun test`. A changed drawing updates its geometry snapshot: `bun test test/geometry.test.ts -u`.
-5. A new symbol or collection changes the counts in `test/api.test.ts`, `test/build.test.ts`, both READMEs (text, badge, collections table). Regenerate the preview with `bun scripts/preview.ts` if its selection changes.
+5. A new symbol or collection changes the counts in `test/api.test.ts`, `test/build.test.ts`, both READMEs (text, badge, picture descriptions). Redraw their pictures with `bun scripts/preview.ts` once the site shows the new set, or before with the address given by `bun run preview`: `bun scripts/preview.ts http://localhost:4174/miralabs-icones/`.
 
 The JS identifier of a symbol comes from its name (`square.and.arrow.up` → `squareAndArrowUp`); a reserved word gets a `_` prefix (`2g` → `_2g`, `return` → `_return`).
 
@@ -42,7 +42,7 @@ scripts/build.ts       build runner: codegen, tsc (declarations) and bun build (
 scripts/build-core.ts  pure generation: metadata/symbols/ir.json, esm/*, index.d.ts, sprites, font css, C header
 scripts/miralabs-m.ts  the miralabs m as a one-glyph TTF, on the metrics of Mira Sans
 scripts/font.ts        `--font` step (stroke → outline → woff2, optional dependencies)
-scripts/preview.ts     renders docs/preview.png for the README
+scripts/preview.ts     draws the pictures of the READMEs in docs/: the m of the site, the variants, the engines (StandarGraph)
 test/                  bun test (geometry audit through resvg included); test/browser/ = same audit in Chromium, opt-in
 native/                mira_symbols.h (C99, nanosvg) + generated data + CMake + demo
 adapters/              React, Vue, Svelte, Angular wrappers
