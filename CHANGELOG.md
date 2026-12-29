@@ -4,6 +4,17 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Added
+
+- 20 symbols, most of them drawn by hand or worked around until now in the apps that use the set:
+  - calls: `phone.down`, `phone.arrow.down.left`, `phone.arrow.up.right`, `video.slash`;
+  - weather: `cloud.sun`, `cloud.moon`, `cloud.fog`, `cloud.snow`;
+  - files and people: `doc.badge.plus`, `arrow.up.doc`, `folder.badge.minus`, `person.badge.minus`;
+  - views and code: `plusminus`, `rectangle.split.3x1`, `rectangle.split.1x2`, `chevron.down.chevron.up`;
+  - money, power and states: `piggybank`, `powerplug`, `progress.indicator` (an open ring, made to be spun), `circle.dashed`.
+
+The set grows from 437 to 457 symbols; existing names and codepoints are unchanged.
+
 ## [0.6.1] - 2026-12-29
 
 ### Changed

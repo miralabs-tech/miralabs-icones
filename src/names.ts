@@ -437,7 +437,27 @@ export type SymbolName =
   | "checklist"
   | "clock.arrow.circlepath"
   | "paintpalette"
-  | "m.shard";
+  | "m.shard"
+  | "phone.down"
+  | "phone.arrow.down.left"
+  | "phone.arrow.up.right"
+  | "video.slash"
+  | "cloud.sun"
+  | "cloud.moon"
+  | "cloud.fog"
+  | "cloud.snow"
+  | "doc.badge.plus"
+  | "arrow.up.doc"
+  | "folder.badge.minus"
+  | "person.badge.minus"
+  | "plusminus"
+  | "rectangle.split.3x1"
+  | "rectangle.split.1x2"
+  | "chevron.down.chevron.up"
+  | "piggybank"
+  | "powerplug"
+  | "progress.indicator"
+  | "circle.dashed";
 
 export type SymbolCollection =
   | "navigation"

@@ -54,7 +54,7 @@
       "id": "navigation",
       "label": "Navigation",
       "glyph": "sidebar.left",
-      "count": 16
+      "count": 17
     },
     {
       "id": "fleches",
@@ -78,13 +78,13 @@
       "id": "fichiers",
       "label": "Fichiers & données",
       "glyph": "folder",
-      "count": 21
+      "count": 24
     },
     {
       "id": "communication",
       "label": "Communication",
       "glyph": "bubble.left",
-      "count": 15
+      "count": 19
     },
     {
       "id": "gestes",
@@ -96,19 +96,19 @@
       "id": "personnes",
       "label": "Personnes & comptes",
       "glyph": "person",
-      "count": 6
+      "count": 7
     },
     {
       "id": "commerce",
       "label": "Commerce & paiement",
       "glyph": "creditcard",
-      "count": 15
+      "count": 16
     },
     {
       "id": "appareils",
       "label": "Appareils & système",
       "glyph": "iphone",
-      "count": 28
+      "count": 29
     },
     {
       "id": "cartes",
@@ -126,7 +126,7 @@
       "id": "dev",
       "label": "Développement",
       "glyph": "terminal",
-      "count": 22
+      "count": 23
     },
     {
       "id": "securite",
@@ -144,7 +144,7 @@
       "id": "statut",
       "label": "Statut",
       "glyph": "info.circle",
-      "count": 9
+      "count": 10
     },
     {
       "id": "media",
@@ -156,7 +156,7 @@
       "id": "meteo",
       "label": "Météo",
       "glyph": "sun.max",
-      "count": 12
+      "count": 16
     },
     {
       "id": "objets",
@@ -186,7 +186,7 @@
       "id": "formes",
       "label": "Formes",
       "glyph": "circle",
-      "count": 14
+      "count": 17
     },
     {
       "id": "manette",
@@ -8054,6 +8054,355 @@
       ],
       "fill": false,
       "codepoint": "U+E1B4"
+    },
+    {
+      "name": "phone.down",
+      "id": "phoneDown",
+      "collection": "communication",
+      "tags": [
+        "raccrocher",
+        "fin d'appel",
+        "refuser",
+        "téléphone"
+      ],
+      "rtl": false,
+      "layers": [
+        "p",
+        "pf"
+      ],
+      "fill": true,
+      "codepoint": "U+E1B5"
+    },
+    {
+      "name": "phone.arrow.down.left",
+      "id": "phoneArrowDownLeft",
+      "collection": "communication",
+      "tags": [
+        "appel entrant",
+        "appel reçu",
+        "téléphone"
+      ],
+      "rtl": false,
+      "layers": [
+        "p",
+        "e"
+      ],
+      "fill": true,
+      "codepoint": "U+E1B6"
+    },
+    {
+      "name": "phone.arrow.up.right",
+      "id": "phoneArrowUpRight",
+      "collection": "communication",
+      "tags": [
+        "appel sortant",
+        "appel émis",
+        "téléphone"
+      ],
+      "rtl": false,
+      "layers": [
+        "p",
+        "e"
+      ],
+      "fill": true,
+      "codepoint": "U+E1B7"
+    },
+    {
+      "name": "video.slash",
+      "id": "videoSlash",
+      "collection": "communication",
+      "tags": [
+        "caméra coupée",
+        "sans vidéo",
+        "visio"
+      ],
+      "rtl": false,
+      "layers": [
+        "p",
+        "e"
+      ],
+      "fill": true,
+      "codepoint": "U+E1B8"
+    },
+    {
+      "name": "cloud.sun",
+      "id": "cloudSun",
+      "collection": "meteo",
+      "tags": [
+        "éclaircies",
+        "partiellement nuageux",
+        "nuage et soleil",
+        "météo"
+      ],
+      "rtl": false,
+      "layers": [
+        "p",
+        "e"
+      ],
+      "fill": true,
+      "codepoint": "U+E1B9"
+    },
+    {
+      "name": "cloud.moon",
+      "id": "cloudMoon",
+      "collection": "meteo",
+      "tags": [
+        "nuit nuageuse",
+        "nuage et lune",
+        "météo"
+      ],
+      "rtl": false,
+      "layers": [
+        "p",
+        "e"
+      ],
+      "fill": true,
+      "codepoint": "U+E1BA"
+    },
+    {
+      "name": "cloud.fog",
+      "id": "cloudFog",
+      "collection": "meteo",
+      "tags": [
+        "brouillard",
+        "brume",
+        "météo"
+      ],
+      "rtl": false,
+      "layers": [
+        "p",
+        "e"
+      ],
+      "fill": true,
+      "codepoint": "U+E1BB"
+    },
+    {
+      "name": "cloud.snow",
+      "id": "cloudSnow",
+      "collection": "meteo",
+      "tags": [
+        "neige",
+        "flocons",
+        "hiver",
+        "météo"
+      ],
+      "rtl": false,
+      "layers": [
+        "p",
+        "e"
+      ],
+      "fill": true,
+      "codepoint": "U+E1BC"
+    },
+    {
+      "name": "doc.badge.plus",
+      "id": "docBadgePlus",
+      "collection": "fichiers",
+      "tags": [
+        "nouveau fichier",
+        "ajouter un document",
+        "créer"
+      ],
+      "rtl": false,
+      "layers": [
+        "e",
+        "c"
+      ],
+      "fill": true,
+      "codepoint": "U+E1BD"
+    },
+    {
+      "name": "arrow.up.doc",
+      "id": "arrowUpDoc",
+      "collection": "fichiers",
+      "tags": [
+        "envoyer un fichier",
+        "importer un document",
+        "téléverser",
+        "upload"
+      ],
+      "rtl": false,
+      "layers": [
+        "e",
+        "c"
+      ],
+      "fill": true,
+      "codepoint": "U+E1BE"
+    },
+    {
+      "name": "folder.badge.minus",
+      "id": "folderBadgeMinus",
+      "collection": "fichiers",
+      "tags": [
+        "retirer un dossier",
+        "supprimer un dossier"
+      ],
+      "rtl": false,
+      "layers": [
+        "e",
+        "c"
+      ],
+      "fill": true,
+      "codepoint": "U+E1BF"
+    },
+    {
+      "name": "person.badge.minus",
+      "id": "personBadgeMinus",
+      "collection": "personnes",
+      "tags": [
+        "retirer un contact",
+        "exclure",
+        "supprimer un utilisateur"
+      ],
+      "rtl": false,
+      "layers": [
+        "p",
+        "e"
+      ],
+      "fill": true,
+      "codepoint": "U+E1C0"
+    },
+    {
+      "name": "plusminus",
+      "id": "plusminus",
+      "collection": "dev",
+      "tags": [
+        "modifications",
+        "différences",
+        "diff",
+        "plus ou moins"
+      ],
+      "rtl": false,
+      "layers": [
+        "p"
+      ],
+      "fill": false,
+      "codepoint": "U+E1C1"
+    },
+    {
+      "name": "rectangle.split.3x1",
+      "id": "rectangleSplit3x1",
+      "collection": "formes",
+      "tags": [
+        "tableau",
+        "kanban",
+        "trois colonnes",
+        "vue divisée"
+      ],
+      "rtl": false,
+      "layers": [
+        "e",
+        "c"
+      ],
+      "fill": true,
+      "codepoint": "U+E1C2"
+    },
+    {
+      "name": "rectangle.split.1x2",
+      "id": "rectangleSplit1x2",
+      "collection": "formes",
+      "tags": [
+        "deux rangées",
+        "séparer",
+        "haut et bas",
+        "vue divisée"
+      ],
+      "rtl": false,
+      "layers": [
+        "e",
+        "c"
+      ],
+      "fill": true,
+      "codepoint": "U+E1C3"
+    },
+    {
+      "name": "chevron.down.chevron.up",
+      "id": "chevronDownChevronUp",
+      "collection": "navigation",
+      "tags": [
+        "tout replier",
+        "refermer",
+        "réduire"
+      ],
+      "rtl": false,
+      "layers": [
+        "p"
+      ],
+      "fill": false,
+      "codepoint": "U+E1C4"
+    },
+    {
+      "name": "piggybank",
+      "id": "piggybank",
+      "collection": "commerce",
+      "tags": [
+        "tirelire",
+        "épargne",
+        "économies",
+        "livret"
+      ],
+      "rtl": false,
+      "layers": [
+        "p",
+        "e",
+        "c"
+      ],
+      "fill": true,
+      "codepoint": "U+E1C5"
+    },
+    {
+      "name": "powerplug",
+      "id": "powerplug",
+      "collection": "appareils",
+      "tags": [
+        "prise",
+        "brancher",
+        "connexion",
+        "secteur",
+        "alimentation"
+      ],
+      "rtl": false,
+      "layers": [
+        "p",
+        "e"
+      ],
+      "fill": true,
+      "codepoint": "U+E1C6"
+    },
+    {
+      "name": "progress.indicator",
+      "id": "progressIndicator",
+      "collection": "statut",
+      "tags": [
+        "chargement",
+        "en cours",
+        "patienter",
+        "spinner",
+        "loader"
+      ],
+      "rtl": false,
+      "layers": [
+        "p"
+      ],
+      "fill": false,
+      "codepoint": "U+E1C7"
+    },
+    {
+      "name": "circle.dashed",
+      "id": "circleDashed",
+      "collection": "formes",
+      "tags": [
+        "vide",
+        "inconnu",
+        "emplacement",
+        "pointillés"
+      ],
+      "rtl": false,
+      "layers": [
+        "p"
+      ],
+      "fill": false,
+      "codepoint": "U+E1C8"
     }
   ]
 }
