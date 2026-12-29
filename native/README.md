@@ -1,73 +1,118 @@
-# `native/` — rendu natif de référence (C99)
+# The C engine
 
-Un seul en-tête, `mira_symbols.h`, qui implémente l'IR de `src/ir.ts` au-dessus de [nanosvg](https://github.com/memononen/nanosvg) (`vendor/`, licence zlib). Les données viennent de `mira_symbols_data.h`, **généré** par `bun run build` à partir de `src/data.ts` — ne pas l'éditer.
+> One C99 header that draws the icons into an 8-bit mask.
 
-Le moteur rend un **masque de couverture 8 bits** (0 transparent → 255 plein), comme FreeType rend un glyphe : la couleur, le format de pixel, la composition et le GPU éventuel restent du côté de l'hôte. Aucun état global, aucune allocation persistante, CPU seulement (un icône de 24 px se rasterise en quelques dizaines de microsecondes ; mettre en cache par `(id, graisse, forme, taille)`).
+📖 English · [Français](./README.fr.md) · [Miralabs Icônes](../README.md)
 
-## API
+`mira_symbols.h` is the only header you include. It is built on [nanosvg](https://github.com/memononen/nanosvg), kept in `vendor/` under the zlib license. The data come from `mira_symbols_data.h`: `bun run build` generates it from `src/data.ts`, so never edit it by hand.
 
-```c
-int   mira_symbol_count(void);
-int   mira_symbol_find(const char *name);                 /* index, ou -1 */
-const MiraSymbolInfo *mira_symbol_info(int id);           /* nom, collection, tags, rtl */
-float mira_weight_stroke(MiraWeight w);                   /* 1 · 1.25 · 1.5 · 1.75 · 2 · 2.4 */
-int   mira_symbol_raster(int id, MiraWeight w, MiraShape s, int size_px, unsigned char *out, int stride);
-int   mira_symbol_raster_stroke(int id, float stroke_width, MiraShape s, int size_px, unsigned char *out, int stride);
-```
+The engine returns a coverage mask, where 0 is transparent and 255 is full, as FreeType does for a glyph. Colour, pixel format, blending and GPU stay with the host. It has no global state and no lasting allocation, and it runs on the CPU only. Cache the mask by (icon, weight, shape, size).
 
-`MiraWeight` : `MIRA_THIN … MIRA_BOLD`. `MiraShape` : `MIRA_OUTLINE`, `MIRA_FILL`. `out` reçoit `size_px` lignes de `size_px` octets, espacées de `stride` octets.
+## Build it
 
-## Compiler
+With CMake, from the root of the repository:
 
 ```sh
-cd native && cmake -B build && cmake --build build --config Release
-./build/mira_demo trash 96 fill semibold      # → out.pgm
-cmake -B build-shared -DBUILD_SHARED_LIBS=ON  # → mira_symbols.dll / libmira_symbols.so
+cd native
+cmake -B build
+cmake --build build --config Release
+./build/mira_demo trash 96 fill semibold
 ```
 
-Ou sans CMake : un fichier `.c` qui fait `#define MIRA_SYMBOLS_IMPLEMENTATION` puis `#include "mira_symbols.h"` (MSVC : `/utf-8`, les tags sont en UTF-8).
+The demo writes the icon to `out.pgm`. With Visual Studio, the binaries are in `build/Release/`, so run `./build/Release/mira_demo`.
 
-## Depuis un autre langage
+For a shared library:
 
-**Python (ctypes)**
-
-```python
-import ctypes
-lib = ctypes.CDLL("./build-shared/libmira_symbols.so")
-idx = lib.mira_symbol_find(b"trash")
-buf = (ctypes.c_ubyte * (24 * 24))()
-lib.mira_symbol_raster(idx, 2, 0, 24, buf, 24)   # regular, outline
+```sh
+cmake -B build-shared -DBUILD_SHARED_LIBS=ON
+cmake --build build-shared --config Release
 ```
 
-**Rust** : préférer `tiny-skia` sur `dist/ir.json` (une cinquantaine de lignes, pas de FFI) ; sinon `bindgen` sur cet en-tête.
+It writes `libmira_symbols.so` on Linux, `libmira_symbols.dylib` on macOS and `libmira_symbols.dll` with MinGW, in `build-shared/`. With Visual Studio, it writes `build-shared/Release/mira_symbols.dll`.
 
-**LurLang (runner App-tier)** — une native au-dessus de l'en-tête, dans le style de `host_fill_rect` :
+Without CMake, put this in one `.c` file of your project:
 
 ```c
-/* drawSymbol(name: string, x, y, size, weight, fill, r, g, b, a) — teinte + alpha-blend dans le DIB. */
-static LurResult host_draw_symbol(LurVM *vm) {
-  int64_t a = lur_pop_int(vm), b = lur_pop_int(vm), g = lur_pop_int(vm), r = lur_pop_int(vm);
-  int64_t fill = lur_pop_int(vm), weight = lur_pop_int(vm), size = lur_pop_int(vm), y0 = lur_pop_int(vm), x0 = lur_pop_int(vm);
-  char *name = NULL; size_t len = 0;
-  if (lur_pop_string(vm, &name, &len) == LUR_OK && name != NULL) {
-    int id = mira_symbol_find(name), s = (int)size, px, py;
-    unsigned char *cov = id >= 0 ? cache_get(id, weight, fill, s) : NULL;   /* mira_symbol_raster une fois par clé */
-    if (cov != NULL) for (py = 0; py < s; py++) for (px = 0; px < s; px++) {
-      int c = cov[py * s + px] * (int)a / 255, X = (int)x0 + px, Y = (int)y0 + py;
-      if (c == 0 || X < 0 || Y < 0 || X >= g_fb_w || Y >= g_fb_h) continue;
-      uint32_t *d = &g_bits[Y * g_fb_w + X];
-      int dr = (*d >> 16) & 255, dg = (*d >> 8) & 255, db = *d & 255;
-      *d = pack_rgb(dr + ((int)r - dr) * c / 255, dg + ((int)g - dg) * c / 255, db + ((int)b - db) * c / 255);
+#define MIRA_SYMBOLS_IMPLEMENTATION
+#include "mira_symbols.h"
+```
+
+Keep `mira_symbols_data.h` and `vendor/` next to the header. With MSVC, compile with `/utf-8`, because the tags are in UTF-8. On Linux, link with `-lm`.
+
+## The functions
+
+```c
+int mira_symbol_count(void);
+int mira_symbol_find(const char *name);
+const MiraSymbolInfo *mira_symbol_info(int id);
+float mira_weight_stroke(MiraWeight weight);
+int mira_symbol_raster(int id, MiraWeight weight, MiraShape shape, int size_px, unsigned char *out, int stride);
+int mira_symbol_raster_stroke(int id, float stroke_width, MiraShape shape, int size_px, unsigned char *out, int stride);
+```
+
+- `mira_symbol_find` returns the index of an icon, or -1.
+- `mira_symbol_info` returns the name, collection, tags and right-to-left flag of an icon, or `NULL`.
+- `MiraWeight` goes from `MIRA_THIN` to `MIRA_BOLD`: `MIRA_THIN`, `MIRA_LIGHT`, `MIRA_REGULAR`, `MIRA_MEDIUM`, `MIRA_SEMIBOLD`, `MIRA_BOLD`. Their stroke widths are 1, 1.25, 1.5, 1.75, 2 and 2.4 on the grid of 24.
+- `MiraShape` is `MIRA_OUTLINE` or `MIRA_FILL`.
+- `out` receives `size_px` rows of `size_px` bytes.
+- `stride` is the number of bytes from one row to the next, at least `size_px`.
+- The two raster functions return 0, or -1 when an argument is wrong or memory runs out.
+- `mira_symbol_raster_stroke` takes any stroke width instead of a weight.
+
+## Draw the mask in colour
+
+This function draws `trash` at 24 px into a buffer of 32-bit `0x00RRGGBB` pixels.
+
+```c
+#include <stdint.h>
+#include "mira_symbols.h"
+
+void draw_trash(uint32_t *pixels, int width, int height, int x, int y, uint32_t rgb) {
+  unsigned char mask[24 * 24];
+  if (mira_symbol_raster(mira_symbol_find("trash"), MIRA_REGULAR, MIRA_OUTLINE, 24, mask, 24) != 0) return;
+  for (int j = 0; j < 24; j++) for (int i = 0; i < 24; i++) {
+    int px = x + i, py = y + j, a = mask[j * 24 + i];
+    if (px < 0 || py < 0 || px >= width || py >= height) continue;
+    uint32_t old = pixels[py * width + px], mixed = 0;
+    for (int s = 0; s < 24; s += 8) {
+      int from = (old >> s) & 255, to = (rgb >> s) & 255;
+      mixed |= (uint32_t)(from + (to - from) * a / 255) << s;
     }
+    pixels[py * width + px] = mixed;
   }
-  lur_free_string(name);
-  lur_push_int(vm, 0);
-  return LUR_OK;
 }
 ```
 
-Déclarer `native drawSymbol(name: string, x: int, y: int, size: int, weight: int, fill: int, r: int, g: int, b: int, a: int)` dans `app.natives` et lier `mira_symbols.c` au runner. C'est une extension de la surface App-tier (ADR-070) : n'importe quelle UI a besoin d'icônes et d'alpha, ce n'est pas un besoin Embed-tier.
+## From another language
 
-## Sans C du tout
+**Python**, with `ctypes`. Build the shared library, then run this from `native/`. The script picks the file for your system. With MinGW, replace `Release/mira_symbols.dll` with `libmira_symbols.dll`.
 
-`dist/ir.json` décrit chaque symbole comme une liste d'opérations `{ kind, d, w: [k, c], cut }` : n'importe quel rasteriseur de chemins (Skia, Cairo, tiny-skia, Blend2D, ThorVG, `<canvas>`) l'implémente en une boucle — trait de largeur `k·sw + c` (≤ 0 : rien), `cut` multiplie la couverture par `1 − couverture(cut)`, union ordonnée `a + b − a·b`. Extrémités et jointures rondes, remplissage nonzero, grille 24.
+```python
+import ctypes
+import sys
+from pathlib import Path
+
+files = {"win32": "Release/mira_symbols.dll", "darwin": "libmira_symbols.dylib"}
+path = Path("build-shared").resolve() / files.get(sys.platform, "libmira_symbols.so")
+lib = ctypes.CDLL(str(path))
+
+icon = lib.mira_symbol_find(b"trash")
+mask = (ctypes.c_ubyte * (24 * 24))()
+if icon < 0 or lib.mira_symbol_raster(icon, 2, 0, 24, mask, 24) != 0:
+    sys.exit("render failed")
+print(sum(value > 0 for value in mask), "pixels drawn")
+```
+
+The numbers `2` and `0` are `MIRA_REGULAR` and `MIRA_OUTLINE`.
+
+**Rust**: prefer [tiny-skia](https://github.com/linebender/tiny-skia) on `dist/ir.json`, with no FFI. Otherwise, run `bindgen` on the header.
+
+## Without C
+
+`dist/ir.json`, written by `bun run build`, describes each icon in each shape as a list of operations `{ kind, d, w: [k, c], cut }`. Any path renderer can draw it, for example Skia, Cairo, tiny-skia or `<canvas>`.
+
+- `kind` is `fill` or `stroke`, and `d` is an SVG path on the grid of 24.
+- A stroke is `k·sw + c` wide, where `sw` is the width of the weight. When the result is 0 or less, draw nothing.
+- Each shape in `cut` multiplies the coverage of its operation by `1 − coverage(cut)`.
+- The operations are joined in order: `a + b − a·b`.
+- Caps and joins are round, and the fill rule is nonzero.

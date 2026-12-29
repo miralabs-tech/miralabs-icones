@@ -38,6 +38,7 @@
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
+    "@standarx/graph": "^1.5.1",
     "@types/bun": "^1.4.1",
     "@vitest/browser-playwright": "^4.1.11",
     "happy-dom": "^20.14.0",
