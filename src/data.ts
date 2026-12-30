@@ -1,5 +1,5 @@
-// The source of the set: names, tags, collections and drawings. Everything is drawn by hand here, on a grid of 24:
-// no path comes from another set. Names follow the SF convention (object.modifier).
+// The source of the set: names, tags, collections and drawings. Everything is drawn by hand here, on a grid of 24,
+// but the letters and signs, which the generator of Mira Sans writes (signs.json): no path comes from another set. Names follow the SF convention (object.modifier).
 // The drawings take the shapes of Mira Sans: square ends and corners, one true arch, one cut slope (CONTRIBUTING.md).
 // The round drawings of the same symbols are in data.round.ts.
 //
@@ -18,6 +18,7 @@
 // A number written [a k] in a path is a + k × the stroke width.
 
 import type { CategoryDef, SymbolData, SymbolIndex, SymbolSource, WeightDef } from "./types.js";
+import signs from "./signs.json" with { type: "json" };
 
 const R = (n: number): number => Math.round(n * 100) / 100;
 export const circle = (cx: number, cy: number, r: number): string => `M${R(cx - r)} ${cy}a${r} ${r} 0 1 0 ${R(2 * r)} 0a${r} ${r} 0 1 0 ${R(-2 * r)} 0z`;
@@ -95,9 +96,10 @@ const trim = (n: number, digits: number): string => String(+n.toFixed(digits)).r
 const lin = (a: number, k: number): string => (Math.abs(k) < 0.0005 ? trim(a, 3) : `[${trim(a, 3)} ${trim(k, 3)}]`);
 const numbers = (args: string): Point[] => (args.match(/\[[^\]]+\]|-?(?:\d*\.)?\d+/g) ?? []).map((n) => (n[0] === "[" ? (n.slice(1, -1).split(" ").map(Number) as [number, number]) : [Number(n), 0]));
 
-function lines(d: string, sw: number): Segment[][] {
+/** The strokes of a path, their directions read at a stroke of 1. */
+function lines(d: string): Segment[][] {
   const all: Segment[][] = [];
-  const spot = ({ a, k }: Place): Point => [a[0] + k[0] * sw, a[1] + k[1] * sw];
+  const spot = ({ a, k }: Place): Point => [a[0] + k[0], a[1] + k[1]];
   let last: Place = { a: [0, 0], k: [0, 0] };
   for (const [, cmd, args] of d.matchAll(/([MLHVA])([^MLHVA]*)/g)) {
     const n = numbers(args), place = (x: Point, y: Point): Place => ({ a: [x[0], y[0]], k: [x[1], y[1]] });
@@ -105,7 +107,7 @@ function lines(d: string, sw: number): Segment[][] {
       last = place(n[0], n[1]);
       all.push([]);
     } else if (cmd === "A") {
-      const to = place(n[5], n[6]), at = spot(last), [x, y] = spot(to), r = n[0][0] + n[0][1] * sw, large = n[3][0], turn = n[4][0] ? 1 : -1;
+      const to = place(n[5], n[6]), at = spot(last), [x, y] = spot(to), r = n[0][0] + n[0][1], large = n[3][0], turn = n[4][0] ? 1 : -1;
       const dx = x - at[0], dy = y - at[1], chord = Math.hypot(dx, dy);
       if (chord > 1.95 * r) throw new Error(`write a half turn as two quarters: a rounded radius moves its centre, in ${d}`);
       const rise = Math.sqrt(r * r - (chord * chord) / 4) * (large === n[4][0] ? -1 : 1);
@@ -128,14 +130,12 @@ function lines(d: string, sw: number): Segment[][] {
 
 /**
  * The outline of open strokes (absolute M L H V A, numbers [a k] allowed), every vertex linear in the stroke width.
- * Its ends are square, cut by the slope (`cut`), or level, as a slanted stroke stops on a bar (`level`). An arc meets
- * its neighbours on their tangent, and is cut only within 20° of its radius: further, the vertices would not be linear.
- * The lower lip of a mouth, as in the €, takes the slope mirrored.
- * Directions are read at the width `sw`.
+ * Its ends are square, or cut by the slope (`cut`). An arc meets its neighbours on their tangent, and is cut only
+ * within 20° of its radius: further, the vertices would not be linear.
  * @internal
  */
-export function out(d: string, cut: Ends = "", level: Ends = "", sw = 1): string {
-  return lines(d, sw).map((line) => {
+export function out(d: string, cut: Ends = ""): string {
+  return lines(d).map((line) => {
     const vertex = (i: number, side: 1 | -1): string => {
       const before = line[i - 1], after = line[i], p = after ? after.from : before.to;
       let v: Point;
@@ -145,12 +145,11 @@ export function out(d: string, cut: Ends = "", level: Ends = "", sw = 1): string
         if ((before.arc || after.arc) && dot < 0.9999) throw new Error(`arc off its tangent in ${d}`);
         v = [(a[0] + b[0]) / (1 + dot), (a[1] + b[1]) / (1 + dot)];
       } else {
-        const u = after ? after.start : before.end, here = (ends: Ends) => ends === "both" || ends === (after ? "start" : "end");
+        const u = after ? after.start : before.end;
         v = [-u[1], u[0]];
-        if (here(level)) v = [1 / v[0], 0];
-        else if (here(cut)) {
-          const arc = (after ?? before).arc, low = arc && v[0] * v[1] > 0;
-          const along: Point = low ? [1, SLOPE] : !arc && Math.abs(u[0]) > Math.abs(u[1]) + 0.01 ? [SLOPE, -1] : [1, -SLOPE], across = v[0] * along[0] + v[1] * along[1];
+        if (cut === "both" || cut === (after ? "start" : "end")) {
+          const { arc } = after ?? before;
+          const along: Point = !arc && Math.abs(u[0]) > Math.abs(u[1]) + 0.01 ? [SLOPE, -1] : [1, -SLOPE], across = v[0] * along[0] + v[1] * along[1];
           if (arc && Math.abs(across) < 0.94 * Math.hypot(1, SLOPE)) throw new Error(`arc cut off the slope in ${d}`);
           v = [along[0] / across, along[1] / across];
         }
@@ -173,69 +172,43 @@ export function shard(x: number, y: number, on: "middle" | "foot" | "top" = "mid
   return `M${lin(x, -wide / 2)} ${lin(y, top + high + lean)}L${lin(x, wide / 2)} ${lin(y, top + high - lean)}V${lin(y, top - lean)}L${lin(x, -wide / 2)} ${lin(y, top + lean)}z`;
 }
 
-/** Outlines at a share of the stroke width: small letters that stay open in Bold. */
-const lighter = (d: string, share: number): string => d.replace(/\[(\S+) ([^\]]+)\]/g, (_, a, k) => lin(Number(a), Number(k) * share));
-
-/** The foot of a stroked letter, half a stroke past its line as the edge of a bar is: two square corners, back to back. */
-const foot = (x: number, y: number): string => `M${trim(x - 0.05, 2)} ${y}H${x}V${y - 1}M${trim(x + 0.05, 2)} ${y}H${x}V${y - 1}`;
-
-type Stroke = readonly [path: string, cut?: Ends, level?: Ends];
 /**
- * Letters and figures of Mira Sans SemiBold (generator/glyphs, in mira-sans), in squares of one stroke: the width between
- * the outer centre lines, which are 5.5 squares apart in height, then the strokes, or an area written as it is.
- * The ink of every letter ends half a stroke outside that box, on its four sides and at every weight: a square end is
- * written [5.5 .5], a cut one [0 -.18] (0.5 - SLOPE / 2). A level end lands with its corner on the edge of its bar.
- * The dot of ! and ? goes a quarter of a stroke lower: they stand alone, so that quarter is shared between head and foot.
+ * A letter or sign of Mira Sans: its width between its outer centre lines, those of its head and foot, and its outline.
+ * Lengths are in squares, `y` goes downwards, and with a stroke of one square a sign is the one of the SemiBold.
  */
-const GLYPHS: Readonly<Record<string, readonly [width: number, ...parts: (Stroke | string)[]]>> = {
-  1: [1.25, "M[0 -.5] [.8 1.14]L1.25 [0 .82]V[0 -.18]L[0 -.5] [.8 .14]z", ["M1.25 [0 -.18]V[5.5 .5]", "start"]],
-  2: [3.5, ["M-.0789 1.0009A2.1713 2.1713 0 0 1 1.75 0A1.75 1.75 0 0 1 3.5 1.75V1.8055A.9625 .9625 0 0 1 3.1616 2.5382L[0 .2711] [5.5 -.5]", "", "end"], ["M[0 -.5] 5.5H[3.5 .5]"]],
-  3: [3.5, ["M-.0789 1.0009A2.1713 2.1713 0 0 1 1.75 0H1.9375A1.3125 1.3125 0 0 1 3.25 1.3125A1.3125 1.3125 0 0 1 1.9375 2.625H1.25"], ["M1.25 2.625H2.0625A1.4375 1.4375 0 0 1 3.5 4.0625A1.4375 1.4375 0 0 1 2.0625 5.5H1.75A2.1713 2.1713 0 0 1 -.0789 4.4991"]],
-  4: [3.75, ["M[0 .0989] [4.25 -.5]L[3 -.5361] [0 .1631]", "end", "start"], ["M[0 -.5] 4.25H[3.75 .5]"], ["M3 [0 -.18]V[5.5 .5]", "start"]],
-  5: [3.5, ["M[3.25 .18] 0H0V2.5H2A1.5 1.5 0 0 1 3.5 4A1.5 1.5 0 0 1 2 5.5H1.75A2.1713 2.1713 0 0 1 -.0789 4.4991", "start"]],
-  A: [4, ["M0 [5.5 .5]V0H2A2 2 0 0 1 4 2V[5.5 .5]"], ["M0 4H4"]],
-  B: [3.75, ["M0 0H2.1875A1.3125 1.3125 0 0 1 3.5 1.3125A1.3125 1.3125 0 0 1 2.1875 2.625H0"], ["M0 2.625H2.3125A1.4375 1.4375 0 0 1 3.75 4.0625A1.4375 1.4375 0 0 1 2.3125 5.5H0"], ["M0 [0 -.5]V[5.5 .5]"]],
-  E: [3, ["M[3 .5] 0H0V5.5H[3 .5]"], ["M0 2.625H[2.75 .18]", "end"]],
-  G: [4.25, ["M4.1709 1.5506A2.125 2.125 0 0 0 2.125 0A2.125 2.125 0 0 0 0 2.125V3.375A2.125 2.125 0 0 0 2.125 5.5A2.125 2.125 0 0 0 4.25 3.375V[3.25 -.5]", "start"], ["M2.25 3.25H4.25"]],
-  L: [2.75, ["M0 [0 -.18]V5.5H[2.75 .5]", "start"]],
-  R: [3.75, ["M0 [5.5 .5]V0H2.25A1.5 1.5 0 0 1 3.75 1.5A1.5 1.5 0 0 1 2.25 3H0"], ["M0 3H1.5A2.25 2.25 0 0 1 3.75 5.25V[5.5 .5]"]],
-  S: [3.5, ["M3.5789 1.0009A2.1713 2.1713 0 0 0 1.75 0H1.3125A1.3125 1.3125 0 0 0 0 1.3125A1.3125 1.3125 0 0 0 1.3125 2.625H2.0625A1.4375 1.4375 0 0 1 3.5 4.0625A1.4375 1.4375 0 0 1 2.0625 5.5H1.75A2.1713 2.1713 0 0 1 -.0789 4.4991"]],
-  T: [4, ["M[0 -.18] 0H[4 .5]", "start"], ["M2 0V[5.5 .5]"]],
-  U: [4, ["M0 [0 -.5]V3.5A2 2 0 0 0 2 5.5H4V[0 -.5]"]],
-  X: [4,
-    ["M0 [5.5 .5]A[.7127 1.4254] [.7127 1.4254] 0 0 1 [.1562 .3123] [5.0548 -.3904]L[3.8438 -.3123] [.4452 .3904]A[.7127 1.4254] [.7127 1.4254] 0 0 0 4 [0 -.5]"],
-    ["M4 [5.5 .5]A[.7127 1.4254] [.7127 1.4254] 0 0 0 [3.8438 -.3123] [5.0548 -.3904]L[.1562 .3123] [.4452 .3904]A[.7127 1.4254] [.7127 1.4254] 0 0 1 0 [0 -.5]"]],
-  Y: [4, ["M0 [0 -.5]V1A2 2 0 0 0 2 3A2 2 0 0 0 4 1V[0 -.5]"], ["M2 3V[5.5 .5]"]],
-  "!": [0, ["M0 [0 -.625]V[4.946 -.945]", "end"], "M[0 -.5] [5.348 -.375]V[5.5 .625]L[0 .5] [5.5 -.015]V[5.348 -1.015]z"],
-  "?": [3.25, ["M-.0789 [.9325 -.125]A2.0229 2.0229 0 0 1 1.625 [0 -.125]H[1.464 .338]A[1.786 -.338] [1.786 -.338] 0 0 1 3.25 [1.786 -.463]V[2.214 -.787]A[1.786 -.338] [1.786 -.338] 0 0 1 [1.464 .338] [4 -1.125]H[1.625 -.5]"],
-    ["M1.625 [4 -1.625]V[4.946 -.945]", "end"], "M[1.625 -.5] [5.348 -.375]V[5.5 .625]L[1.625 .5] [5.5 -.015]V[5.348 -1.015]z"],
-  "€": [4.18, ["M4.2165 1.2875A1.9 1.9 0 0 0 2.418 0A1.9 1.9 0 0 0 .518 1.9V3.6A1.9 1.9 0 0 0 2.418 5.5A1.9 1.9 0 0 0 4.2165 4.2125", "both"],
-    "M[-.25 -.25] [2.179 -.339]V[2.179 .339]H[2.508 .16]L[2.508 .594] [2.179 -.339]z", "M[-.25 -.25] [3.321 -.339]V[3.321 .339]H[2.508 .16]L[2.508 .594] [3.321 -.339]z"],
-  Z: [3.5, ["M[0 .1177] [5.5 -.5]L[3.5 -.1177] [0 .5]", "", "both"], ["M[0 -.18] 0H[3.5 .5]", "start"], ["M[0 -.5] 5.5H[3.5 .5]"]],
-};
+interface Sign { width: number; head: number; foot: number; path: string }
+/** Copied from icons/signs.json of miralabs-font, which generator/icons.lur writes: never edited here. */
+const SIGNS: Readonly<Record<string, Sign>> = signs;
 
 /** Every label that `word` wrote, with the outline of each of its letters: `bun run audit` measures their ink. @internal */
 export const WORDS: Map<string, readonly string[]> = new Map();
 
-/** A word in outlined strokes, the middle of its ink at (x, y): `high` between its top and bottom centre lines, `gap` between two letters, `share` of the stroke. */
+/** A word, the middle of its ink at (x, y): `high` is a capital between its top and bottom centre lines, `gap` the white between two letters, `share` the part of the stroke they take. */
 function word(text: string, x: number, y: number, high: number, gap = 2.5, share = 1): string {
-  const k = high / 5.5;
-  let left = x - ([...text].reduce((sum, letter) => sum + GLYPHS[letter][0] * k, 0) + gap * (text.length - 1)) / 2;
-  const letters = [...text].map((letter) => {
-    const [width, ...parts] = GLYPHS[letter], from = left;
-    const across = ([a, by]: Point) => lin(from + a * k, by), down = ([a, by]: Point) => lin(y + (a - 2.75) * k, by), size = ([a, by]: Point) => lin(a * k, by);
-    const placed = (d: string) => d.replace(/([MLHVA])([^MLHVAz]*)/g, (_, cmd: string, args: string) => {
+  const k = high / 5.5, line = [...text].map((letter) => SIGNS[letter]);
+  const middle = (Math.min(...line.map(({ head }) => head)) + Math.max(...line.map(({ foot }) => foot))) / 2;
+  let left = x - (line.reduce((sum, { width }) => sum + width * k, 0) + gap * (text.length - 1)) / 2;
+  const letters = line.map(({ width, path }) => {
+    const from = left;
+    const across = ([a, by]: Point) => lin(from + a * k, by * share), down = ([a, by]: Point) => lin(y + (a - middle) * k, by * share), size = ([a, by]: Point) => lin(a * k, by * share);
+    left += width * k + gap;
+    return path.replace(/([MLHVAC])([^MLHVACz]*)/g, (_, cmd: string, args: string) => {
       const n = numbers(args);
       if (cmd === "H") return `H${across(n[0])}`;
       if (cmd === "V") return `V${down(n[0])}`;
       if (cmd === "A") return `A${size(n[0])} ${size(n[1])} 0 ${n[3][0]} ${n[4][0]} ${across(n[5])} ${down(n[6])}`;
-      return `${cmd}${across(n[0])} ${down(n[1])}`;
+      return `${cmd}${n.map((v, i) => (i % 2 ? down(v) : across(v))).join(" ")}`;
     });
-    left += width * k + gap;
-    return lighter(parts.map((part) => (typeof part === "string" ? placed(part) : out(placed(part[0]), part[1], part[2], k))).join(""), share);
   });
   WORDS.set(letters.join(""), letters);
   return letters.join("");
+}
+
+/** The centre line of a ring, halfway between its two outlines: they turn opposite ways, and start a quarter apart. */
+function ringLine(outer: string, inner: string): string {
+  const [a, b] = [numbers(outer), numbers(inner)], half = (i: number, k: 0 | 1) => (a[i][k] + b[2 * ((15 - (i >> 1)) % 12) + (i % 2)][k]) / 2;
+  const [x, y, ...rest] = a.map((_, i) => lin(half(i, 0), half(i, 1)));
+  return `M${x} ${y}C${rest.join(" ")}z`;
 }
 
 /** A disc of radius r + k·sw. @internal */
@@ -283,10 +256,8 @@ const PINS = out("M8 5.57V2.75", "end") + out("M16 5.57V2.75", "end"), MONTH = s
 const BATTERY = { e: surface(2.5, 7.5, 19.5, 16.5), p: "M21.75 10.5V13.5", cut: false }, CHARGE = "M5 14.25V9.75H15.5A1.5 1.5 0 0 1 17 11.25V14.25z";
 const [SAND_TOP, SAND_FOOT, PLATES] = ["M7.5 3.5H16.5V7L12 12 7.5 7z", "M7.5 20.5H16.5V17L12 12 7.5 17z", "M6 3.5H18M6 20.5H18"];
 const CUBE = "M12 3L20 7.5V16.5L12 21 4 16.5V7.5z", FACES = "M4 7.5L12 12 20 7.5M12 12V21";
-const FIGURES = ["1", "2", "3"].map((figure, i) => word(figure, 4.25, 4.5 + 7.5 * i, 5.25, 0, 0.75)).join("");
-/** The A of a text and its a, stroked, 11 and 7.5 high on one foot. */
-const CAPITAL = (x: number): string => `M${x} 17.5V6.5H${x + 4}A4 4 0 0 1 ${x + 8} 10.5V17.5M${x} 14.5H${x + 8}${foot(x, 17.5)}${foot(x + 8, 17.5)}`;
-const SMALL = (x: number): string => `M${trim(x - 0.16, 2)} 11.86A4.05 4.05 0 0 1 ${x + 3.25} 10A3.25 3.25 0 0 1 ${x + 6.5} 13.25V17.5H${x + 1.75}A1.75 1.75 0 0 1 ${x} 15.75A1.75 1.75 0 0 1 ${x + 1.75} 14H${x + 6.5}`;
+const FIGURES = ["1", "2", "3"].map((figure, i) => word(figure, 4.25, 4.5 + 7.5 * i, 5.3, 0, 0.75)).join("");
+const [RING, HOLE, RING_LOW, HOLE_LOW, BAR] = word("%", 12, 12, 13.75).match(/M[^M]*/g)!;
 const DOOR = "V14H12.25A2 2 0 0 1 14.25 16V";
 const BACK = "M9.5 17H4V4H11.5A3.5 3.5 0 0 1 15 7.5V8.5";
 const BOX = "M8.5 10H5V21H19V13.5A3.5 3.5 0 0 0 15.5 10";
@@ -389,7 +360,7 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
   { name: "minus.magnifyingglass", cat: "actions", tags: ["zoom arrière", "réduire", "loupe"], p: `${LENS}M7 10.5H14`, po: HANDLE },
 
   // ——— Texte & mise en page
-  { name: "bold", cat: "texte", tags: ["gras", "texte", "format", "graisse"], p: "M7 4.5H12.97A3.58 3.58 0 0 1 12.97 11.66H7zM7 11.66H13.31A3.92 3.92 0 0 1 13.31 19.5H7z" },
+  { name: "bold", cat: "texte", tags: ["gras", "texte", "format", "graisse"], po: word("B", 12, 12, 15) },
   { name: "italic", cat: "texte", tags: ["italique", "texte", "format", "oblique"], p: "M9.25 4.5H16.75M7.25 19.5H14.75M13.5 4.5L10.5 19.5" },
   { name: "underline", cat: "texte", tags: ["souligné", "texte", "format"], p: "M4.5 20H19.5", po: word("U", 12, 9.5, 12) },
   { name: "strikethrough", cat: "texte", tags: ["barré", "texte", "format", "rayer"], p: "M4.5 12H19.5", po: word("S", 12, 12.3, 13) },
@@ -403,9 +374,9 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
   { name: "list.number", cat: "texte", tags: ["liste numérotée", "numéros", "ordonnée"], rtl: true, p: "M10.5 4.5H21M10.5 12H21", po: FIGURES + out("M10.5 19.5H18.5", "end") },
   { name: "increase.indent", cat: "texte", tags: ["augmenter le retrait", "indenter", "décaler"], rtl: true, p: "M3.5 6H20.5M10.5 10H20.5M10.5 14H20.5M3.5 9.25L6.25 12 3.5 14.75", po: out("M3.5 18H17", "end") },
   { name: "decrease.indent", cat: "texte", tags: ["diminuer le retrait", "désindenter"], rtl: true, p: "M3.5 6H20.5M10.5 10H20.5M10.5 14H20.5M7 9.25L4.25 12 7 14.75", po: out("M3.5 18H17", "end") },
-  { name: "textformat", cat: "texte", tags: ["police", "style de texte", "Aa", "typographie"], p: CAPITAL(3) + SMALL(14.5) },
-  { name: "textformat.size", cat: "texte", tags: ["taille du texte", "corps", "accessibilité", "zoom texte"], p: CAPITAL(13) + SMALL(3) },
-  { name: "character", cat: "texte", tags: ["caractère", "lettre", "glyphe", "A"], p: `M6.55 19.5V4.5H12A5.45 5.45 0 0 1 17.45 9.95V19.5M6.55 15.41H17.45${foot(6.55, 19.5)}${foot(17.45, 19.5)}` },
+  { name: "textformat", cat: "texte", tags: ["police", "style de texte", "Aa", "typographie"], po: word("Aa", 12, 12, 11, 3.5) },
+  { name: "textformat.size", cat: "texte", tags: ["taille du texte", "corps", "accessibilité", "zoom texte"], po: word("aA", 12, 12, 11, 3.5) },
+  { name: "character", cat: "texte", tags: ["caractère", "lettre", "glyphe", "A"], po: word("A", 12, 12, 15) },
   { name: "text.quote", cat: "texte", tags: ["citation", "guillemets", "bloc de citation"], p: "M9.5 8A4 4 0 0 0 5.5 12V16H9.5V12H5.5M18.5 8A4 4 0 0 0 14.5 12V16H18.5V12H14.5" },
   { name: "paragraphsign", cat: "texte", tags: ["pied-de-mouche", "paragraphe", "caractères invisibles"], f: "M12.5 [4.5 -.5]H11.25A[3.345 .5] [3.345 .5] 0 0 0 [7.905 -.5] 7.845A[3.345 .5] [3.345 .5] 0 0 0 11.25 [11.19 .5]H12.5z", po: out("M12.5 [19.5 .5]V4.5H16.25V[19.5 .5]") },
 
@@ -440,7 +411,7 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
   { name: "phone", cat: "communication", tags: ["téléphone", "appeler", "appel"], p: PHONE, pf: "=" },
   { name: "video", cat: "communication", tags: ["visio", "caméra", "appel vidéo", "enregistrer"], e: VIDEO },
   { name: "at", cat: "communication", tags: ["arobase", "mention", "adresse e-mail"], p: `${circle(12, 12, 4)}M16 8V13.5A2.5 2.5 0 0 0 21 13.5V12A9 9 0 1 0 17.5 19.1` },
-  { name: "number", cat: "communication", tags: ["dièse", "hashtag", "canal", "numéro", "slack"], p: "M[5.97 -.5] 9.25H[18.03 .5]M[5.97 -.5] 14.75H[18.03 .5]", po: [9.573, 14.427].map((x) => out(`M[${trim(x + 1.122, 3)} .075] [4.52 -.5]L[${trim(x - 1.122, 3)} -.075] [19.48 .5]`, "", "both")).join("") },
+  { name: "number", cat: "communication", tags: ["dièse", "hashtag", "canal", "numéro", "slack"], po: word("#", 12, 12, 14.5) },
   { name: "bell", cat: "communication", tags: ["notifications", "alerte", "cloche", "rappel"], e: BELL },
   { name: "bell.badge", cat: "communication", tags: ["nouvelle notification", "non lu", "pastille"], e: BELL, f: circle(19.5, 4.25, 1.75) },
   { name: "bell.slash", cat: "communication", tags: ["notifications coupées", "silencieux", "ne pas déranger"], e: BELL, p: SLASH, keep: true },
@@ -473,12 +444,12 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
   { name: "cart", cat: "commerce", tags: ["panier", "acheter", "boutique", "commande"], po: out("M3 4.5H5.5L7.9 15H18.5L20.5 7.5H6.19", "start") + disc(9.5, 19.5, 0.65, 0.5) + disc(17, 19.5, 0.65, 0.5) },
   { name: "bag", cat: "commerce", tags: ["sac", "achats", "boutique", "shopping"], e: "M6 8.5H18L19 21H5z", p: "M9 11V7A3 3 0 0 1 15 7V11", cut: false, fade: "p" },
   { name: "tag", cat: "commerce", tags: ["étiquette", "label", "catégorie", "prix"], e: "M3.5 3.5H12L20.75 12.25 12.25 20.75 3.5 12z", co: disc(8, 8, 0.35, 0.5) },
-  { name: "percent", cat: "commerce", tags: ["pourcentage", "remise", "promotion", "taux"], e: [[6.79, 8.26], [17.21, 15.74]].map(([x, y]) => `M${trim(x - 2.7, 2)} ${y}a2.7 3.29 0 1 0 5.4 0a2.7 3.29 0 1 0 -5.4 0z`).join(""), po: out("M[15.581 .255] [4.975 -.5]L[8.419 -.255] [19.025 .5]", "", "both"), cut: false },
+  { name: "percent", cat: "commerce", tags: ["pourcentage", "remise", "promotion", "taux"], e: ringLine(RING, HOLE) + ringLine(RING_LOW, HOLE_LOW), po: BAR, cut: false },
   { name: "gift", cat: "commerce", tags: ["cadeau", "offrir", "récompense", "bonus"], e: "M4.5 11H19.5V20.5H4.5z", c: "M12 11V20.5", p: "M3 7.5H21V11H3zM12 7.5V11M12 7.5A4.5 4.5 0 0 0 7.5 3V7.5M12 7.5A4.5 4.5 0 0 1 16.5 3V7.5", cut: false, fade: "e" },
   { name: "receipt", cat: "commerce", tags: ["reçu", "ticket", "facture", "note"], e: "M5.5 20.5V3.5H14A4.5 4.5 0 0 1 18.5 8V20.5L16.33 19 14.17 20.5 12 19 9.83 20.5 7.67 19z", c: "M9 8.5H14M9 12H15", co: out("M9 15.5H12", "end") },
   { name: "wallet.pass", cat: "commerce", tags: ["portefeuille", "carte", "pass", "billets"], e: surface(3.5, 4.5, 20.5, 19.5), c: "M3.5 9.5H20.5M14.5 14.5H17.5" },
   { name: "storefront", cat: "commerce", tags: ["boutique", "magasin", "commerce", "vitrine"], e: "M4 9.87V20.5H20V9.87", p: "M16.5 8A2.25 2.25 0 0 0 21 8V7L19 3.5H5L3 7V8A2.25 2.25 0 0 0 7.5 8M7.5 8A2.25 2.25 0 0 0 12 8M12 8A2.25 2.25 0 0 0 16.5 8", c: `M9.75 20.5${DOOR}20.5`, cut: false, fade: "e" },
-  { name: "dollarsign.circle", cat: "commerce", tags: ["dollar", "prix", "monnaie", "coût"], e: CIRCLE, po: word("S", 12, 12, 8) + out("M12 5.5V8") + out("M12 16V18.5") },
+  { name: "dollarsign.circle", cat: "commerce", tags: ["dollar", "prix", "monnaie", "coût"], e: CIRCLE, po: word("S", 12, 12, 8) + "M[12 -.5] 8V5.5H[12 .5]V8zM[12 -.5] 18.5V16H[12 .5]V18.5z" },
   { name: "eurosign.circle", cat: "commerce", tags: ["euro", "prix", "monnaie", "coût"], e: CIRCLE, po: word("€", 12, 12, 9.7) },
   { name: "bitcoinsign.circle", cat: "commerce", tags: ["bitcoin", "crypto", "cryptomonnaie", "BTC"], e: CIRCLE, p: "M10.5 5.75V7.75M13 5.75V7.75M10.5 16.25V18.25M13 16.25V18.25", po: word("B", 12, 12, 8.5) },
   { name: "chart.candlestick", cat: "commerce", tags: ["bourse", "trading", "chandeliers", "cours", "marché"], e: "M5 8H8V14H5zM10.5 5H13.5V12H10.5zM16 10H19V17H16z", p: "M6.5 4.5V8.07M6.5 13.93V18M12 2V5.07M12 11.93V15.5M17.5 6.5V10.07M17.5 16.93V21", cut: false },

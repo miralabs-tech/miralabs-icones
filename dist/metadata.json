@@ -1372,7 +1372,7 @@
       ],
       "rtl": false,
       "layers": [
-        "p"
+        "po"
       ],
       "fill": false,
       "codepoint": "U+E043"
@@ -1611,7 +1611,7 @@
       ],
       "rtl": false,
       "layers": [
-        "p"
+        "po"
       ],
       "fill": false,
       "codepoint": "U+E051"
@@ -1628,7 +1628,7 @@
       ],
       "rtl": false,
       "layers": [
-        "p"
+        "po"
       ],
       "fill": false,
       "codepoint": "U+E052"
@@ -1645,7 +1645,7 @@
       ],
       "rtl": false,
       "layers": [
-        "p"
+        "po"
       ],
       "fill": false,
       "codepoint": "U+E053"
@@ -2187,7 +2187,6 @@
       ],
       "rtl": false,
       "layers": [
-        "p",
         "po"
       ],
       "fill": false,

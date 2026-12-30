@@ -68,13 +68,11 @@ describe("out: the outline of a stroke", () => {
     expect(out("M4 20V4H20")).toBe("M[4 .5] 20L[4 .5] [4 .5]L20 [4 .5]L20 [4 -.5]L[4 -.5] [4 -.5]L[4 -.5] 20z");
     expect(out("M4 4H10A4 4 0 0 1 14 8V20")).toContain("A[4 -.5] [4 -.5] 0 0 1 [14 -.5] 8");
   });
-  it("a slanted stroke that stops level on a bar, and an end that follows the stroke width", () => {
-    expect(out("M12 4L6 [20 -.5]", "", "end").match(/\[20 -\.5\]/g)).toHaveLength(2);
+  it("an end that follows the stroke width", () => {
     expect(out("M4 [4 -.5]V[20 .5]")).toBe("M[4 -.5] [4 -.5]L[4 -.5] [20 .5]L[4 .5] [20 .5]L[4 .5] [4 -.5]z");
   });
-  it("the lips of a mouth are cut along the slope, and along its mirror", () => {
+  it("the end of an arc is cut along the slope", () => {
     expect(out("M12 4A8 8 0 0 1 19.063 8.243", "end")).toContain("[19.063 -.423] [8.243 .27]L[19.063 .423] [8.243 -.27]");
-    expect(out("M12 20A8 8 0 0 0 19.063 15.757", "end")).toContain("[19.063 .423] [15.757 .27]L[19.063 -.423] [15.757 -.27]");
   });
   it("refuses what would not be linear, or not be the same in both engines", () => {
     expect(() => out("M4 4H10A4 4 0 0 0 14 8")).toThrow("off its tangent");

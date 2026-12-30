@@ -29,6 +29,9 @@ export interface Defect {
 
 /** The one law that a symbol cannot hold without losing its drawing: name and kind of defect → reason. */
 export const ACCEPTED: Readonly<Record<string, string>> = {
+  "textformat uneven letters": "a small letter is lower than its capital",
+  "textformat.size uneven letters": "a small letter is lower than its capital",
+  "eurosign.circle falls short": "the typeface keeps the white between its two bars the same at every weight, 0.82",
   "exclamationmark.triangle off centre": "a triangle is wide at its base, where the sign stands",
 };
 export const accepted = (d: Defect): string | undefined => ACCEPTED[`${d.symbol} ${d.kind}`];
@@ -77,10 +80,11 @@ function linesOf(d: string): Line[] {
   return lines;
 }
 
-/** The centre line of an outlined stroke: drawn at no width, its outline goes along it and comes back. */
+/** The centre line of an outlined stroke: drawn at no width, its outline goes along it and comes back, from whichever corner it starts. */
 function folded(line: Line): Line {
-  const around = line.points.slice(0, -1), last = around.length - 1;
-  return around.every((p, i) => far(p, around[last - i]!) < 0.02) ? { ...line, points: around.slice(0, around.length / 2), closed: false } : line;
+  const around = line.points.slice(0, -1), n = around.length, at = (i: number) => around[i % n]!;
+  const start = around.findIndex((_, s) => around.every((_, i) => far(at(s + i), at(s + n - 1 - i)) < 0.02));
+  return start < 0 ? line : { ...line, points: around.map((_, i) => at(start + i)).slice(0, n / 2), closed: false };
 }
 
 function nearest(points: readonly Point[], p: Point): { gap: number; at: Point } {
