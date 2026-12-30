@@ -7,10 +7,11 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 ### Added
 
 - `bun run audit` measures three laws on every drawing (line ends, closed whites, margins), and the test suite holds them.
+- `proofs/` holds a checker of the same laws, proved in Lean. It is for the repository only: the package does not carry it.
 
 ### Fixed
 
-- 118 symbols redrawn or corrected. Some line ends stuck out of the line they meet or stopped just short of it, some details filled up in Bold or left a pinhole in Regular, and a few drawings ran over the margin. The smallest and densest ones (weapons, controllers, d-pads, bicycle, motorcycle) are simpler; `calendar.badge.clock` carries its clock in the corner. Names, tags and codepoints are unchanged.
+- 118 symbols redrawn or corrected. Some line ends stuck out of the line they meet or stopped just short of it, some details filled up in Bold or left a pinhole in Regular, and a few drawings ran over the margin. The smallest and densest ones (weapons, controllers, d-pads, bicycle, motorcycle) are simpler; `calendar.badge.clock` carries its clock in the corner, and the digits of `list.number` are taller and read in Bold. Names, tags and codepoints are unchanged.
 
 ## [0.7.0] - 2026-12-30
 
