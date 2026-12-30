@@ -4,6 +4,7 @@ export { symbolOps, WEIGHT_STROKE };
 export const SIZE_TOKENS = { sm: "var(--sui-icon-size-sm, var(--mira-icon-size-sm))", md: "var(--sui-icon-size-md, var(--mira-icon-size-md))", lg: "var(--sui-icon-size-lg, var(--mira-icon-size-lg))" };
 const R2 = (n) => Math.round(n * 100) / 100;
 const N = (tag, attrs, children = []) => ({ tag, attrs, children });
+const path = (d, sw) => d.replace(/\[(\S+) ([^\]]+)\]/g, (_, a, k) => String(R2(+a + k * sw)));
 const side = (layer) => layer === "e" || layer === "c" ? "e" : "p";
 export function symbolTree(sym, o = {}) {
   const sw = typeof o.weight === "number" ? o.weight : WEIGHT_STROKE[o.weight] ?? 1.5;
@@ -14,7 +15,7 @@ export function symbolTree(sym, o = {}) {
   const width = (w) => R2(w[0] * sw + w[1]);
   const defs = [], kids = [];
   symbolOps(sym, shape, { hier }).forEach((op, i) => {
-    const attrs = { d: op.d };
+    const attrs = { d: path(op.d, sw) };
     if (op.kind === "fill") {
       attrs.fill = "currentColor";
       attrs.stroke = "none";
@@ -31,13 +32,13 @@ export function symbolTree(sym, o = {}) {
       const id = `${idp}-${i}`;
       defs.push(N("mask", { id, maskUnits: "userSpaceOnUse", x: "0", y: "0", width: "24", height: "24" }, [
         N("rect", { width: "24", height: "24", fill: "#fff", stroke: "none" }),
-        ...op.cut.map((c) => c.kind === "fill" ? N("path", { d: c.d, fill: "#000", stroke: "none" }) : N("path", { d: c.d, stroke: "#000", "stroke-width": width(c.w) }))
+        ...op.cut.map((c) => c.kind === "fill" ? N("path", { d: path(c.d, sw), fill: "#000", stroke: "none" }) : N("path", { d: path(c.d, sw), stroke: "#000", "stroke-width": width(c.w), ...c.cap === "square" && { "stroke-linecap": "square" } }))
       ]));
       attrs.mask = `url(#${id})`;
     }
     kids.push(N("path", attrs));
   });
-  return N("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": sw, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }, [...defs.length ? [N("defs", {}, defs)] : [], ...kids]);
+  return N("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": sw, ...sym.sq ? {} : { "stroke-linecap": "round", "stroke-linejoin": "round" }, "aria-hidden": "true" }, [...defs.length ? [N("defs", {}, defs)] : [], ...kids]);
 }
 export function sizeStyle(size = "md", mirror = false) {
   const v = SIZE_TOKENS[size] ?? size;

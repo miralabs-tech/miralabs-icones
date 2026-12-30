@@ -28,7 +28,7 @@ export interface GenerateOptions {
   staticSvg?: boolean;
 }
 
-const LAYER_KEYS = ["p", "e", "c", "f", "h", "pf"] as const;
+const LAYER_KEYS = ["p", "e", "c", "f", "h", "pf", "po", "co"] as const;
 const pick = <K extends keyof SymbolSource>(s: SymbolSource, keys: readonly K[]): Partial<Pick<SymbolSource, K>> =>
   Object.fromEntries(keys.filter((k) => s[k] !== undefined).map((k) => [k, s[k]])) as Partial<Pick<SymbolSource, K>>;
 
@@ -58,7 +58,7 @@ export function generate(data: DataModule, render: RenderModule, opts: GenerateO
   add("symbols.json", JSON.stringify({
     ...head,
     layerKeys: { p: "glyphe primaire (trait)", e: "enveloppe (trait en Contour, pleine en Plein)", c: "traits découpés dans e en Plein", f: "toujours pleine", h: "trou dans f et e", pf: "chemin plein du glyphe en Plein (\"=\" : fermer p)", cut: "Plein : découper p dans e (défaut true)", keep: "Plein : garder p au trait par-dessus (halo)", fade: "Hiérarchique : couche atténuée, e (défaut) ou p" },
-    symbols: SYMBOLS.map((s, i) => ({ ...meta(s, i), paths: pick(s, LAYER_KEYS), ...pick(s, ["cut", "keep", "fade"]) })),
+    symbols: SYMBOLS.map((s, i) => ({ ...meta(s, i), paths: pick(s, LAYER_KEYS), ...pick(s, ["cut", "keep", "fade", "sq"]) })),
   }, null, 2) + "\n");
 
   // 3. ir.json — les opérations de peinture par symbole × forme (contrat décrit dans src/ir.ts), une ligne par symbole
@@ -133,7 +133,7 @@ export function generateNativeHeader({ SYMBOLS, WEIGHTS }: DataModule, { symbolO
   // Octets non-ASCII en octal à 3 chiffres (\xNN avalerait les chiffres hexadécimaux suivants).
   const cstr = (s: string) => `"${[...enc.encode(s)].map((b) => (b === 0x22 ? '\\"' : b === 0x5c ? "\\\\" : b >= 0x20 && b < 0x7f ? String.fromCharCode(b) : `\\${b.toString(8).padStart(3, "0")}`)).join("")}"`;
   const f = (x: number) => (Number.isInteger(x) ? `${x}.0f` : `${x}f`);
-  const op = (o: NativeOp): string => `{ ${o.kind === "stroke" ? 1 : 0}, ${f(o.w ? o.w[0] : 0)}, ${f(o.w ? o.w[1] : 0)}, ${cstr(o.d)}, ${o.cutName ?? "0"}, ${"cut" in o && o.cut ? o.cut.length : 0} }`;
+  const op = (o: NativeOp): string => `{ ${o.kind === "stroke" ? 1 : 0}, ${f(o.w ? o.w[0] : 0)}, ${f(o.w ? o.w[1] : 0)}, ${cstr(o.d)}, ${o.cutName ?? "0"}, ${"cut" in o && o.cut ? o.cut.length : 0}${o.cap ? `, ${o.cap === "butt" ? 1 : 2}` : ""} }`;
   const L = [
     `/* mira_symbols_data.h — GÉNÉRÉ par scripts/build.ts depuis src/data.ts (${opts.version ?? "0.3.0"}). Ne pas éditer. */`,
     "#ifndef MIRA_SYMBOLS_DATA_H", "#define MIRA_SYMBOLS_DATA_H", "",
