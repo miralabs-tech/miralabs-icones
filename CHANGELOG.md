@@ -4,6 +4,11 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Changed
+
+- The letters and signs come from the generator of Mira Sans, at every weight, and no longer from a copy made by hand. `number`, `percent` and `eurosign.circle` keep the white of the typeface between their bars and in their rings: it shows most in Thin and Light. `bold` moves by 0.1 unit, to the middle of the grid. The 34 other symbols that hold a letter or a sign change by 2.2 % of their ink at most.
+- `bold`, `character`, `textformat` and `textformat.size` are now in the layer `po`, as outlines, instead of `p`.
+
 ## [0.8.1] - 2026-12-30
 
 ### Fixed

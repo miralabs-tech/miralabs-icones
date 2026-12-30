@@ -38,7 +38,7 @@ async function textOf(path: string): Promise<string | null> {
   return (await file.exists()) ? await file.text() : null;
 }
 
-const ENTRIES = ["src/data.ts", "src/ir.ts", "src/render.ts", "src/mira-symbol.ts", "src/mira-symbol.all.ts"];
+const ENTRIES = ["src/ir.ts", "src/render.ts", "src/mira-symbol.ts", "src/mira-symbol.all.ts"];
 
 // Single definition of the compiled half of dist/, shared by the build and by --check: were --check to
 // re-spell these commands, a divergence between the two would make the comparison meaningless.
@@ -48,6 +48,8 @@ async function compile(outDir: string): Promise<void> {
   await Promise.all([
     run(["bun", "x", "tsc", "-p", "tsconfig.build.json", "--outDir", outDir]),
     run(["bun", "build", ...ENTRIES, "--no-bundle", "--root=src", "--target=browser", "--format=esm", `--outdir=${outDir}`]),
+    // Bundled, so that data.js carries signs.json: a JSON import does not load everywhere.
+    run(["bun", "build", "src/data.ts", "--root=src", "--target=browser", "--format=esm", `--outdir=${outDir}`]),
   ]);
 }
 
