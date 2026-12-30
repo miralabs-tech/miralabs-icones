@@ -1150,7 +1150,8 @@
       "rtl": false,
       "layers": [
         "p",
-        "e"
+        "e",
+        "h"
       ],
       "fill": true,
       "codepoint": "U+E037"
@@ -2004,6 +2005,7 @@
       ],
       "rtl": false,
       "layers": [
+        "p",
         "e",
         "c"
       ],
@@ -2670,7 +2672,8 @@
       "rtl": false,
       "layers": [
         "p",
-        "e"
+        "e",
+        "c"
       ],
       "fill": true,
       "codepoint": "U+E08E"
@@ -3651,7 +3654,8 @@
       "layers": [
         "p",
         "e",
-        "c"
+        "c",
+        "pf"
       ],
       "fill": true,
       "codepoint": "U+E0C5"
@@ -6077,7 +6081,8 @@
       ],
       "rtl": false,
       "layers": [
-        "p"
+        "p",
+        "f"
       ],
       "fill": false,
       "codepoint": "U+E14C"
@@ -6270,6 +6275,7 @@
       "rtl": false,
       "layers": [
         "p",
+        "f",
         "pf"
       ],
       "fill": true,
@@ -6459,8 +6465,8 @@
       ],
       "rtl": false,
       "layers": [
-        "p",
-        "e"
+        "e",
+        "f"
       ],
       "fill": true,
       "codepoint": "U+E160"
@@ -6499,7 +6505,8 @@
       ],
       "rtl": false,
       "layers": [
-        "e"
+        "p",
+        "pf"
       ],
       "fill": true,
       "codepoint": "U+E162"
@@ -7234,7 +7241,6 @@
       ],
       "rtl": false,
       "layers": [
-        "p",
         "e",
         "c"
       ],
@@ -7310,8 +7316,7 @@
       "rtl": false,
       "layers": [
         "p",
-        "e",
-        "c"
+        "e"
       ],
       "fill": true,
       "codepoint": "U+E18D"
@@ -7498,6 +7503,7 @@
       ],
       "rtl": false,
       "layers": [
+        "p",
         "e"
       ],
       "fill": true,
@@ -7958,7 +7964,7 @@
       "layers": [
         "p",
         "e",
-        "c"
+        "h"
       ],
       "fill": true,
       "codepoint": "U+E1AF"

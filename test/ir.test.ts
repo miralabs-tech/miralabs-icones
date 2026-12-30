@@ -46,7 +46,7 @@ const byName = Object.fromEntries(SYMBOLS.map((s) => [s.name, s]));
 // One symbol per branch of src/ir.ts; see src/data.ts for each symbol's layers.
 const SAMPLES: Array<[string, string]> = [
   ["plus", "seulement p"],
-  ["cat", "e+p+c, cut par défaut"],
+  ["cat", "e+p+c, cut:false"],
   ["scissors", "cut:false"],
   ["square.and.arrow.up", "keep:true"],
   ["star", 'pf:"="'],

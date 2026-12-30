@@ -56,7 +56,7 @@ exports[`ir snapshots (branches) plus (seulement p) fill hier=true 1`] = `
 ]
 `;
 
-exports[`ir snapshots (branches) cat (e+p+c, cut par défaut) outline hier=false 1`] = `
+exports[`ir snapshots (branches) cat (e+p+c, cut:false) outline hier=false 1`] = `
 [
   {
     "d": "M5 4.5 8.5 8h7L19 4.5v8.5a7 7 0 0 1-14 0z",
@@ -77,7 +77,7 @@ exports[`ir snapshots (branches) cat (e+p+c, cut par défaut) outline hier=false
     ],
   },
   {
-    "d": "M2.5 14.5h3M18.5 14.5h3",
+    "d": "M2.5 14.5h2.66M18.84 14.5h2.66",
     "kind": "stroke",
     "layer": "p",
     "w": [
@@ -88,7 +88,7 @@ exports[`ir snapshots (branches) cat (e+p+c, cut par défaut) outline hier=false
 ]
 `;
 
-exports[`ir snapshots (branches) cat (e+p+c, cut par défaut) outline hier=true 1`] = `
+exports[`ir snapshots (branches) cat (e+p+c, cut:false) outline hier=true 1`] = `
 [
   {
     "d": "M5 4.5 8.5 8h7L19 4.5v8.5a7 7 0 0 1-14 0z",
@@ -109,7 +109,7 @@ exports[`ir snapshots (branches) cat (e+p+c, cut par défaut) outline hier=true 
     ],
   },
   {
-    "d": "M2.5 14.5h3M18.5 14.5h3",
+    "d": "M2.5 14.5h2.66M18.84 14.5h2.66",
     "kind": "stroke",
     "layer": "p",
     "w": [
@@ -120,18 +120,10 @@ exports[`ir snapshots (branches) cat (e+p+c, cut par défaut) outline hier=true 
 ]
 `;
 
-exports[`ir snapshots (branches) cat (e+p+c, cut par défaut) fill hier=false 1`] = `
+exports[`ir snapshots (branches) cat (e+p+c, cut:false) fill hier=false 1`] = `
 [
   {
     "cut": [
-      {
-        "d": "M2.5 14.5h3M18.5 14.5h3",
-        "kind": "stroke",
-        "w": [
-          1,
-          1.4,
-        ],
-      },
       {
         "d": "M9.5 12h.01M14.5 12h.01M11 15.5 12 14.5l1 1",
         "kind": "stroke",
@@ -146,7 +138,7 @@ exports[`ir snapshots (branches) cat (e+p+c, cut par défaut) fill hier=false 1`
     "layer": "e",
   },
   {
-    "d": "M2.5 14.5h3M18.5 14.5h3",
+    "d": "M2.5 14.5h2.66M18.84 14.5h2.66",
     "kind": "stroke",
     "layer": "p",
     "w": [
@@ -157,18 +149,10 @@ exports[`ir snapshots (branches) cat (e+p+c, cut par défaut) fill hier=false 1`
 ]
 `;
 
-exports[`ir snapshots (branches) cat (e+p+c, cut par défaut) fill hier=true 1`] = `
+exports[`ir snapshots (branches) cat (e+p+c, cut:false) fill hier=true 1`] = `
 [
   {
     "cut": [
-      {
-        "d": "M2.5 14.5h3M18.5 14.5h3",
-        "kind": "stroke",
-        "w": [
-          1,
-          1.4,
-        ],
-      },
       {
         "d": "M9.5 12h.01M14.5 12h.01M11 15.5 12 14.5l1 1",
         "kind": "stroke",
@@ -183,7 +167,7 @@ exports[`ir snapshots (branches) cat (e+p+c, cut par défaut) fill hier=true 1`]
     "layer": "e",
   },
   {
-    "d": "M2.5 14.5h3M18.5 14.5h3",
+    "d": "M2.5 14.5h2.66M18.84 14.5h2.66",
     "kind": "stroke",
     "layer": "p",
     "w": [
@@ -566,7 +550,7 @@ exports[`ir snapshots (branches) battery.100.bolt (f+h) outline hier=false 1`] =
   {
     "cut": [
       {
-        "d": "M12.8 9.7 9.8 12.6h2.3l-.8 1.8 3-3.1h-2.3z",
+        "d": "M12.5 8.25 8.25 12.75h2.5l-1.25 3 4.25-4.5h-2.5z",
         "kind": "fill",
       },
     ],
@@ -600,7 +584,7 @@ exports[`ir snapshots (branches) battery.100.bolt (f+h) outline hier=true 1`] = 
   {
     "cut": [
       {
-        "d": "M12.8 9.7 9.8 12.6h2.3l-.8 1.8 3-3.1h-2.3z",
+        "d": "M12.5 8.25 8.25 12.75h2.5l-1.25 3 4.25-4.5h-2.5z",
         "kind": "fill",
       },
     ],
@@ -625,7 +609,7 @@ exports[`ir snapshots (branches) battery.100.bolt (f+h) fill hier=false 1`] = `
   {
     "cut": [
       {
-        "d": "M12.8 9.7 9.8 12.6h2.3l-.8 1.8 3-3.1h-2.3z",
+        "d": "M12.5 8.25 8.25 12.75h2.5l-1.25 3 4.25-4.5h-2.5z",
         "kind": "fill",
       },
     ],
@@ -636,7 +620,7 @@ exports[`ir snapshots (branches) battery.100.bolt (f+h) fill hier=false 1`] = `
   {
     "cut": [
       {
-        "d": "M12.8 9.7 9.8 12.6h2.3l-.8 1.8 3-3.1h-2.3z",
+        "d": "M12.5 8.25 8.25 12.75h2.5l-1.25 3 4.25-4.5h-2.5z",
         "kind": "fill",
       },
     ],
@@ -661,7 +645,7 @@ exports[`ir snapshots (branches) battery.100.bolt (f+h) fill hier=true 1`] = `
   {
     "cut": [
       {
-        "d": "M12.8 9.7 9.8 12.6h2.3l-.8 1.8 3-3.1h-2.3z",
+        "d": "M12.5 8.25 8.25 12.75h2.5l-1.25 3 4.25-4.5h-2.5z",
         "kind": "fill",
       },
     ],
@@ -672,7 +656,7 @@ exports[`ir snapshots (branches) battery.100.bolt (f+h) fill hier=true 1`] = `
   {
     "cut": [
       {
-        "d": "M12.8 9.7 9.8 12.6h2.3l-.8 1.8 3-3.1h-2.3z",
+        "d": "M12.5 8.25 8.25 12.75h2.5l-1.25 3 4.25-4.5h-2.5z",
         "kind": "fill",
       },
     ],

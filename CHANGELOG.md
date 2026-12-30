@@ -4,6 +4,14 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Added
+
+- `bun run audit` measures three laws on every drawing (line ends, closed whites, margins), and the test suite holds them.
+
+### Fixed
+
+- 118 symbols redrawn or corrected. Some line ends stuck out of the line they meet or stopped just short of it, some details filled up in Bold or left a pinhole in Regular, and a few drawings ran over the margin. The smallest and densest ones (weapons, controllers, d-pads, bicycle, motorcycle) are simpler; `calendar.badge.clock` carries its clock in the corner. Names, tags and codepoints are unchanged.
+
 ## [0.7.0] - 2026-12-30
 
 ### Added

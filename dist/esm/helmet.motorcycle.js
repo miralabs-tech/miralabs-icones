@@ -1,1 +1,1 @@
-export default {"name":"helmet.motorcycle","tags":["casque moto","casque intégral","visière","motard","tenue"],"e":"M6 19.5C3.8 17.5 2.8 14.5 3.2 11.5 3.8 7 7.5 4 12 4c4.5 0 7.8 2.8 9 7l.5 4.5-3.5 4z","c":"M9 10c3.8-1 7.8-1.2 11.7-.6l.6 3.6H11a2 2 0 0 1-2-2zM13.5 17h4.5"};
+export default {"name":"helmet.motorcycle","tags":["casque moto","casque intégral","visière","motard","tenue"],"e":"M6 19.5C3.8 17.5 2.8 14.5 3.2 11.5 3.8 7 7.5 4 12 4c4.5 0 7.8 2.8 9 7l.5 4.5-3.5 4z","c":"M9 10c3.8-1 7.8-1.2 11.7-.6l.6 3.6H11a2 2 0 0 1-2-2zM13 16.75h4"};

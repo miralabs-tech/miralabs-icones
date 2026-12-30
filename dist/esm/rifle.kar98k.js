@@ -1,1 +1,1 @@
-export default {"name":"rifle.kar98k","tags":["kar98k","mauser","fusil à verrou","arme"],"e":"M2 11.25 6.5 10h14v1.5h-10l-2 1.25h-2l-4 2.25z","p":"M20.5 10.75h2M11 11.5l.8 2M9 12.75a1.25 1.25 0 0 0 2.5 0","f":"M11.25 14a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0z","cut":false};
+export default {"name":"rifle.kar98k","tags":["kar98k","mauser","fusil à verrou","arme"],"e":"M2.5 10.5 8 9.5h10v3H9l-6.5 3z","p":"M18 10.5h4M12 12.5l1.25 2.25","f":"M12.1 15.25a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z","cut":false};
