@@ -125,7 +125,7 @@ const DRAWINGS: Partial<Record<SymbolName, Layers>> = {
   plus: { p: "M12 4.5V19.5M4.5 12H19.5" },
   minus: { p: "M4.5 12H19.5" },
   checkmark: { po: out("M4.5 12.5L9.5 17.5L19.5 6.5", "start") },
-  ellipsis: { po: [5.5, 12, 18.5].map((x) => shard(x, 12, "middle", 1.4, 1.2)).join("") },
+  ellipsis: { po: [5.5, 12, 18.5].map((x) => disc(x, 12, 0.35, 0.5)).join("") },
   "chevron.left": { p: "M15.5 5L8.5 12 15.5 19" },
   "chevron.right": { p: "M8.5 5L15.5 12 8.5 19" },
   "chevron.up": { p: "M5 15.5L12 8.5 19 15.5" },

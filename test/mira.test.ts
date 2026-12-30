@@ -114,7 +114,7 @@ describe("the drawings", () => {
       const { cx, cy } = rasterize(symbolToString(symbol));
       expect(Math.abs(cx), "off centre in x").toBeLessThanOrEqual(0.6);
       expect(Math.abs(cy), "off centre in y").toBeLessThanOrEqual(0.8);
-      expect(audit(symbol).filter((d) => d.kind === "clogs")).toEqual([]);
+      expect(audit(symbol)).toEqual([]);
     });
   }
 });

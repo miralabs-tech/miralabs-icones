@@ -29,10 +29,23 @@ Between the source and the engines sits an **IR** (`src/ir.ts`): one symbol × o
 
 The JS identifier of a symbol comes from its name (`square.and.arrow.up` → `squareAndArrowUp`); a reserved word gets a `_` prefix (`2g` → `_2g`, `return` → `_return`).
 
+## 📐 Drawing with the shapes of Mira Sans
+
+`src/data.mira.ts` redraws the set with the shapes of the [Mira Sans](https://github.com/miralabs-tech/mira-sans) typeface: same names, same layers, same grid, same three laws. The package does not export it yet; it becomes the default once every symbol is drawn.
+
+1. **Ends and joins** are square (`sq`). A line ends on the centre line it meets.
+2. **A surface** (folder, sheet, window, box, door, bubble) has square corners and one true quarter arch, top right: `surface(x0, y0, x1, y1)`. The radius of its centre line is a third of the short side, rounded up to the half grid. A header line sits at the foot of the arch. Under 4 units wide, no arch. A sheet draws its fold inside the arch.
+3. **Cut ends** run along (1, -0.64). Cut the tail of an arrow, never its head (a chevron is a head); the free top of an upright that stands on something (a pin, the i, the long hand of a clock); the foot of an upright that hangs or is enclosed (the bars of the bin, the !); the right end of the last line of a text; the short arm of a tick; the end of a handle. Parallel twins count as one cut. Leave square a stroke within 30° of the slope (every `/`) and a sign with no direction (plus, minus, xmark, rays).
+4. **A curve** is not cut: it stops where its radius runs along the slope (147.4° or -32.6°), where a square end is the cut. Otherwise add a short straight end and cut that.
+5. **A dot** of punctuation is the shard of the i: `shard(x, y)`, upright sides, both ends on the slope. A disc stays a disc, `disc(x, y, r, k)`, when it is the object itself (sun, pupil, the three dots of `ellipsis`).
+6. **A point** under 60° reaches far: keep it above 29° (mitre limit 4) and pull its vertex in, so that Bold stays inside the grid.
+7. `out(path, "start" | "end" | "both")` outlines a stroke whose end is cut; it goes in `po` or `co`, the outlined twins of `p` and `c`. Write a half turn as two quarters. A number written `[a k]` in a path is a + k × the stroke width.
+
 ## 🗂️ Layout
 
 ```
 src/data.ts            the source: layers, tags, collections (hand-edited)
+src/data.mira.ts       the same symbols with the shapes of Mira Sans, in progress, not exported yet
 src/ir.ts              render IR: symbolOps(sym, shape), the engines' contract
 src/render.ts          web engine (~1 kB): symbolTree / symbolToString / symbolToElement
 src/mira-symbol.ts     <mira-symbol> web component (light DOM, tree-shakable registry); .all.ts = whole set
