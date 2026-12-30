@@ -1,12 +1,13 @@
 /**
  * Writes the drawings and a certificate for each of them, read by the proved checker (proofs/README.md):
- * bun scripts/certify.ts <out.txt> [data.round.ts]: the proof holds for round ends, so it reads the round drawings
+ * bun scripts/certify.ts <out.txt>, for the default drawings, then the round ones. It gives the strokes only, and
+ * counts for each symbol what it leaves out.
  * Nothing here is trusted to be right: a wrong certificate is refused.
  */
 import { writeFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 import svgpath from "svgpath";
+import { SYMBOLS } from "../src/data.js";
+import { SYMBOLS as ROUND } from "../src/data.round.js";
 import type { SymbolSource } from "../src/types.js";
 import { whites } from "./audit.js";
 
@@ -121,17 +122,44 @@ function endProof(line: Line, others: readonly Line[]): string {
   return `3 ${leaves ? `1 ${leaves.join(" ")}` : "0"} ${answers.join(" ")}`;
 }
 
-function certify(symbol: SymbolSource): string {
-  const lines = [symbol.e, symbol.c, symbol.p].flatMap((d) => (d ? linesOf(d) : []));
+/** The way a line goes at one end of a piece: a segment has its handles on its two ends. */
+function heading([a, b, c, d]: Piece, end: "start" | "stop"): number {
+  const all = end === "start" ? [a, b, c, d] : [d, c, b, a], from = all[0]!, to = all.find((p) => far(p, from) > 1) ?? from;
+  const turn = end === "start" ? 1 : -1;
+  return Math.atan2(turn * (to[1] - from[1]), turn * (to[0] - from[0]));
+}
+
+/** The corners of a line, where a mitred join adds a point that the proof does not know. */
+function corners(line: Line): number {
+  const closed = far(line[0]![0], line.at(-1)![3]) === 0;
+  return line.filter((piece, i) => {
+    const next = line[i + 1] ?? (closed ? line[0] : undefined);
+    if (!next) return false;
+    const turn = Math.abs(heading(next, "start") - heading(piece, "stop"));
+    return Math.min(turn, 2 * Math.PI - turn) > Math.PI / 180;
+  }).length;
+}
+
+const subpaths = (d = ""): string[] => d.match(/[Mm][^Mm]*/g) ?? [];
+
+/** One row: the name, what the checker is not given, the lines, a point in each white, and what proves each end. */
+function certify(symbol: SymbolSource, set: string): string {
+  const layers = [symbol.e, symbol.c, symbol.p].flatMap((d) => d ?? []), weighted = layers.flatMap(subpaths).filter((d) => d.includes("["));
+  const lines = layers.map((d) => weighted.reduce((rest, w) => rest.replace(w, ""), d)).flatMap(linesOf);
+  const unread = [
+    symbol.sq ? lines.reduce((sum, line) => sum + corners(line), 0) : 0,
+    [symbol.po, symbol.co].flatMap(subpaths).length,
+    subpaths(symbol.f).length,
+    weighted.length,
+  ];
   const spots = whites(symbol).map(({ at }) => grid(...at));
   const proofs = lines.flatMap((line, i) => {
     const others = lines.filter((_, k) => k !== i);
     return far(line[0]![0], line.at(-1)![3]) ? [endProof(line, others), endProof(flip(line), others)] : [MISSING, MISSING];
   });
-  return [symbol.name, lines.length, ...lines.flatMap((line) => [line.length, ...line.flat(2)]), spots.length, ...spots.flat(), ...proofs].join(" ");
+  return [`${symbol.name}${set}`, ...unread, lines.length, ...lines.flatMap((line) => [line.length, ...line.flat(2)]), spots.length, ...spots.flat(), ...proofs].join(" ");
 }
 
-const [out, data = "src/data.round.ts"] = process.argv.slice(2);
-if (!out) throw new Error("usage: bun scripts/certify.ts <out.txt> [data.round.ts]");
-const { SYMBOLS } = (await import(pathToFileURL(resolve(data)).href)) as { SYMBOLS: readonly SymbolSource[] };
-writeFileSync(out, `${SYMBOLS.map(certify).join("\n")}\n`);
+const [out] = process.argv.slice(2);
+if (!out) throw new Error("usage: bun scripts/certify.ts <out.txt>");
+writeFileSync(out, `${[...SYMBOLS.map((s) => certify(s, "")), ...ROUND.map((s) => certify(s, "/round"))].join("\n")}\n`);

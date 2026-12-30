@@ -44,6 +44,25 @@ def Line.IsAt (l : Line) (p : Place) (x : Plane) : Prop :=
 /-- What a pen of width `w` with a round tip paints when it follows `γ`. -/
 def ink (w : ℝ) (γ : Set Plane) : Set Plane := {x | ∃ y ∈ γ, dist x y ≤ w / 2}
 
+/-! ## A pen with a flat tip -/
+
+/-- The derivative of a piece at the parameter `t`. -/
+def Piece.speed (k : Piece) (t : ℝ) : Plane :=
+  (3 * (1 - t) ^ 2) • (k.b.real - k.a.real) + (6 * (1 - t) * t) • (k.c.real - k.b.real) +
+    (3 * t ^ 2) • (k.d.real - k.c.real)
+
+open Classical in
+/-- Where a piece heads at `t`. A segment has its handles on its two ends, so it has no speed there:
+it heads from its start to its stop. -/
+def Piece.heading (k : Piece) (t : ℝ) : Plane :=
+  if k.speed t = 0 then k.d.real - k.a.real else k.speed t
+
+/-- What a pen of width `w` with a flat tip paints when it follows a line: at each point, the bar of length `w`
+across the line. The point that a mitred join adds to a corner is not in it. -/
+def flatInk (w : ℝ) (l : Line) : Set Plane :=
+  {x | ∃ (i : ℕ) (k : Piece) (t : ℝ), l[i]? = some k ∧ t ∈ Icc (0 : ℝ) 1 ∧
+    inner ℝ (x - k.real t) (k.heading t) = 0 ∧ dist x (k.real t) ≤ w / 2}
+
 /-! ## Law 1: the ends -/
 
 /-- In every weight, the round cap of the end stays in the ink of `γ`, or sticks out of it by `landed` at most. -/
@@ -95,5 +114,10 @@ structure Lawful (d : Drawing) : Prop where
   whites : ∀ q ∈ d.whites, ∀ l ∈ d.lines, ∀ w ≥ 0, Disjoint (ball q.real (white - w / 2)) (ink w l.real)
   /-- Law 3: in every weight up to twice the margin, the ink stays in the square of 24. -/
   margins : ∀ l ∈ d.lines, ∀ w ∈ Icc (0 : ℝ) (2 * margin), ∀ x ∈ ink w l.real, ∀ i, x i ∈ Icc (0 : ℝ) 24
+
+/-- Laws 2 and 3 for a drawing whose strokes have flat ends. -/
+structure FlatLawful (d : Drawing) : Prop where
+  whites : ∀ q ∈ d.whites, ∀ l ∈ d.lines, ∀ w ≥ 0, Disjoint (ball q.real (white - w / 2)) (flatInk w l)
+  margins : ∀ l ∈ d.lines, ∀ w ∈ Icc (0 : ℝ) (2 * margin), ∀ x ∈ flatInk w l, ∀ i, x i ∈ Icc (0 : ℝ) 24
 
 end
