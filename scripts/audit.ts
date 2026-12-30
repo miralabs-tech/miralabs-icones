@@ -1,7 +1,4 @@
-/**
- * Measures the laws of the drawings (CONTRIBUTING.md) on the 24 grid: bun scripts/audit.ts [--fix] [name…]
- * Exits 1 on a defect. --fix first moves the line ends it can in src/data.ts and lists the others "by hand".
- */
+/** Measures the three laws of the drawings (CONTRIBUTING.md): bun scripts/audit.ts [name…]; with --fix, moves the line ends it safely can. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import svgpath from "svgpath";
@@ -34,7 +31,7 @@ export const ACCEPTED: Readonly<Record<string, string>> = {};
 
 const STROKE = WEIGHT_STROKE.regular;
 const LANDED = 0.08, CLEAR = STROKE + 0.5, CROSSED = 1.25;
-const MIN_WHITE = 0.4;
+const MIN_WHITE = 0.4, MIN_LEFT = 0.05;
 const [LOW, HIGH] = [1.75, 22.25];
 
 const round = (n: number) => Math.round(n * 100) / 100;
@@ -42,8 +39,11 @@ const far = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const between = (a: Point, b: Point, t: number): Point => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const length = (points: readonly Point[]) => points.slice(1).reduce((sum, p, i) => sum + far(points[i]!, p), 0);
 
+const subpaths = (d: string): string[] => d.match(/[Mm][^Mm]*/g) ?? [];
+
+/** The subpaths of a layer, flattened. */
 function linesOf(d: string): Line[] {
-  const texts = d.match(/[Mm][^Mm]*/g) ?? [];
+  const texts = subpaths(d);
   const lines: { text: string; points: Point[]; closed: boolean }[] = [];
   svgpath(d).abs().unshort().unarc().iterate((s, _i, x, y) => {
     const v = s.slice(1) as number[];
@@ -139,7 +139,7 @@ function ink(symbol: SymbolSource, weight: SymbolWeight, shape: SymbolShape): Ui
 }
 
 const AROUND = [-SIZE - 1, -SIZE, -SIZE + 1, -1, 1, SIZE - 1, SIZE, SIZE + 1];
-/** The white areas closed in by the ink, each as the list of its pixels. */
+/** The white areas closed in by the ink, each as the list of its pixels; two pixels that touch by a corner are one area. */
 function whites(image: Uint8Array): number[][] {
   const seen = image.slice(), closed: number[][] = [];
   for (let start = 0; start < seen.length; start++) {
@@ -166,7 +166,7 @@ function middle(area: readonly number[]): string {
 function clogs(symbol: SymbolSource): Defect[] {
   const bold = ink(symbol, "bold", "outline");
   const defect = (variant: string, area: readonly number[]): Defect => ({ symbol: symbol.name, kind: "clogs", at: `${middle(area)} ${variant}`, size: round(area.length / SCALE ** 2) });
-  const lost = whites(ink(symbol, "thin", "outline")).filter((area) => area.every((i) => bold[i])).map((area) => defect("bold outline", area));
+  const lost = whites(ink(symbol, "thin", "outline")).filter((area) => area.filter((i) => !bold[i]).length < MIN_LEFT * SCALE ** 2).map((area) => defect("bold outline", area));
   const pinholes = (["outline", "fill"] as const).flatMap((shape) =>
     whites(ink(symbol, "regular", shape)).filter((area) => area.length < MIN_WHITE * SCALE ** 2).map((area) => defect(`regular ${shape}`, area)));
   return [...lost, ...pinholes];
@@ -181,7 +181,6 @@ function margins(symbol: string, lines: readonly Line[]): Defect[] {
   });
 }
 
-/** The centre lines of a symbol. */
 const strokes = (symbol: SymbolSource) => [symbol.e, symbol.c, symbol.p].flatMap((d) => (d ? linesOf(d) : []));
 
 export function audit(symbol: SymbolSource): Defect[] {
@@ -232,8 +231,9 @@ function replaced(source: string, name: string, from: string, to: string): { sou
 }
 
 const LAYERS = ["p", "e", "c", "pf"] as const;
+const holds = (symbol: SymbolSource, text: string) => LAYERS.some((layer) => subpaths(symbol[layer] ?? "").includes(text));
 const patched = (symbol: SymbolSource, from: string, to: string): SymbolSource =>
-  LAYERS.reduce((s, layer) => (s[layer]?.includes(from) ? { ...s, [layer]: s[layer]!.replaceAll(from, to) } : s), symbol);
+  LAYERS.reduce((s, layer) => (s[layer] ? { ...s, [layer]: subpaths(s[layer]!).map((text) => (text === from ? to : text)).join("") || s[layer]! } : s), symbol);
 
 /** Moves the ends that can be moved safely: every symbol that holds the line gains, and the line keeps most of its length. */
 function fix(symbols: readonly SymbolSource[]): void {
@@ -250,7 +250,7 @@ function fix(symbols: readonly SymbolSource[]): void {
       const better = target && moved(line!.text, side!, target);
       const next = better && size(better) > 0.6 * size(line!.text) ? replaced(source, symbol.name, line!.text, better) : undefined;
       const after = better ? patched(symbol, line!.text, better) : symbol;
-      const holders = next?.shared ? SYMBOLS.filter((s) => LAYERS.some((layer) => s[layer]?.includes(line!.text))) : [];
+      const holders = next?.shared ? SYMBOLS.filter((s) => holds(s, line!.text)) : [];
       const gains = (from: SymbolSource, into: SymbolSource) => judge(into).length < judge(from).length;
       const done = next && gains(symbol, after) && holders.every((s) => gains(s, patched(s, line!.text, better!)));
       if (done) {

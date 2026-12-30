@@ -664,7 +664,7 @@ exports[`geometrie square.and.arrow.down 1`] = `
 {
   "cx": 0,
   "cy": 0.25,
-  "n": 1574,
+  "n": 1570,
   "x0": 17,
   "x1": 78,
   "y0": 11,
@@ -687,11 +687,11 @@ exports[`geometrie doc.on.doc 1`] = `
 exports[`geometrie trash 1`] = `
 {
   "cx": 0,
-  "cy": 0.5,
-  "n": 2112,
+  "cy": -0.25,
+  "n": 2188,
   "x0": 13,
   "x1": 82,
-  "y0": 15,
+  "y0": 9,
   "y1": 84,
 }
 `;
@@ -736,7 +736,7 @@ exports[`geometrie paperplane 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1699,
+  "n": 1633,
   "x0": 9,
   "x1": 86,
   "y0": 9,
@@ -747,12 +747,12 @@ exports[`geometrie paperplane 1`] = `
 exports[`geometrie sparkles 1`] = `
 {
   "cx": 0.5,
-  "cy": 0,
-  "n": 1360,
+  "cy": 0.25,
+  "n": 1432,
   "x0": 13,
   "x1": 86,
   "y0": 13,
-  "y1": 82,
+  "y1": 84,
 }
 `;
 
@@ -868,7 +868,7 @@ exports[`geometrie link 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1424,
+  "n": 1409,
   "x0": 14,
   "x1": 81,
   "y0": 14,
@@ -938,13 +938,13 @@ exports[`geometrie list.bullet 1`] = `
 
 exports[`geometrie list.number 1`] = `
 {
-  "cx": -0.25,
+  "cx": -0.5,
   "cy": 0,
-  "n": 1416,
-  "x0": 11,
+  "n": 1521,
+  "x0": 9,
   "x1": 82,
-  "y0": 14,
-  "y1": 81,
+  "y0": 11,
+  "y1": 84,
 }
 `;
 
@@ -1264,7 +1264,7 @@ exports[`geometrie qrcode 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 3068,
+  "n": 2496,
   "x0": 11,
   "x1": 84,
   "y0": 11,
@@ -1383,46 +1383,46 @@ exports[`geometrie number 1`] = `
 exports[`geometrie bell 1`] = `
 {
   "cx": 0,
-  "cy": 0,
-  "n": 1339,
+  "cy": 0.38,
+  "n": 1391,
   "x0": 15,
   "x1": 80,
   "y0": 15,
-  "y1": 80,
+  "y1": 83,
 }
 `;
 
 exports[`geometrie bell.badge 1`] = `
 {
-  "cx": 0.13,
+  "cx": 0.25,
   "cy": -0.12,
-  "n": 1527,
+  "n": 1555,
   "x0": 15,
-  "x1": 81,
-  "y0": 14,
-  "y1": 80,
+  "x1": 82,
+  "y0": 11,
+  "y1": 83,
 }
 `;
 
 exports[`geometrie bell.slash 1`] = `
 {
   "cx": 0,
-  "cy": 0,
-  "n": 1847,
+  "cy": 0.13,
+  "n": 1899,
   "x0": 13,
   "x1": 82,
   "y0": 13,
-  "y1": 82,
+  "y1": 83,
 }
 `;
 
 exports[`geometrie megaphone 1`] = `
 {
-  "cx": -0.75,
+  "cx": 0.38,
   "cy": 0.25,
-  "n": 1529,
+  "n": 1641,
   "x0": 13,
-  "x1": 76,
+  "x1": 85,
   "y0": 13,
   "y1": 84,
 }
@@ -1468,7 +1468,7 @@ exports[`geometrie face.smiling 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2099,
+  "n": 1927,
   "x0": 9,
   "x1": 86,
   "y0": 9,
@@ -1480,7 +1480,7 @@ exports[`geometrie face.neutral 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1987,
+  "n": 1815,
   "x0": 9,
   "x1": 86,
   "y0": 9,
@@ -1492,7 +1492,7 @@ exports[`geometrie face.frowning 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2099,
+  "n": 1927,
   "x0": 9,
   "x1": 86,
   "y0": 9,
@@ -1550,10 +1550,10 @@ exports[`geometrie hand.point.up 1`] = `
 
 exports[`geometrie hand.wave 1`] = `
 {
-  "cx": -0.75,
+  "cx": -0.62,
   "cy": -0.25,
-  "n": 2278,
-  "x0": 3,
+  "n": 2272,
+  "x0": 4,
   "x1": 86,
   "y0": 7,
   "y1": 86,
@@ -1586,11 +1586,11 @@ exports[`geometrie person.2 1`] = `
 
 exports[`geometrie person.badge.plus 1`] = `
 {
-  "cx": 0.5,
+  "cx": 0.25,
   "cy": 0,
-  "n": 1942,
+  "n": 1904,
   "x0": 7,
-  "x1": 92,
+  "x1": 90,
   "y0": 11,
   "y1": 84,
 }
@@ -1600,7 +1600,7 @@ exports[`geometrie person.crop.circle 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2382,
+  "n": 2384,
   "x0": 9,
   "x1": 86,
   "y0": 9,
@@ -1780,7 +1780,7 @@ exports[`geometrie bitcoinsign.circle 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2455,
+  "n": 2444,
   "x0": 9,
   "x1": 86,
   "y0": 9,
@@ -1864,11 +1864,11 @@ exports[`geometrie watch 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1440,
+  "n": 1488,
   "x0": 25,
   "x1": 70,
-  "y0": 11,
-  "y1": 84,
+  "y0": 9,
+  "y1": 86,
 }
 `;
 
@@ -1936,7 +1936,7 @@ exports[`geometrie battery.100.bolt 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2253,
+  "n": 2178,
   "x0": 7,
   "x1": 88,
   "y0": 27,
@@ -1984,7 +1984,7 @@ exports[`geometrie wifi.slash 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1718,
+  "n": 1671,
   "x0": 7,
   "x1": 88,
   "y0": 13,
@@ -2080,11 +2080,11 @@ exports[`geometrie lte 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1291,
-  "x0": 9,
-  "x1": 86,
-  "y0": 30,
-  "y1": 65,
+  "n": 1155,
+  "x0": 8,
+  "x1": 87,
+  "y0": 31,
+  "y1": 64,
 }
 `;
 
@@ -2116,7 +2116,7 @@ exports[`geometrie sdcard 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1639,
+  "n": 1603,
   "x0": 21,
   "x1": 74,
   "y0": 11,
@@ -2175,12 +2175,12 @@ exports[`geometrie mappin 1`] = `
 exports[`geometrie mappin.and.ellipse 1`] = `
 {
   "cx": 0,
-  "cy": 0.75,
-  "n": 1994,
+  "cy": 0.63,
+  "n": 1968,
   "x0": 13,
   "x1": 82,
   "y0": 9,
-  "y1": 92,
+  "y1": 91,
 }
 `;
 
@@ -2272,7 +2272,7 @@ exports[`geometrie flag 1`] = `
 {
   "cx": 0,
   "cy": 0.13,
-  "n": 1424,
+  "n": 1418,
   "x0": 17,
   "x1": 78,
   "y0": 10,
@@ -2284,7 +2284,7 @@ exports[`geometrie building.2 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2415,
+  "n": 2255,
   "x0": 11,
   "x1": 84,
   "y0": 11,
@@ -2366,13 +2366,13 @@ exports[`geometrie calendar.badge.plus 1`] = `
 
 exports[`geometrie calendar.badge.clock 1`] = `
 {
-  "cx": 0,
-  "cy": -0.25,
-  "n": 2679,
+  "cx": 0.5,
+  "cy": 0.25,
+  "n": 2465,
   "x0": 11,
-  "x1": 84,
+  "x1": 88,
   "y0": 9,
-  "y1": 84,
+  "y1": 88,
 }
 `;
 
@@ -2464,7 +2464,7 @@ exports[`geometrie ladybug 1`] = `
 {
   "cx": 0,
   "cy": 0.5,
-  "n": 1952,
+  "n": 1955,
   "x0": 9,
   "x1": 86,
   "y0": 13,
@@ -2488,7 +2488,7 @@ exports[`geometrie wrench 1`] = `
 {
   "cx": -0.25,
   "cy": 0.25,
-  "n": 1557,
+  "n": 1673,
   "x0": 9,
   "x1": 84,
   "y0": 11,
@@ -2620,7 +2620,7 @@ exports[`geometrie cat 1`] = `
 {
   "cx": 0,
   "cy": 0.25,
-  "n": 1687,
+  "n": 1681,
   "x0": 7,
   "x1": 88,
   "y0": 15,
@@ -2836,11 +2836,11 @@ exports[`geometrie slider.horizontal.3 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1980,
+  "n": 1932,
   "x0": 13,
   "x1": 82,
-  "y0": 17,
-  "y1": 78,
+  "y0": 16,
+  "y1": 79,
 }
 `;
 
@@ -2848,7 +2848,7 @@ exports[`geometrie switch.2 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1456,
+  "n": 1304,
   "x0": 15,
   "x1": 80,
   "y0": 15,
@@ -3124,7 +3124,7 @@ exports[`geometrie shuffle 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1352,
+  "n": 1340,
   "x0": 13,
   "x1": 82,
   "y0": 15,
@@ -3172,7 +3172,7 @@ exports[`geometrie mic 1`] = `
 {
   "cx": 0,
   "cy": -0.5,
-  "n": 1551,
+  "n": 1587,
   "x0": 21,
   "x1": 74,
   "y0": 5,
@@ -3184,7 +3184,7 @@ exports[`geometrie mic.slash 1`] = `
 {
   "cx": 0,
   "cy": -0.5,
-  "n": 2018,
+  "n": 2056,
   "x0": 13,
   "x1": 82,
   "y0": 5,
@@ -3208,7 +3208,7 @@ exports[`geometrie photo 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2058,
+  "n": 2045,
   "x0": 11,
   "x1": 84,
   "y0": 15,
@@ -3579,11 +3579,11 @@ exports[`geometrie gamecontroller 1`] = `
 exports[`geometrie gamecontroller.grips 1`] = `
 {
   "cx": 0,
-  "cy": 0.13,
-  "n": 2219,
+  "cy": -0.12,
+  "n": 1965,
   "x0": 7,
   "x1": 88,
-  "y0": 19,
+  "y0": 17,
   "y1": 77,
 }
 `;
@@ -3592,7 +3592,7 @@ exports[`geometrie gamecontroller.touchpad 1`] = `
 {
   "cx": -0.12,
   "cy": 0.25,
-  "n": 2572,
+  "n": 2207,
   "x0": 5,
   "x1": 89,
   "y0": 18,
@@ -3604,11 +3604,11 @@ exports[`geometrie dpad 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2228,
-  "x0": 11,
-  "x1": 84,
-  "y0": 11,
-  "y1": 84,
+  "n": 2060,
+  "x0": 9,
+  "x1": 86,
+  "y0": 9,
+  "y1": 86,
 }
 `;
 
@@ -3616,11 +3616,11 @@ exports[`geometrie dpad.up 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2370,
-  "x0": 11,
-  "x1": 84,
-  "y0": 11,
-  "y1": 84,
+  "n": 2352,
+  "x0": 9,
+  "x1": 86,
+  "y0": 9,
+  "y1": 86,
 }
 `;
 
@@ -3628,11 +3628,11 @@ exports[`geometrie dpad.down 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2370,
-  "x0": 11,
-  "x1": 84,
-  "y0": 11,
-  "y1": 84,
+  "n": 2352,
+  "x0": 9,
+  "x1": 86,
+  "y0": 9,
+  "y1": 86,
 }
 `;
 
@@ -3640,11 +3640,11 @@ exports[`geometrie dpad.left 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2370,
-  "x0": 11,
-  "x1": 84,
-  "y0": 11,
-  "y1": 84,
+  "n": 2352,
+  "x0": 9,
+  "x1": 86,
+  "y0": 9,
+  "y1": 86,
 }
 `;
 
@@ -3652,11 +3652,11 @@ exports[`geometrie dpad.right 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2370,
-  "x0": 11,
-  "x1": 84,
-  "y0": 11,
-  "y1": 84,
+  "n": 2352,
+  "x0": 9,
+  "x1": 86,
+  "y0": 9,
+  "y1": 86,
 }
 `;
 
@@ -3664,7 +3664,7 @@ exports[`geometrie a.circle 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1971,
+  "n": 2039,
   "x0": 9,
   "x1": 86,
   "y0": 9,
@@ -3772,7 +3772,7 @@ exports[`geometrie l1.rectangle.roundedbottom 1`] = `
 {
   "cx": 0,
   "cy": 0.25,
-  "n": 1881,
+  "n": 1857,
   "x0": 13,
   "x1": 82,
   "y0": 19,
@@ -3784,7 +3784,7 @@ exports[`geometrie r1.rectangle.roundedbottom 1`] = `
 {
   "cx": 0,
   "cy": 0.25,
-  "n": 2070,
+  "n": 2050,
   "x0": 13,
   "x1": 82,
   "y0": 19,
@@ -3796,7 +3796,7 @@ exports[`geometrie l2.rectangle.roundedtop 1`] = `
 {
   "cx": 0,
   "cy": -0.25,
-  "n": 2038,
+  "n": 2020,
   "x0": 13,
   "x1": 82,
   "y0": 17,
@@ -3808,7 +3808,7 @@ exports[`geometrie r2.rectangle.roundedtop 1`] = `
 {
   "cx": 0,
   "cy": -0.25,
-  "n": 2227,
+  "n": 2213,
   "x0": 13,
   "x1": 82,
   "y0": 17,
@@ -3820,7 +3820,7 @@ exports[`geometrie lb.rectangle.roundedbottom 1`] = `
 {
   "cx": 0,
   "cy": 0.25,
-  "n": 2168,
+  "n": 2129,
   "x0": 13,
   "x1": 82,
   "y0": 19,
@@ -3832,7 +3832,7 @@ exports[`geometrie rb.rectangle.roundedbottom 1`] = `
 {
   "cx": 0,
   "cy": 0.25,
-  "n": 2350,
+  "n": 2322,
   "x0": 13,
   "x1": 82,
   "y0": 19,
@@ -3844,7 +3844,7 @@ exports[`geometrie lt.rectangle.roundedtop 1`] = `
 {
   "cx": 0,
   "cy": -0.25,
-  "n": 1933,
+  "n": 1891,
   "x0": 13,
   "x1": 82,
   "y0": 17,
@@ -3856,7 +3856,7 @@ exports[`geometrie rt.rectangle.roundedtop 1`] = `
 {
   "cx": 0,
   "cy": -0.25,
-  "n": 2122,
+  "n": 2084,
   "x0": 13,
   "x1": 82,
   "y0": 17,
@@ -3868,7 +3868,7 @@ exports[`geometrie zl.rectangle.roundedtop 1`] = `
 {
   "cx": 0,
   "cy": -0.25,
-  "n": 2041,
+  "n": 2021,
   "x0": 13,
   "x1": 82,
   "y0": 17,
@@ -3880,7 +3880,7 @@ exports[`geometrie zr.rectangle.roundedtop 1`] = `
 {
   "cx": 0,
   "cy": -0.25,
-  "n": 2233,
+  "n": 2214,
   "x0": 13,
   "x1": 82,
   "y0": 17,
@@ -3916,7 +3916,7 @@ exports[`geometrie trophy 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1751,
+  "n": 1775,
   "x0": 15,
   "x1": 80,
   "y0": 11,
@@ -3940,7 +3940,7 @@ exports[`geometrie gamecontroller.split 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2527,
+  "n": 1948,
   "x0": 7,
   "x1": 88,
   "y0": 23,
@@ -3964,9 +3964,9 @@ exports[`geometrie rocket 1`] = `
 {
   "cx": 0,
   "cy": 0.25,
-  "n": 1663,
-  "x0": 15,
-  "x1": 80,
+  "n": 1971,
+  "x0": 13,
+  "x1": 82,
   "y0": 9,
   "y1": 88,
 }
@@ -3986,12 +3986,12 @@ exports[`geometrie scope 1`] = `
 
 exports[`geometrie wand.and.stars 1`] = `
 {
-  "cx": 0.25,
-  "cy": 0,
-  "n": 1338,
+  "cx": 0,
+  "cy": 0.13,
+  "n": 928,
   "x0": 11,
-  "x1": 86,
-  "y0": 11,
+  "x1": 84,
+  "y0": 12,
   "y1": 84,
 }
 `;
@@ -4106,12 +4106,12 @@ exports[`geometrie pawprint 1`] = `
 
 exports[`geometrie moon.stars 1`] = `
 {
-  "cx": 0.63,
-  "cy": 0.5,
-  "n": 1643,
+  "cx": 0.25,
+  "cy": 0.38,
+  "n": 1459,
   "x0": 10,
-  "x1": 90,
-  "y0": 13,
+  "x1": 87,
+  "y0": 12,
   "y1": 86,
 }
 `;
@@ -4132,7 +4132,7 @@ exports[`geometrie face.bubble 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1892,
+  "n": 1740,
   "x0": 7,
   "x1": 88,
   "y0": 11,
@@ -4144,7 +4144,7 @@ exports[`geometrie cat.circle 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2554,
+  "n": 2470,
   "x0": 9,
   "x1": 86,
   "y0": 9,
@@ -4156,7 +4156,7 @@ exports[`geometrie arrow.branch.diamond 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2120,
+  "n": 1846,
   "x0": 7,
   "x1": 88,
   "y0": 7,
@@ -4191,12 +4191,12 @@ exports[`geometrie bird 1`] = `
 exports[`geometrie butterfly 1`] = `
 {
   "cx": 0,
-  "cy": -0.62,
-  "n": 2413,
+  "cy": -0.5,
+  "n": 2375,
   "x0": 11,
   "x1": 84,
   "y0": 11,
-  "y1": 79,
+  "y1": 80,
 }
 `;
 
@@ -4215,11 +4215,11 @@ exports[`geometrie penguin 1`] = `
 exports[`geometrie robot 1`] = `
 {
   "cx": 0,
-  "cy": 0.13,
-  "n": 1970,
-  "x0": 7,
-  "x1": 88,
-  "y0": 12,
+  "cy": -0.37,
+  "n": 1950,
+  "x0": 5,
+  "x1": 90,
+  "y0": 8,
   "y1": 84,
 }
 `;
@@ -4227,11 +4227,11 @@ exports[`geometrie robot 1`] = `
 exports[`geometrie apple 1`] = `
 {
   "cx": 0,
-  "cy": 0.5,
-  "n": 1361,
+  "cy": 0.13,
+  "n": 1401,
   "x0": 18,
   "x1": 77,
-  "y0": 11,
+  "y0": 8,
   "y1": 88,
 }
 `;
@@ -4240,7 +4240,7 @@ exports[`geometrie briefcase 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2180,
+  "n": 2088,
   "x0": 9,
   "x1": 86,
   "y0": 15,
@@ -4252,11 +4252,11 @@ exports[`geometrie cube.stack 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2326,
+  "n": 2188,
   "x0": 9,
   "x1": 86,
-  "y0": 16,
-  "y1": 79,
+  "y0": 15,
+  "y1": 80,
 }
 `;
 
@@ -4264,7 +4264,7 @@ exports[`geometrie phone.bubble.left 1`] = `
 {
   "cx": 0,
   "cy": -0.25,
-  "n": 2234,
+  "n": 1897,
   "x0": 11,
   "x1": 84,
   "y0": 11,
@@ -4300,7 +4300,7 @@ exports[`geometrie music.note.circle 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2326,
+  "n": 2204,
   "x0": 9,
   "x1": 86,
   "y0": 9,
@@ -4324,9 +4324,9 @@ exports[`geometrie hair 1`] = `
 {
   "cx": 0,
   "cy": -0.5,
-  "n": 2100,
-  "x0": 17,
-  "x1": 78,
+  "n": 2082,
+  "x0": 15,
+  "x1": 80,
   "y0": 11,
   "y1": 80,
 }
@@ -4372,7 +4372,7 @@ exports[`geometrie gloves 1`] = `
 {
   "cx": -0.12,
   "cy": -0.25,
-  "n": 1780,
+  "n": 1781,
   "x0": 20,
   "x1": 74,
   "y0": 9,
@@ -4395,12 +4395,12 @@ exports[`geometrie pants 1`] = `
 exports[`geometrie shoe 1`] = `
 {
   "cx": 0.25,
-  "cy": 0.5,
-  "n": 1635,
+  "cy": 0.25,
+  "n": 1794,
   "x0": 11,
   "x1": 86,
-  "y0": 29,
-  "y1": 70,
+  "y0": 23,
+  "y1": 74,
 }
 `;
 
@@ -4540,7 +4540,7 @@ exports[`geometrie beanie 1`] = `
 {
   "cx": 0,
   "cy": -0.12,
-  "n": 1991,
+  "n": 2009,
   "x0": 13,
   "x1": 82,
   "y0": 10,
@@ -4552,7 +4552,7 @@ exports[`geometrie helmet.motorcycle 1`] = `
 {
   "cx": 0.25,
   "cy": -0.25,
-  "n": 2205,
+  "n": 2193,
   "x0": 9,
   "x1": 88,
   "y0": 13,
@@ -4612,7 +4612,7 @@ exports[`geometrie shorts 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1728,
+  "n": 1732,
   "x0": 15,
   "x1": 80,
   "y0": 23,
@@ -4636,7 +4636,7 @@ exports[`geometrie hoodie 1`] = `
 {
   "cx": 0,
   "cy": -0.5,
-  "n": 2318,
+  "n": 2327,
   "x0": 9,
   "x1": 86,
   "y0": 9,
@@ -4660,7 +4660,7 @@ exports[`geometrie sunglasses 1`] = `
 {
   "cx": 0,
   "cy": -0.37,
-  "n": 1568,
+  "n": 1520,
   "x0": 7,
   "x1": 88,
   "y0": 33,
@@ -4719,11 +4719,11 @@ exports[`geometrie beard 1`] = `
 exports[`geometrie tattoo 1`] = `
 {
   "cx": 0,
-  "cy": 0.38,
-  "n": 2211,
+  "cy": 0.25,
+  "n": 2156,
   "x0": 5,
   "x1": 90,
-  "y0": 18,
+  "y0": 17,
   "y1": 80,
 }
 `;
@@ -4767,168 +4767,168 @@ exports[`geometrie pistol.m1911 1`] = `
 exports[`geometrie pistol.magnum 1`] = `
 {
   "cx": 0.25,
-  "cy": 0.25,
-  "n": 1792,
+  "cy": 0,
+  "n": 1571,
   "x0": 11,
   "x1": 86,
-  "y0": 23,
+  "y0": 21,
   "y1": 74,
 }
 `;
 
 exports[`geometrie revolver 1`] = `
 {
-  "cx": 0,
-  "cy": 0,
-  "n": 1444,
+  "cx": 0.25,
+  "cy": 0.5,
+  "n": 1677,
   "x0": 11,
-  "x1": 84,
-  "y0": 25,
-  "y1": 70,
+  "x1": 86,
+  "y0": 23,
+  "y1": 76,
 }
 `;
 
 exports[`geometrie rifle.ak47 1`] = `
 {
   "cx": 0.25,
-  "cy": 0.13,
-  "n": 1703,
-  "x0": 5,
-  "x1": 92,
-  "y0": 28,
-  "y1": 68,
+  "cy": 0.63,
+  "n": 1465,
+  "x0": 7,
+  "x1": 90,
+  "y0": 27,
+  "y1": 73,
 }
 `;
 
 exports[`geometrie rifle.m4a1 1`] = `
 {
-  "cx": 0,
-  "cy": 0.63,
-  "n": 1458,
-  "x0": 5,
+  "cx": 0.25,
+  "cy": 0.38,
+  "n": 1493,
+  "x0": 7,
   "x1": 90,
-  "y0": 32,
-  "y1": 68,
+  "y0": 28,
+  "y1": 70,
 }
 `;
 
 exports[`geometrie rifle.m16 1`] = `
 {
   "cx": 0.25,
-  "cy": 0.38,
-  "n": 1611,
-  "x0": 5,
-  "x1": 92,
-  "y0": 31,
-  "y1": 67,
+  "cy": -0.75,
+  "n": 1606,
+  "x0": 7,
+  "x1": 90,
+  "y0": 21,
+  "y1": 68,
 }
 `;
 
 exports[`geometrie rifle.kar98k 1`] = `
 {
   "cx": 0.25,
-  "cy": 0.5,
-  "n": 1229,
-  "x0": 5,
-  "x1": 92,
-  "y0": 37,
-  "y1": 62,
+  "cy": 0.75,
+  "n": 1205,
+  "x0": 7,
+  "x1": 90,
+  "y0": 35,
+  "y1": 66,
 }
 `;
 
 exports[`geometrie rifle.sniper 1`] = `
 {
   "cx": 0.25,
-  "cy": 0,
-  "n": 1156,
-  "x0": 5,
-  "x1": 92,
+  "cy": 0.25,
+  "n": 1104,
+  "x0": 7,
+  "x1": 90,
   "y0": 35,
-  "y1": 60,
+  "y1": 62,
 }
 `;
 
 exports[`geometrie shotgun 1`] = `
 {
   "cx": 0.25,
-  "cy": 0.25,
-  "n": 1166,
-  "x0": 5,
-  "x1": 92,
-  "y0": 37,
-  "y1": 60,
+  "cy": -0.12,
+  "n": 1210,
+  "x0": 7,
+  "x1": 90,
+  "y0": 33,
+  "y1": 61,
 }
 `;
 
 exports[`geometrie smg 1`] = `
 {
-  "cx": -0.5,
+  "cx": 0,
   "cy": 0.75,
-  "n": 1441,
+  "n": 1421,
   "x0": 7,
-  "x1": 84,
-  "y0": 31,
-  "y1": 70,
+  "x1": 88,
+  "y0": 29,
+  "y1": 72,
 }
 `;
 
 exports[`geometrie smg.drum 1`] = `
 {
-  "cx": 0,
-  "cy": 0.13,
-  "n": 1633,
-  "x0": 5,
+  "cx": 0.25,
+  "cy": 0.5,
+  "n": 1579,
+  "x0": 7,
   "x1": 90,
-  "y0": 31,
-  "y1": 65,
+  "y0": 29,
+  "y1": 70,
 }
 `;
 
 exports[`geometrie launcher.rpg 1`] = `
 {
-  "cx": 0,
-  "cy": 0.5,
-  "n": 1380,
+  "cx": 0.25,
+  "cy": 0,
+  "n": 1438,
   "x0": 7,
-  "x1": 88,
-  "y0": 35,
-  "y1": 64,
+  "x1": 90,
+  "y0": 29,
+  "y1": 66,
 }
 `;
 
 exports[`geometrie knife 1`] = `
 {
-  "cx": 0.5,
-  "cy": 0,
-  "n": 1075,
-  "x0": 9,
+  "cx": 0.25,
+  "cy": 0.25,
+  "n": 1220,
+  "x0": 7,
   "x1": 90,
-  "y0": 35,
-  "y1": 60,
+  "y0": 29,
+  "y1": 68,
 }
 `;
 
 exports[`geometrie bat 1`] = `
 {
-  "cx": -0.12,
-  "cy": 0.13,
-  "n": 1199,
-  "x0": 14,
+  "cx": -0.37,
+  "cy": 0.38,
+  "n": 1235,
+  "x0": 12,
   "x1": 80,
   "y0": 15,
-  "y1": 81,
+  "y1": 83,
 }
 `;
 
 exports[`geometrie grenade 1`] = `
 {
   "cx": 0,
-  "cy": 0.38,
-  "n": 1522,
-  "x0": 23,
-  "x1": 72,
-  "y0": 16,
-  "y1": 82,
+  "cy": 0,
+  "n": 1989,
+  "x0": 17,
+  "x1": 78,
+  "y0": 11,
+  "y1": 84,
 }
 `;
 
@@ -4995,12 +4995,12 @@ exports[`geometrie axe 1`] = `
 exports[`geometrie pickaxe 1`] = `
 {
   "cx": 0,
-  "cy": 0.13,
-  "n": 1170,
-  "x0": 11,
-  "x1": 84,
-  "y0": 16,
-  "y1": 80,
+  "cy": 0.38,
+  "n": 1308,
+  "x0": 9,
+  "x1": 86,
+  "y0": 14,
+  "y1": 84,
 }
 `;
 
@@ -5056,7 +5056,7 @@ exports[`geometrie syringe 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 1369,
+  "n": 1368,
   "x0": 9,
   "x1": 86,
   "y0": 9,
@@ -5115,11 +5115,11 @@ exports[`geometrie jerrycan 1`] = `
 exports[`geometrie binoculars 1`] = `
 {
   "cx": 0,
-  "cy": 0,
-  "n": 1988,
+  "cy": 0.25,
+  "n": 2154,
   "x0": 9,
   "x1": 86,
-  "y0": 17,
+  "y0": 19,
   "y1": 78,
 }
 `;
@@ -5127,35 +5127,35 @@ exports[`geometrie binoculars 1`] = `
 exports[`geometrie bicycle 1`] = `
 {
   "cx": 0,
-  "cy": 0,
-  "n": 2166,
-  "x0": 7,
-  "x1": 88,
+  "cy": 0.38,
+  "n": 2209,
+  "x0": 6,
+  "x1": 89,
   "y0": 21,
-  "y1": 74,
+  "y1": 77,
 }
 `;
 
 exports[`geometrie motorcycle 1`] = `
 {
   "cx": 0,
-  "cy": 0.13,
-  "n": 2014,
-  "x0": 6,
-  "x1": 89,
+  "cy": 0.38,
+  "n": 2096,
+  "x0": 5,
+  "x1": 90,
   "y0": 21,
-  "y1": 75,
+  "y1": 77,
 }
 `;
 
 exports[`geometrie sailboat 1`] = `
 {
   "cx": 0,
-  "cy": 0,
-  "n": 2238,
+  "cy": -0.25,
+  "n": 2054,
   "x0": 9,
   "x1": 86,
-  "y0": 11,
+  "y0": 9,
   "y1": 84,
 }
 `;
@@ -5176,7 +5176,7 @@ exports[`geometrie truck.box 1`] = `
 {
   "cx": -0.25,
   "cy": 0.75,
-  "n": 2079,
+  "n": 1991,
   "x0": 7,
   "x1": 86,
   "y0": 21,
@@ -5224,7 +5224,7 @@ exports[`geometrie paintpalette 1`] = `
 {
   "cx": 0,
   "cy": 0,
-  "n": 2188,
+  "n": 1836,
   "x0": 11,
   "x1": 84,
   "y0": 11,
@@ -5378,11 +5378,11 @@ exports[`geometrie folder.badge.minus 1`] = `
 
 exports[`geometrie person.badge.minus 1`] = `
 {
-  "cx": 0,
+  "cx": 0.25,
   "cy": 0,
-  "n": 1752,
+  "n": 1788,
   "x0": 7,
-  "x1": 88,
+  "x1": 90,
   "y0": 11,
   "y1": 84,
 }

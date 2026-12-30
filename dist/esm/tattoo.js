@@ -1,1 +1,1 @@
-export default {"name":"tattoo","tags":["tatouage","tattoo","encre","cœur","personnage"],"e":"M12 19.5s-7.5-4.5-7.5-10a4 4 0 0 1 7.5-2 4 4 0 0 1 7.5 2c0 5.5-7.5 10-7.5 10z","c":"M4.5 11h15v3h-15z","p":"M4.5 11H2l1 1.5-1 1.5h2.5M19.5 11H22l-1 1.5 1 1.5h-2.5","cut":false};
+export default {"name":"tattoo","tags":["tatouage","tattoo","encre","cœur","personnage"],"e":"M12 19.5C9 17.5 5.5 13.5 5.5 8.75A3.75 3.75 0 0 1 12 6.25a3.75 3.75 0 0 1 6.5 2.5c0 4.75-3.5 8.75-6.5 10.75zM7.2 14H2l1.25-2L2 10h3.65M18.35 10H22l-1.25 2L22 14h-5.2","c":"M5.65 10h12.7M7.2 14h9.6"};

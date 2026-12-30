@@ -31,6 +31,7 @@
     "build:static": "bun scripts/build.ts --static",
     "build:font": "bun scripts/build.ts --static --font",
     "build:check": "bun scripts/build.ts --check",
+    "audit": "bun scripts/audit.ts",
     "typecheck": "bun x tsc -p tsconfig.json --noEmit && bun x tsc -p tsconfig.tools.json --noEmit",
     "typecheck:dist": "bun x tsc -p tsconfig.dts.json --noEmit",
     "test": "bun test",

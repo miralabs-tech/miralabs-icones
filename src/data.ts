@@ -55,8 +55,8 @@ function tf(d: string, x: number, y: number, k: number): string {
     return `${c}${R(x + n[0] * k)} ${R(y + n[1] * k)}`;
   });
 }
-/** A node or a button, heavier than a line and plain in every weight: some engines leave a hole in so small a ring, the point fills it. */
-const dot = (x: number, y: number): string => `${circle(x, y, 0.5)}M${x} ${y}h.01`;
+/** A node, a button, a note head: heavier than a line and plain in every weight, the point filling the hole of the ring. */
+const dot = (x: number, y: number, r = 0.5): string => `${circle(x, y, r)}M${x} ${y}h.01`;
 export const txt = (s: string, x: number, y: number, k = 1, gap = 1.4): string => [...s].map((ch, i) => tf(GL[ch], x + i * (4 + gap) * k, y, k)).join("");
 
 const CIRCLE = circle(12, 12, 9);
@@ -194,7 +194,7 @@ export const SYMBOLS: readonly SymbolSource[] = [
   { name: "heart", cat: "actions", tags: ["aimer", "favori", "cœur", "like"], p: "M12 19.2S4.5 14.8 4.5 9.2A4.1 4.1 0 0 1 12 6.6a4.1 4.1 0 0 1 7.5 2.6c0 5.6-7.5 10-7.5 10z", pf: "=" },
   { name: "bookmark", cat: "actions", tags: ["marque-page", "enregistrer", "signet", "lire plus tard"], p: "M6.5 4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5V21L12 16.5 6.5 21z", pf: "=" },
   { name: "paperplane", cat: "actions", tags: ["envoyer", "message", "soumettre", "avion", "telegram"], e: "M21 3 3 10.5l7.5 3 3 7.5z", p: "M10.5 13.5l6-6", fade: "p" },
-  { name: "sparkles", cat: "actions", tags: ["magie", "IA", "suggestion", "nouveau", "générer", "chatgpt", "openai"], p: "M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6zM18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z", pf: "=" },
+  { name: "sparkles", cat: "actions", tags: ["magie", "IA", "suggestion", "nouveau", "générer", "chatgpt", "openai"], p: "M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6zM17.5 13.5l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1z", pf: "=" },
   { name: "scissors", cat: "actions", tags: ["couper", "ciseaux", "découper"], e: `${circle(6.5, 6.5, 2.5)}${circle(6.5, 17.5, 2.5)}`, p: "M8.3 8.3 20 19.5M8.3 15.7 20 4.5", cut: false },
   { name: "crop", cat: "actions", tags: ["recadrer", "rogner", "cadre"], p: "M6 3v12a3 3 0 0 0 3 3h12M3 6h12a3 3 0 0 1 3 3v12" },
   { name: "plus.magnifyingglass", cat: "actions", tags: ["zoom avant", "agrandir", "loupe"], p: `${MAG}M10.5 7.5v6M7.5 10.5h6` },
@@ -275,7 +275,7 @@ export const SYMBOLS: readonly SymbolSource[] = [
   { name: "person", cat: "personnes", tags: ["utilisateur", "profil", "compte", "contact", "personne"], e: PERSON },
   { name: "person.2", cat: "personnes", tags: ["groupe", "équipe", "contacts", "partagé"], e: `${circle(9, 8, 3.5)}M2.5 19.5a6.5 6.5 0 0 1 13 0z`, p: "M15.5 4.6a3.5 3.5 0 0 1 0 6.8M17.5 13.5a6 6 0 0 1 4 6", keep: true, fade: "p" },
   { name: "person.badge.plus", cat: "personnes", tags: ["ajouter un contact", "inviter", "nouvel utilisateur"], e: PERSON_SIDE, p: "M19.5 11v5M17 13.5h5", cut: false },
-  { name: "person.crop.circle", cat: "personnes", tags: ["profil", "compte", "utilisateur", "avatar", "personne"], e: CIRCLE, p: `${circle(12, 9.5, 3)}M5.97 18.68a6.4 6.4 0 0 1 12.05 0` },
+  { name: "person.crop.circle", cat: "personnes", tags: ["profil", "compte", "utilisateur", "avatar", "personne"], e: CIRCLE, p: `${circle(12, 9.5, 3)}M5.97 18.68a6.4 6.4 0 0 1 12.06 0` },
   { name: "person.crop.square", cat: "personnes", tags: ["portrait", "photo d'identité", "avatar carré"], e: SQ, p: `${circle(12, 10, 3)}M6.2 20.5a6.3 6.3 0 0 1 11.6 0` },
   { name: "person.wave.2", cat: "personnes", tags: ["présentation", "bienvenue", "saluer", "onboarding"], e: `${circle(10.5, 7.5, 4)}M3 20.5a7.5 7.5 0 0 1 15 0z`, p: "M17 8a4 4 0 0 1 0 5.5M19.3 5.5a7.5 7.5 0 0 1 0 10.5", keep: true, fade: "p" },
 
@@ -286,7 +286,7 @@ export const SYMBOLS: readonly SymbolSource[] = [
   { name: "bag", cat: "commerce", tags: ["sac", "achats", "boutique", "shopping"], e: "M6 8.5h12l1 11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5z", p: "M9 10.5V7a3 3 0 0 1 6 0v3.5", cut: false, fade: "p" },
   { name: "tag", cat: "commerce", tags: ["étiquette", "label", "catégorie", "prix"], e: "M3.5 5A1.5 1.5 0 0 1 5 3.5h6.4a1.5 1.5 0 0 1 1.06.44l8.1 8.1a1.5 1.5 0 0 1 0 2.12l-6.4 6.4a1.5 1.5 0 0 1-2.12 0l-8.1-8.1A1.5 1.5 0 0 1 3.5 11.4z", c: "M8 8h.01" },
   { name: "percent", cat: "commerce", tags: ["pourcentage", "remise", "promotion", "taux"], e: `${circle(7.5, 7.5, 2.5)}${circle(16.5, 16.5, 2.5)}`, p: "M18 6 6 18", cut: false },
-  { name: "gift", cat: "commerce", tags: ["cadeau", "offrir", "récompense", "bonus"], e: "M3.5 11h17v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z", p: "M3 7.5h18V11H3zM12 7.5v13M12 7.5C10.5 4.5 7 4 7 6s3.5 1.5 5 1.5S17 8 17 6s-3.5-1.5-5 1.5", cut: false, fade: "e" },
+  { name: "gift", cat: "commerce", tags: ["cadeau", "offrir", "récompense", "bonus"], e: "M3.5 11h17v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z", p: "M3 7.5h18V11H3zM12 7.5V11M12 7.5C10.5 4.5 7 4 7 6s3.5 1.5 5 1.5S17 8 17 6s-3.5-1.5-5 1.5", cut: false, fade: "e", c: "M12 11v9.5" },
   { name: "receipt", cat: "commerce", tags: ["reçu", "ticket", "facture", "note"], e: "M5.5 3.5h13V20.5l-2.17-1.5-2.16 1.5L12 19l-2.17 1.5-2.16-1.5L5.5 20.5z", c: "M9 8.5h6M9 12h6M9 15.5h3" },
   { name: "wallet.pass", cat: "commerce", tags: ["portefeuille", "carte", "pass", "billets"], e: FRAME, c: "M3.5 10h17M15 14h2.5" },
   { name: "storefront", cat: "commerce", tags: ["boutique", "magasin", "commerce", "vitrine"], e: "M4 9.87v9.13a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-9.13", p: "M3 6.5 5 3.5h14l2 3M3 6.5v1.5a2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0V6.5", c: "M10 20.5v-6h4v6", cut: false, fade: "e" },
@@ -528,7 +528,7 @@ export const SYMBOLS: readonly SymbolSource[] = [
   { name: "phone.bubble.left", cat: "marques", tags: ["whatsapp", "appel", "messagerie", "téléphone", "contact"], e: "M12 3.5c4.7 0 8.5 3.4 8.5 7.5s-3.8 7.5-8.5 7.5c-1.3 0-2.5-.2-3.6-.7L4 20l1.4-3.6C4.2 15 3.5 13.1 3.5 11c0-4.1 3.8-7.5 8.5-7.5z", c: "M8.75 8.5l1.05-1.05.65.65L9.4 9.15zM14.5 14.25l1.05-1.05-.65-.65-1.05 1.05zM8.75 8.5a5 5 0 0 0 5.75 5.75" },
   { name: "dot.radiowaves.upright", cat: "marques", tags: ["rss", "flux", "abonnement", "podcast", "fil"], p: "M6.5 6.5A11 11 0 0 1 17.5 17.5M6.5 11a6.5 6.5 0 0 1 6.5 6.5", f: circle(7.75, 16.25, 1.75) },
   { name: "pen.nib", cat: "marques", tags: ["figma", "plume", "stylo", "design vectoriel", "tracé", "dessin"], e: "M12 3 6 9v6l6 6 6-6V9z", c: `${circle(12, 12, 1.6)}M12 13.6V21` },
-  { name: "music.note.circle", cat: "marques", tags: ["spotify", "musique", "lecture", "playlist", "audio"], e: CIRCLE, c: `M10.5 15V8l5-1v6.5${circle(9.25, 15.25, 1.25)}${circle(14.25, 13.75, 1.25)}` },
+  { name: "music.note.circle", cat: "marques", tags: ["spotify", "musique", "lecture", "playlist", "audio"], e: CIRCLE, c: `M10.5 15V8l5-1v6.5${dot(9.6, 15, 0.9)}${dot(14.6, 13.5, 0.9)}` },
   // ——— Vêtements & accessoires
   { name: "figure.stand", cat: "vetements", tags: ["corps", "silhouette", "debout", "personnage", "morphologie"], p: `${circle(12, 4.75, 2.25)}M12 9v6M12 15l-3.25 6M12 15l3.25 6M6.5 13.5 12 10.5l5.5 3` },
   { name: "hair", cat: "vetements", tags: ["cheveux", "coiffure", "mèche", "coupe", "personnage"], e: "M12 3.5c-4.4 0-7.5 3.2-7.5 7.5v8.5h3V12c2.5 0 5-1 6.5-3 .5 1.5 1.25 2.5 2.5 3v7.5h3V11c0-4.3-3.1-7.5-7.5-7.5z", p: "M7.5 12v1.5a4.5 4.5 0 0 0 9 0V12", cut: false },
@@ -564,14 +564,14 @@ export const SYMBOLS: readonly SymbolSource[] = [
   { name: "mask", cat: "vetements", tags: ["masque", "cagoule", "visage", "braquage", "tenue"], e: "M12 3a7.5 7.5 0 0 0-7.5 7.5V15c0 3.6 3.4 6 7.5 6s7.5-2.4 7.5-6v-4.5A7.5 7.5 0 0 0 12 3z", c: `${rr(7, 9, 10, 3.5, 1.75)}M10.5 16.5h3` },
   { name: "backpack", cat: "vetements", tags: ["sac à dos", "sac", "bagage", "randonnée", "accessoire"], e: rr(5, 6.5, 14, 14.5, 3), c: `${rr(8, 14, 8, 4.5, 1)}M5 11h14`, p: "M9.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v1.5", cut: false },
   { name: "beard", cat: "vetements", tags: ["barbe", "moustache", "pilosité", "visage", "personnage"], e: "M5 10.5v3a7 7 0 0 0 14 0v-3c-.8 1.8-2 3-3.5 3.5-1.3-.7-2.5-1-3.5-1s-2.2.3-3.5 1C7 13.5 5.8 12.3 5 10.5z", c: "M10.5 16.5h3", p: "M5 10.5a7 7 0 0 1 14 0M9.5 9.5v.01M14.5 9.5v.01", cut: false },
-  { name: "tattoo", cat: "vetements", tags: ["tatouage", "tattoo", "encre", "cœur", "personnage"], e: "M12 20.5C9 18.5 5.5 14.5 5.5 9.75A3.75 3.75 0 0 1 12 7.25a3.75 3.75 0 0 1 6.5 2.5c0 4.75-3.5 8.75-6.5 10.75zM7.2 15H2l1.25-2L2 11h3.65M18.35 11H22l-1.25 2L22 15h-5.2", c: "M5.65 11h12.7M7.2 15h9.6" },
+  { name: "tattoo", cat: "vetements", tags: ["tatouage", "tattoo", "encre", "cœur", "personnage"], e: "M12 19.5C9 17.5 5.5 13.5 5.5 8.75A3.75 3.75 0 0 1 12 6.25a3.75 3.75 0 0 1 6.5 2.5c0 4.75-3.5 8.75-6.5 10.75zM7.2 14H2l1.25-2L2 10h3.65M18.35 10H22l-1.25 2L22 14h-5.2", c: "M5.65 10h12.7M7.2 14h9.6" },
   { name: "dress", cat: "vetements", tags: ["robe", "jupe", "soirée", "tenue"], e: "M9.5 3.5c.8 1 1.6 1.5 2.5 1.5s1.7-.5 2.5-1.5L15 6.5 14.5 9 20 20.5H4L9.5 9 9 6.5z", c: "M9.5 9h5" },
 
   // ——— Armes : silhouettes de profil, canon à droite, sans accessoire ; les marques restent dans les étiquettes
   { name: "pistol", cat: "armes", tags: ["pistolet", "arme de poing", "glock", "arme"], e: "M4 7.5h15.5V10H10l-1 7.5H6.5l1-7.5H4z", p: "M10.5 10v1.5a1.5 1.5 0 0 0 1.5 1.5h1.5V10", cut: false },
   { name: "pistol.m1911", cat: "armes", tags: ["m1911", "colt 1911", "pistolet", "arme de poing", "arme"], e: "M3.5 7.5h17V10H10.5l-1 8H7l1-8H3.5z", p: "M11 10v1.5a1.5 1.5 0 0 0 1.5 1.5H14V10M3.5 7.5l-1-1", cut: false },
   { name: "pistol.magnum", cat: "armes", tags: ["desert eagle", "magnum", "pistolet", "arme de poing", "arme"], e: "M3.5 6H20l1 1v3H11l-1 8H6.5l1-8h-4z", p: "M11 10v1.5a1.5 1.5 0 0 0 1.5 1.5h2v-3", cut: false },
-  { name: "revolver", cat: "armes", tags: ["revolver", "colt anaconda", "barillet", "arme de poing", "arme"], e: "M13.5 7.5H21v3h-7.5V12H8.5L7 18.5H3.5L5 8.5h4v-2h4.5z", p: "M9 8.5V12M13.5 7.5v3M9 12v1a1.75 1.75 0 0 0 1.75 1.75h1.75V12M5 8.5 3.75 6.75", cut: false },
+  { name: "revolver", cat: "armes", tags: ["revolver", "colt anaconda", "barillet", "arme de poing", "arme"], e: "M13.5 7.5H21v3h-7.5V12H8.5L7 18.5H3.5L5 8.5h4v-2h4.5zM9 8.5V12M13.5 7.5v3", p: "M9 12v1a1.75 1.75 0 0 0 1.75 1.75h1.75V12M5 8.5 3.75 6.75", cut: false },
   { name: "rifle.ak47", cat: "armes", tags: ["ak47", "kalachnikov", "fusil d'assaut", "arme"], e: "M2.5 9.5 8 8.5h7v3H8L2.5 14zM11.25 11.5c.25 2.5 1 4.5 2.25 6.25l2.75-1.5c-1.1-1.5-1.6-3-1.75-4.75z", p: "M15 9.5h7M19.5 9.5v-2M8.75 11.5 8 15", cut: false },
   { name: "rifle.m4a1", cat: "armes", tags: ["m4a1", "m4", "carabine", "fusil d'assaut", "arme"], e: "M2.5 9h3v4.5h-3zM8 8.5h7v3H8zM11.5 11.5h3L15 17h-3z", p: "M5.5 10H8M15 10h7M19 10V7.75M8.75 11.5 8 15", cut: false },
   { name: "rifle.m16", cat: "armes", tags: ["m16", "fusil d'assaut", "poignée de transport", "arme"], e: "M2.5 9.5 8 9h7v3H8l-5.5 2zM11.5 12h3l.5 4.5h-3z", p: "M9 9l1-3h4v3M15 10.5h7M19 10.5V8.25M8.75 12 8 15.5", cut: false },
@@ -580,9 +580,9 @@ export const SYMBOLS: readonly SymbolSource[] = [
   { name: "shotgun", cat: "armes", tags: ["fusil à pompe", "pompe", "shotgun", "arme"], e: "M2.5 10.5 8 9h5v3H8.5l-6 2.75zM15 9.5h5v3h-5z", p: "M13 9.5h9M10 12v2.25", cut: false },
   { name: "smg", cat: "armes", tags: ["pistolet-mitrailleur", "smg", "uzi", "mp5", "arme"], e: "M6 8h11v3.5H6zM11.5 11.5h3l.5 6h-3z", p: "M17 9.75h4.5M6 9.5H2.5V13M8.5 11.5l-.75 4", cut: false },
   { name: "smg.drum", cat: "armes", tags: ["thompson", "tommy gun", "chargeur camembert", "pistolet-mitrailleur", "arme"], e: `M2.5 9.5 8 8h8v3H8l-5.5 3z${circle(12.5, 14, 3)}`, p: "M16 9.5h6M19 9.5V13M8.25 11l-.75 3.75", cut: false },
-  { name: "launcher.rpg", cat: "armes", tags: ["rpg", "lance-roquettes", "bazooka", "roquette", "arme"], e: "M2.5 9l3 1.5h9v3h-9l-3 1.5zM14.5 12 17 9h2l3 3-3 3h-2z", p: "M8.5 13.5 8 17M12 13.5l-.5 3.5", cut: false },
+  { name: "launcher.rpg", cat: "armes", tags: ["rpg", "lance-roquettes", "bazooka", "roquette", "arme"], e: "M2.5 8l3 1.5h9v3h-9l-3 1.5zM14.5 11 17 8h2l3 3-3 3h-2z", p: "M8.5 12.5 8 16M12 12.5l-.5 3.5", cut: false },
   { name: "knife", cat: "armes", tags: ["couteau", "lame", "poignard", "corps à corps", "arme"], e: "M10.5 9.75H17c2.25 0 3.75.75 5 2.25-2.5 1.75-6 2.5-9 2.5h-2.5zM10.5 10.25H4.25a1.75 1.75 0 0 0 0 3.5h6.25z", p: "M10.5 8v8.5", cut: false },
-  { name: "bat", cat: "armes", tags: ["batte", "baseball", "corps à corps", "arme"], e: `M17 4.6a2 2 0 0 1 2.4 2.4L8.5 17.5l-2-2z${circle(5.5, 18.5, 1.25)}` },
+  { name: "bat", cat: "armes", tags: ["batte", "baseball", "corps à corps", "arme"], e: `M17 4.6a2 2 0 0 1 2.4 2.4L8.5 17.5l-2-2z${circle(5.25, 18.75, 1.5)}` },
   { name: "grenade", cat: "armes", tags: ["grenade", "explosif", "lancer", "arme"], e: `${circle(11.5, 14.5, 6)}M9.5 5h4v3.84a6 6 0 0 0-4 0z`, c: "M5.5 14.5h12", p: `M13.5 5H16l3 4.5${circle(7.25, 5.75, 2.25)}`, cut: false },
   { name: "ammo", cat: "armes", tags: ["munitions", "balles", "cartouches", "chargeur", "arme"], e: "M5 10c0-1.8.5-3.3 1.5-4.5 1 1.2 1.5 2.7 1.5 4.5v9H5zM10.5 10c0-1.8.5-3.3 1.5-4.5 1 1.2 1.5 2.7 1.5 4.5v9h-3zM16 10c0-1.8.5-3.3 1.5-4.5 1 1.2 1.5 2.7 1.5 4.5v9h-3z", c: "M5 10h3M10.5 10h3M16 10h3M5 16.5h3M10.5 16.5h3M16 16.5h3" },
   { name: "crosshair", cat: "armes", tags: ["viseur", "réticule", "cible", "visée", "arme"], p: `${circle(12, 12, 7)}M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5`, f: circle(12, 12, 1) },
@@ -608,7 +608,7 @@ export const SYMBOLS: readonly SymbolSource[] = [
   { name: "motorcycle", cat: "cartes", tags: ["moto", "motocyclette", "deux-roues", "trajet", "transport"], e: "M6 9.5h5.5L13 8h3.35l-2.85 7h-4l-2-3.5z", p: `${circle(5.5, 15.25, 3.5)}${circle(18.5, 15.25, 3.5)}M5.5 15.25l2.57-2.75M18.5 15.25 15.75 6H18.5`, cut: false },
   { name: "sailboat", cat: "cartes", tags: ["bateau", "voilier", "mer", "navigation", "transport"], e: "M3 16.5h18l-2.5 4h-13zM12 4.5V14H5zM12 7v7h6z", p: "M12 3v13.5", cut: false },
   { name: "helicopter", cat: "cartes", tags: ["hélicoptère", "hélico", "vol", "secours", "transport"], e: "M9.75 8.25h6.5a4.5 4.5 0 0 1 4.5 4.5v1.5a1.5 1.5 0 0 1-1.5 1.5h-7.5a2 2 0 0 1-2-2z", c: "M16.25 8.25v3.5h4.39", p: "M9.75 10.75h-6l-.5-2M5.75 5.25h14M12.75 5.25v3M10.75 18.75h9M12.75 15.75v3M17.75 15.75v3", cut: false },
-  { name: "truck.box", cat: "cartes", tags: ["camion", "livraison", "fourgon", "transport", "logistique"], e: `${rr(2.5, 6, 12, 10, 1.5)}M14.5 9H18l3 3.5V16h-6.5z`, p: `M14.5 12.5H21${circle(7, 17.5, 2)}${circle(17, 17.5, 2)}`, cut: false, h: "M15.75 10.25h1.7l1.95 2.25h-3.65z" },
+  { name: "truck.box", cat: "cartes", tags: ["camion", "livraison", "fourgon", "transport", "logistique"], e: `${rr(2.5, 6, 12, 10, 1.5)}M14.5 9H18l3 3.5V16h-6.5zM14.5 12.5H21`, p: `${circle(7, 17.5, 2)}${circle(17, 17.5, 2)}`, cut: false, h: "M15.75 10.25h1.7l1.95 2.25h-3.65z" },
   { name: "square.and.pencil", cat: "actions", tags: ["rédiger", "modifier", "nouveau message", "éditer", "composer"], p: "M11 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h12a1.5 1.5 0 0 0 1.5-1.5v-5M17.5 3.5l3 3L12 15l-3.5.5L9 12z" },
   { name: "checklist", cat: "texte", tags: ["liste de tâches", "à faire", "todo", "cocher", "tâches"], rtl: true, p: "M11 6h9M11 12h9M11 18h9M3.5 6 5 7.5 7.5 5M3.5 12 5 13.5 7.5 11M3.5 18 5 19.5 7.5 17" },
   { name: "clock.arrow.circlepath", cat: "temps", tags: ["historique", "récents", "restaurer", "versions", "annuler"], p: "M4 12a8 8 0 1 0 2.4-5.7L4 8.5M4 4v4.5h4.5M12 8v4l3 2" },

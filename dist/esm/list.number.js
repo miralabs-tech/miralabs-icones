@@ -1,1 +1,1 @@
-export default {"name":"list.number","tags":["liste numérotée","numéros","ordonnée"],"rtl":true,"p":"M10 6h10M10 12h10M10 18h10M3.84 5.01L4.61 4.3V7.6M3.57 11.13A0.94 0.94 0 1 1 5.33 11.68L3.57 13.6H5.6M3.68 16.74A0.88 0.88 0 1 1 4.83 17.95H4.39M4.83 17.95A0.88 0.88 0 1 1 3.68 19.16"};
+export default {"name":"list.number","tags":["liste numérotée","numéros","ordonnée"],"rtl":true,"p":"M10 5.5h10M10 12h10M10 18.5h10M3.5 4.4 5 3.65v3.7M3.1 11.2a1.2 1.2 0 1 1 2.1.8L3 13.9h2.75M3 16.6h2.6L4.2 18.25a1.1 1.1 0 1 1-1.2 1.8"};

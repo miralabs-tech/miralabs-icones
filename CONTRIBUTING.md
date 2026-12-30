@@ -22,7 +22,7 @@ Between the source and the engines sits an **IR** (`src/ir.ts`): one symbol × o
 ## ✏️ Adding or fixing a symbol
 
 1. Add one entry to `src/data.ts`, **at the end of `SYMBOLS`** (font codepoints are assigned in order): SF-style name, tags (French synonyms, what people type in search), layers. Helpers: `circle`, `rr`, `txt`.
-2. Drawing rules: 24 grid, optical margins ≈ 3, 1.5 stroke, arcs over free curves, points on the half grid (x.5) for a sharp render at 12 px. A dot is a stroke of length 0.01 (it grows with the weight). Eyes, letters and inner lines go in `c`.
+2. Drawing rules: 24 grid, optical margins ≈ 3, 1.5 stroke, arcs over free curves, points on the half grid (x.5) for a sharp render at 12 px. A dot is a stroke of length 0.01 (it grows with the weight). Eyes, letters and inner lines go in `c`. Three laws, measured by `bun run audit` in Regular: the free end of a line lands on the centre line of another one (0.08 at most), crosses it by 1.25 or more, or stays 2 units away from it; a white closed in Thin is still there in Bold, and none is under 0.4 square unit; centre lines stay between 1.75 and 22.25. `bun run audit --fix` moves the ends it safely can.
 3. Brand names go in tags only, never in a symbol name ([LICENSE-BRANDS](./LICENSE-BRANDS)).
 4. Run `bun run build` (it includes `codegen`), check the symbol on the site (`bun run preview` in a checkout of the [`site`](https://github.com/miralabs-tech/miralabs-icones/tree/site) branch, outline × fill × 6 weights), then `bun test`. A changed drawing updates its geometry snapshot: `bun test test/geometry.test.ts -u`.
 5. A new symbol or collection changes the counts in `test/api.test.ts` and `test/build.test.ts`; the badge of the READMEs reads its own from `dist/metadata.json`. Redraw the pictures of the READMEs with `bun scripts/preview.ts` once the site shows the new set, or before with the address given by `bun run preview`: `bun scripts/preview.ts http://localhost:4174/miralabs-icones/`.
@@ -42,6 +42,7 @@ scripts/build.ts       build runner: codegen, tsc (declarations) and bun build (
 scripts/build-core.ts  pure generation: metadata/symbols/ir.json, esm/*, index.d.ts, sprites, font css, C header
 scripts/miralabs-m.ts  the miralabs m as a one-glyph TTF, on the metrics of Mira Sans
 scripts/font.ts        `--font` step (stroke → outline → woff2, optional dependencies)
+scripts/audit.ts       measures the three laws of the drawings, and moves the line ends it can with --fix
 scripts/preview.ts     draws the pictures of the READMEs in docs/: the m of the site, the variants, the engines (StandarGraph)
 test/                  bun test (geometry audit through resvg included); test/browser/ = same audit in Chromium, opt-in
 native/                mira_symbols.h (C99, nanosvg) + generated data + CMake + demo
@@ -78,7 +79,8 @@ The npm tarball is trimmed with negations in `files` of `package.json` (`"!dist/
 | `bun run codegen` / `codegen:check` | regenerate / check `src/names.ts` |
 | `bun run typecheck` | `src/` (isolatedDeclarations) + tooling |
 | `bun run typecheck:dist` | compile a consumer against `dist/*.d.ts` |
-| `bun test` | unit and geometry suite |
+| `bun run audit` | list the drawings that break a law (`--fix` to move the line ends it can, or names to audit only these) |
+| `bun test` | unit, geometry and drawing-law suite |
 | `bun run test:browser` | geometry suite in Chromium (Playwright), opt-in |
 
 CI runs `bun test`, both typechecks, `codegen:check` and `build:check`; run them before opening a pull request.
