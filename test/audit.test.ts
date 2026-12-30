@@ -21,6 +21,8 @@ describe("the three laws of the drawings", () => {
     expect(kinds("M4 12h16M12 4v6.25")).toEqual(["nearly touches"]);
     expect(kinds("M12 12V6h4v5.4h-2.4")).toEqual(["nearly touches", "nearly touches"]);
     expect(kinds("M8 8h2v2h-2z")).toContain("clogs");
+    expect(kinds("M8 8h8v2.64h-8z")).toEqual(["clogs"]);
+    expect(kinds("M8 8h8v2.68h-8z")).toEqual([]);
     expect(kinds(`${circle(18, 15, 3.75)}M12 15l4-6.5M18 15 15.25 6`)).toEqual(["clogs"]);
     expect(kinds("M1 12h16")).toEqual(["margin"]);
   });

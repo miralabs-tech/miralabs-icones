@@ -13,7 +13,7 @@ The ink of a stroke of width `w` is the set of points at `w / 2` or less from it
 `check_sound` in [`Soundness.lean`](./Proofs/Soundness.lean): if `check` accepts a drawing, the drawing is `Lawful`. [`Laws.lean`](./Proofs/Laws.lean) says what `Lawful` means, and it is the file to read first:
 
 1. **Ends.** The free end of a line lands on a line (0.08 at most), crosses it and goes on for 1.25 or more, or stays 1.99 away from it. An end that lands sticks out by 0.08 at most in every weight. An end that stays clear leaves `1.99 - w` of white: 0.49 in Regular.
-2. **Whites.** The point given for each closed white is 1.24 away from every line, or more. A disc around it stays white in every weight: radius 0.49 in Regular, 0.04 in Bold.
+2. **Whites.** The point given for each closed white is 1.33 away from every line, or more. A disc around it stays white in every weight: radius 0.58 in Regular, 0.13 in Bold.
 3. **Margins.** The centre lines stay between 1.74 and 22.26, so the ink stays in the square of 24 up to a width of 3.48.
 
 The measures are at the top of [`Checker.lean`](./Proofs/Checker.lean). Two of them, 1.99 and 1.74, are 0.01 below the 2 and 1.75 of `CONTRIBUTING.md`, to leave room for the rounding described below.
