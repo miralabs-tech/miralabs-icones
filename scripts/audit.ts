@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import svgpath from "svgpath";
 import { SYMBOLS } from "../src/data.js";
-import { SYMBOLS_MIRA } from "../src/data.mira.js";
+import { SYMBOLS as ROUND } from "../src/data.round.js";
 import { symbolToString, WEIGHT_STROKE } from "../src/render.js";
 import type { SymbolShape, SymbolSource, SymbolWeight } from "../src/types.js";
 
@@ -279,7 +279,7 @@ function replaced(source: string, name: string, from: string, to: string): { sou
   const whole = new RegExp(`${from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=[M"\`$])`, "g");
   const start = source.indexOf(`{ name: "${name}"`), end = source.indexOf("\n", start), own = source.slice(start, end);
   if (own.match(whole)) return { source: source.slice(0, start) + own.replace(whole, () => to) + source.slice(end), shared: false };
-  const list = source.indexOf("export const SYMBOLS"), constants = source.slice(0, list);
+  const list = source.indexOf("const DRAWINGS"), constants = source.slice(0, list);
   return constants.match(whole)?.length === 1 ? { source: constants.replace(whole, () => to) + source.slice(list), shared: true } : undefined;
 }
 
@@ -322,8 +322,8 @@ if (import.meta.main) {
   const chosen = (set: readonly SymbolSource[]) => set.filter((s) => (names.length ? names.includes(s.name) : true));
   if (process.argv.includes("--fix")) fix(chosen(SYMBOLS));
   else {
-    const square = chosen(SYMBOLS_MIRA).flatMap(audit).map((d) => ({ ...d, symbol: `${d.symbol} (square)` }));
-    const all = [...chosen(SYMBOLS).flatMap(audit), ...square], open = all.filter((d) => !ACCEPTED[d.symbol]);
+    const round = chosen(ROUND).flatMap(audit).map((d) => ({ ...d, symbol: `${d.symbol} (round)` }));
+    const all = [...chosen(SYMBOLS).flatMap(audit), ...round], open = all.filter((d) => !ACCEPTED[d.symbol]);
     for (const d of all) console.log(`${d.symbol.padEnd(34)} ${d.kind.padEnd(15)} ${d.at.padEnd(26)} ${`${d.size}`.padEnd(6)} ${ACCEPTED[d.symbol] ? `accepted: ${ACCEPTED[d.symbol]}` : ""}`.trimEnd());
     console.log(`${open.length} defects in ${new Set(open.map((d) => d.symbol)).size} symbols, ${all.length - open.length} accepted`);
     process.exit(open.length ? 1 : 0);

@@ -1,1 +1,1 @@
-export default {"name":"textformat","tags":["police","style de texte","Aa","typographie"],"p":"M3 17 7.5 6l4.5 11M4.6 13h5.8M14.75 14.25a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0zM20.25 11.5V17"};
+export default {"name":"textformat","tags":["police","style de texte","Aa","typographie"],"p":"M3.5 18.25V6H7.5A4 4 0 0 1 11.5 10V18.25M3.5 13H11.5M15 10.25A2.75 2.75 0 0 1 20.5 11.5V17.5H17.25A2.13 2.13 0 0 1 17.25 13.25H20.5","sq":true};

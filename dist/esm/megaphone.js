@@ -1,1 +1,1 @@
-export default {"name":"megaphone","tags":["annonce","promotion","haut-parleur","campagne"],"e":"M4 10v4a1.5 1.5 0 0 0 1.5 1.5H8l9 4.5V4L8 8.5H5.5A1.5 1.5 0 0 0 4 10z","p":"M8 15.5v3.25a1.75 1.75 0 0 0 3.5 0v-1.5M19.5 9a4.5 4.5 0 0 1 0 6","cut":false,"fade":"p"};
+export default {"name":"megaphone","tags":["annonce","promotion","haut-parleur","campagne"],"e":"M3.5 8.5H8L17 4V20L8 15.5H3.5z","p":"M8 15.43V20.5H11.5V17.18M19.5 9A4.5 4.5 0 0 1 19.5 15","cut":false,"fade":"p","sq":true};

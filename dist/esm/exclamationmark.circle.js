@@ -1,1 +1,1 @@
-export default {"name":"exclamationmark.circle","tags":["erreur","attention","important","alerte"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","p":"M12 7.5v5M12 16.25v.01"};
+export default {"name":"exclamationmark.circle","tags":["erreur","attention","important","alerte"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","po":"M[12 -.5] 7L[12 -.5] [12.75 .32]L[12 .5] [12.75 -.32]L[12 .5] 7zM[12 -.55] [15 1.252]L[12 .55] [15 .548]V[15 -.352]L[12 -.55] [15 .352]z","sq":true};

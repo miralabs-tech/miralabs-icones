@@ -1,1 +1,1 @@
-export default {"name":"circle.lefthalf.filled","tags":["contraste","thème","moitié","apparence","clair sombre"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","f":"M12 3a9 9 0 0 0 0 18z"};
+export default {"name":"circle.lefthalf.filled","tags":["contraste","thème","moitié","apparence","clair sombre"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","f":"M12 3A9 9 0 0 0 12 21z","h":"M12 [3 1]A[9 -1] [9 -1] 0 0 1 12 [21 -1]z","sq":true};

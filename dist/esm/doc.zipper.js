@@ -1,1 +1,1 @@
-export default {"name":"doc.zipper","tags":["archive","zip","compressé"],"e":"M6.5 3h7L19 8.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z","c":"M13.5 3v5.5H19M9 11h2M9 13.5h2M9 16h2M9 18.5h2"};
+export default {"name":"doc.zipper","tags":["archive","zip","compressé"],"e":"M5 21V3H14A5 5 0 0 1 19 8V21z","c":"M14 3V8H19M8.25 10.5H11.25M8.25 13H11.25M8.25 15.5H11.25M8.25 18H11.25","sq":true};

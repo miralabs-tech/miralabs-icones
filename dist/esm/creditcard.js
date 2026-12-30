@@ -1,1 +1,1 @@
-export default {"name":"creditcard","tags":["carte bancaire","paiement","carte de crédit","payer"],"e":"M5 5h14a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1 -2.5 2.5h-14a2.5 2.5 0 0 1 -2.5 -2.5v-9a2.5 2.5 0 0 1 2.5 -2.5z","c":"M2.5 9.5h19M6 15h4"};
+export default {"name":"creditcard","tags":["carte bancaire","paiement","carte de crédit","payer"],"e":"M2.5 19V5H16.5A5 5 0 0 1 21.5 10V19z","c":"M2.5 10H21.5M6 15H10.5","sq":true};

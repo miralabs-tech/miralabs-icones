@@ -1,1 +1,1 @@
-export default {"name":"arrowshape.right","tags":["flèche pleine","suivant","direction","droite"],"rtl":true,"p":"M14 5l7 7-7 7v-4H3V9h11z","pf":"="};
+export default {"name":"arrowshape.right","tags":["flèche pleine","suivant","direction","droite"],"rtl":true,"p":"M13.5 5L20.5 12 13.5 19V15H3.5V9H13.5z","pf":"=","sq":true};

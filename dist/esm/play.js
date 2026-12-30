@@ -1,1 +1,1 @@
-export default {"name":"play","tags":["lecture","lire","démarrer","vidéo"],"p":"M6.5 4.5v15l12-7.5z","pf":"="};
+export default {"name":"play","tags":["lecture","lire","démarrer","vidéo"],"p":"M6.5 5V19L17.75 12z","pf":"=","sq":true};

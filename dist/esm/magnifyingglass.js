@@ -1,1 +1,1 @@
-export default {"name":"magnifyingglass","tags":["rechercher","loupe","chercher","filtrer"],"p":"M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.1 15.1l5.4 5.4"};
+export default {"name":"magnifyingglass","tags":["rechercher","loupe","chercher","filtrer"],"p":"M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0z","po":"M[15.1 -.354] [15.1 .354]L[20.5 -.431] [20.5 .276]L[20.5 .431] [20.5 -.276]L[15.1 .354] [15.1 -.354]z","sq":true};

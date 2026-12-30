@@ -1,1 +1,1 @@
-export default {"name":"jerrycan","tags":["jerrican","essence","carburant","bidon","véhicule"],"e":"M6 6.5h8l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19V7.5a1 1 0 0 1 1-1z","c":"M8 11h7v6.5H8z","p":"M7.5 6.5v-3H12v3M16 8.5 18.5 6 20 7.5","cut":false};
+export default {"name":"jerrycan","tags":["jerrican","essence","carburant","bidon","véhicule"],"e":"M5 6.5H14L18 10.5V20.5H5z","c":"M8.5 11.5L14.5 17.5M14.5 11.5L8.5 17.5","p":"M7.5 6.57V3.5H12V6.57M15.95 8.55L18.5 6 20.25 7.75","cut":false,"sq":true};

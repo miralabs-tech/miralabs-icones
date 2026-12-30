@@ -1,1 +1,1 @@
-export default {"name":"alarm","tags":["réveil","alarme","rappel","sonnerie"],"e":"M4.5 13a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0z","c":"M12 9v4l2.5 1.5","p":"M5 5.5 7.5 3M19 5.5 16.5 3","cut":false};
+export default {"name":"alarm","tags":["réveil","alarme","rappel","sonnerie"],"e":"M4.5 13a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0z","co":"M[12 -.5] [8.75 .32]L[12 -.5] [13.25 .274]L[14.75 -.268] [15 .422]L[14.75 .268] [15 -.422]L[12 .5] [13.25 -.274]L[12 .5] [8.75 -.32]z","p":"M4.75 5.75L7.75 2.75M19.25 5.75L16.25 2.75","cut":false,"sq":true};

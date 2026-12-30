@@ -1,1 +1,1 @@
-export default {"name":"arrow.up.right","tags":["lien externe","ouvrir","sortant","nouvelle fenêtre","haut droite"],"rtl":true,"p":"M5 19 19 5M7 5h12v12"};
+export default {"name":"arrow.up.right","tags":["lien externe","ouvrir","sortant","nouvelle fenêtre","haut droite"],"rtl":true,"po":"M[5 .354] [19 .354]L[19 .354] [5 .354]L[19 -.354] [5 -.354]L[5 -.354] [19 -.354]zM7.5 [5 .5]L[19 -.5] [5 .5]L[19 -.5] 16.5L[19 .5] 16.5L[19 .5] [5 -.5]L7.5 [5 -.5]z","sq":true};

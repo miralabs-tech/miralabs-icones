@@ -1,1 +1,1 @@
-export default {"name":"arrow.up","tags":["haut","monter","envoyer"],"p":"M12 19V5M6 11l6-6 6 6"};
+export default {"name":"arrow.up","tags":["haut","monter","envoyer"],"po":"M[12 .5] [18.5 -.32]L[12 .5] 5.5L[12 -.5] 5.5L[12 -.5] [18.5 .32]zM[6 .354] [11.5 .354]L12 [5.5 .707]L[18 -.354] [11.5 .354]L[18 .354] [11.5 -.354]L12 [5.5 -.707]L[6 -.354] [11.5 -.354]z","sq":true};

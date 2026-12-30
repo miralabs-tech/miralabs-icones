@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { ACCEPTED, audit } from "../scripts/audit.js";
-import { circle, SYMBOLS } from "../src/data.js";
-import { out, shard } from "../src/data.mira.js";
+import { circle, out, shard, SYMBOLS } from "../src/data.js";
+import { SYMBOLS as ROUND } from "../src/data.round.js";
 
 const shown = (symbol: (typeof SYMBOLS)[number]) => audit(symbol).map((d) => `${d.kind} at ${d.at} (${d.size})`);
 
@@ -9,6 +9,7 @@ describe("the three laws of the drawings", () => {
   for (const symbol of SYMBOLS.filter((s) => !ACCEPTED[s.name])) {
     it(symbol.name, () => expect(shown(symbol)).toEqual([]));
   }
+  for (const symbol of ROUND) it(`${symbol.name} (round)`, () => expect(shown(symbol)).toEqual([]));
   for (const name of Object.keys(ACCEPTED)) {
     it(`${name} is accepted and still needs it`, () => expect(shown(SYMBOLS.find((s) => s.name === name)!)).not.toEqual([]));
   }

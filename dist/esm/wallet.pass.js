@@ -1,1 +1,1 @@
-export default {"name":"wallet.pass","tags":["portefeuille","carte","pass","billets"],"e":"M3.5 7A2.5 2.5 0 0 1 6 4.5h12A2.5 2.5 0 0 1 20.5 7v10a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17z","c":"M3.5 10h17M15 14h2.5"};
+export default {"name":"wallet.pass","tags":["portefeuille","carte","pass","billets"],"e":"M3.5 19.5V4.5H15.5A5 5 0 0 1 20.5 9.5V19.5z","c":"M3.5 9.5H20.5M14.5 14.5H17.5","sq":true};

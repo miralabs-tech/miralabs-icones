@@ -1,1 +1,1 @@
-export default {"name":"chevron.up","tags":["haut","replier","monter"],"p":"M5 15l7-7 7 7"};
+export default {"name":"chevron.up","tags":["haut","replier","monter"],"p":"M5 15.5L12 8.5 19 15.5","sq":true};

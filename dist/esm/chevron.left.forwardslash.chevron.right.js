@@ -1,1 +1,1 @@
-export default {"name":"chevron.left.forwardslash.chevron.right","tags":["code","développeur","source","balise","html"],"p":"M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"};
+export default {"name":"chevron.left.forwardslash.chevron.right","tags":["code","développeur","source","balise","html"],"p":"M8 7L3 12 8 17M16 7L21 12 16 17M14 4L10 20","sq":true};

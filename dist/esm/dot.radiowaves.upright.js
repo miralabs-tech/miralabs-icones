@@ -1,1 +1,1 @@
-export default {"name":"dot.radiowaves.upright","tags":["rss","flux","abonnement","podcast","fil"],"p":"M6.5 6.5A11 11 0 0 1 17.5 17.5M6.5 11a6.5 6.5 0 0 1 6.5 6.5","f":"M6 16.25a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0z"};
+export default {"name":"dot.radiowaves.upright","tags":["rss","flux","abonnement","podcast","fil"],"p":"M5.5 5.5A13 13 0 0 1 18.5 18.5M5.5 11.5A7 7 0 0 1 12.5 18.5","f":"M5.5 16.75a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0z","sq":true};

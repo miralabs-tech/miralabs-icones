@@ -1,1 +1,1 @@
-export default {"name":"pistol.m1911","tags":["m1911","colt 1911","pistolet","arme de poing","arme"],"e":"M3.5 7.5h17V10H10.5l-1 8H7l1-8H3.5z","p":"M11 10v1.5a1.5 1.5 0 0 0 1.5 1.5H14V10M3.5 7.5l-1-1","cut":false};
+export default {"name":"pistol.m1911","tags":["m1911","colt 1911","pistolet","arme de poing","arme"],"e":"M4 7H20.5V10H11L10 18H6.5L7.5 10H4z","p":"M10.65 13H14.5V9.93M4.05 7.05L2.5 5.5","cut":false,"sq":true};

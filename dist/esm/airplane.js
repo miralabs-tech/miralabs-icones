@@ -1,1 +1,1 @@
-export default {"name":"airplane","tags":["mode avion","voyage","vol"],"p":"M12 3c.8 0 1.5.7 1.5 1.5V9l7.5 4.5v2l-7.5-2.5v4l2 1.5V20l-3.5-1-3.5 1v-1.5l2-1.5v-4L3 15.5v-2L10.5 9V4.5C10.5 3.7 11.2 3 12 3z","pf":"="};
+export default {"name":"airplane","tags":["mode avion","voyage","vol"],"p":"M10.5 9V4.5A1.5 1.5 0 0 1 13.5 4.5V9L21 13.5V16L13.5 13.5V17.5L15.5 19V21L12 20 8.5 21V19L10.5 17.5V13.5L3 16V13.5z","pf":"=","sq":true};

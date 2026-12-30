@@ -49,7 +49,7 @@ const SAMPLES: Array<[string, string]> = [
   ["cat", "e+p+c, cut:false"],
   ["scissors", "cut:false"],
   ["square.and.arrow.up", "keep:true"],
-  ["star", 'pf:"="'],
+  ["heart", 'pf:"="'],
   ["doc.on.doc", "pf chemin réel"],
   ["battery.100.bolt", "f+h"],
   ["house", 'fade:"p"'],

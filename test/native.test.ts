@@ -5,11 +5,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 import { generateNativeHeader } from "../scripts/build-core.js";
-import { byName, CATEGORIES, WEIGHTS } from "../src/data.js";
-import { SYMBOLS_MIRA } from "../src/data.mira.js";
+import { CATEGORIES, SYMBOLS as SET, WEIGHTS } from "../src/data.js";
+import { SYMBOLS as ROUND } from "../src/data.round.js";
 import * as render from "../src/render.js";
 
-const SYMBOLS = [...SYMBOLS_MIRA, ...["house", "trash", "eye", "person.2"].map((name) => byName[name]!)];
+const SYMBOLS = [...SET, ...ROUND.filter((s) => ["house", "trash", "eye", "person.2"].includes(s.name))];
 const SHAPES = ["outline", "fill"] as const;
 const SIZE = 96;
 /** One square end left out in Regular, 0.75 × 1.5 on the 24 grid, is 18 pixels. */

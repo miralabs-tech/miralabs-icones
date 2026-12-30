@@ -1,1 +1,1 @@
-export default {"name":"helmet.motocross","tags":["casque motocross","cross","enduro","mentonnière","tenue"],"e":"M6 19.5C3.8 17.5 3 14.5 3.3 11.5 3.8 7 7.5 4.5 11.5 4.5c2.5 0 4.8.9 6.5 2.5V9.5h-5.5A1.5 1.5 0 0 0 11 11v2a1.5 1.5 0 0 0 1.5 1.5H17l4.5 1.5-3.5 3.5z","p":"M11.5 4.5l10 2-1.5 3H18","cut":false};
+export default {"name":"helmet.motocross","tags":["casque motocross","cross","enduro","mentonnière","tenue"],"e":"M3 19.5V12A7.5 7.5 0 0 1 10.5 4.5H15.5V9.5H10.5V14H16L20.5 17V19.5zM15.5 4.5H21L19 7.5H15.5z","c":"M13 16.75H16.5","sq":true};

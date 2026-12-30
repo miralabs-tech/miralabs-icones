@@ -1,0 +1,1 @@
+export default {"name":"motorcycle","tags":["moto","motocyclette","deux-roues","trajet","transport"],"e":"M5.5 9.25h6L13 7.75h3.2L12 14.75H9.75l-2.25-3.5z","p":"M1.75 15.25a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM15.25 15.25a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM5.25 15.25l2.25-4M18.75 15.25 15.6 5.75h2.75","cut":false};

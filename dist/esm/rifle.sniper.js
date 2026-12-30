@@ -1,1 +1,1 @@
-export default {"name":"rifle.sniper","tags":["sniper","remington 700","r700","fusil de précision","arme"],"e":"M2.5 10 7.5 9.5H15v3h-3.5L10 15H7.75L6.5 13.5l-4 1z","p":"M15 10.5h7M13.25 12.5l.5 1.75","f":"M13 14.75a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z","cut":false};
+export default {"name":"rifle.sniper","tags":["sniper","remington 700","r700","fusil de précision","arme"],"e":"M2.5 12L7.5 11H15.5V14H11.5L10.5 17.5H7.5L7 14.5 2.5 16.5zM7.5 5H14.5V7.75H7.5z","p":"M15.43 12.5H22M11 7.68V11.07","cut":false,"sq":true};

@@ -1,1 +1,1 @@
-export default {"name":"cylinder.split.1x2","tags":["base de données","database","stockage","table"],"e":"M5 6.5c0-1.7 3.1-3 7-3s7 1.3 7 3v11c0 1.7-3.1 3-7 3s-7-1.3-7-3z","c":"M5 6.5c0 1.7 3.1 3 7 3s7-1.3 7-3M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"};
+export default {"name":"cylinder.split.1x2","tags":["base de données","database","stockage","table"],"e":"M5 6.5A9.67 9.67 0 0 1 19 6.5V17.5A9.67 9.67 0 0 1 5 17.5z","c":"M5 6.5A9.67 9.67 0 0 0 19 6.5M5 12A9.67 9.67 0 0 0 19 12","sq":true};

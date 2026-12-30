@@ -1,6 +1,6 @@
 /**
  * Writes the drawings and a certificate for each of them, read by the proved checker (proofs/README.md):
- * bun scripts/certify.ts <out.txt> [data.ts]
+ * bun scripts/certify.ts <out.txt> [data.round.ts]: the proof holds for round ends, so it reads the round drawings
  * Nothing here is trusted to be right: a wrong certificate is refused.
  */
 import { writeFileSync } from "node:fs";
@@ -131,7 +131,7 @@ function certify(symbol: SymbolSource): string {
   return [symbol.name, lines.length, ...lines.flatMap((line) => [line.length, ...line.flat(2)]), spots.length, ...spots.flat(), ...proofs].join(" ");
 }
 
-const [out, data = "src/data.ts"] = process.argv.slice(2);
-if (!out) throw new Error("usage: bun scripts/certify.ts <out.txt> [data.ts]");
+const [out, data = "src/data.round.ts"] = process.argv.slice(2);
+if (!out) throw new Error("usage: bun scripts/certify.ts <out.txt> [data.round.ts]");
 const { SYMBOLS } = (await import(pathToFileURL(resolve(data)).href)) as { SYMBOLS: readonly SymbolSource[] };
 writeFileSync(out, `${SYMBOLS.map(certify).join("\n")}\n`);

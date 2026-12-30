@@ -1,1 +1,1 @@
-export default {"name":"crown","tags":["couronne","premium","vip","roi","abonnement"],"e":"M3.5 17.5 3 7l4.5 3.5L12 4.5l4.5 6L21 7l-.5 10.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z","c":"M3.36 14.5h17.28"};
+export default {"name":"crown","tags":["couronne","premium","vip","roi","abonnement"],"e":"M3.5 19V7.5L7.75 11 12 5 16.25 11 20.5 7.5V19z","c":"M3.5 15H20.5","sq":true};

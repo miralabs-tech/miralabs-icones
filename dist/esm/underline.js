@@ -1,1 +1,1 @@
-export default {"name":"underline","tags":["souligné","texte","format"],"p":"M6 4v6a6 6 0 0 0 12 0V4M5 20.5h14"};
+export default {"name":"underline","tags":["souligné","texte","format"],"p":"M4.5 20H19.5","po":"M[6.5 -.5] 3.5L[6.5 -.5] 10A[5.5 .5] [5.5 .5] 0 0 0 12 [15.5 .5]A[5.5 .5] [5.5 .5] 0 0 0 [17.5 .5] 10L[17.5 .5] 3.5L[17.5 -.5] 3.5L[17.5 -.5] 10A[5.5 -.5] [5.5 -.5] 0 0 1 12 [15.5 -.5]A[5.5 -.5] [5.5 -.5] 0 0 1 [6.5 .5] 10L[6.5 .5] 3.5z","sq":true};

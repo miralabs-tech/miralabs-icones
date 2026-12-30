@@ -1,1 +1,1 @@
-export default {"name":"clock","tags":["heure","récents","historique","horloge","durée"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","c":"M12 7v5.2l3.3 2"};
+export default {"name":"clock","tags":["heure","récents","historique","horloge","durée"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","co":"M[12 -.5] [7 .32]L[12 -.5] [12.5 .273]L[15.5 -.27] [14.75 .421]L[15.5 .27] [14.75 -.421]L[12 .5] [12.5 -.273]L[12 .5] [7 -.32]z","sq":true};

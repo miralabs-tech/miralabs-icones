@@ -1,1 +1,1 @@
-export default {"name":"increase.indent","tags":["augmenter le retrait","indenter","décaler"],"rtl":true,"p":"M4 6h16M11 10h9M11 14h9M4 18h16M4 9.5 6.5 12 4 14.5"};
+export default {"name":"increase.indent","tags":["augmenter le retrait","indenter","décaler"],"rtl":true,"p":"M3.5 6H20.5M10.5 10H20.5M10.5 14H20.5M3.5 9.25L6.25 12 3.5 14.75","po":"M3.5 [18 .5]L[17 -.781] [18 .5]L[17 .781] [18 -.5]L3.5 [18 -.5]z","sq":true};

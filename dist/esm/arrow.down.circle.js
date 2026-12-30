@@ -1,1 +1,1 @@
-export default {"name":"arrow.down.circle","tags":["télécharger","descendre","recevoir","bas"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","p":"M12 8v8M8.5 12.5l3.5 3.5 3.5-3.5"};
+export default {"name":"arrow.down.circle","tags":["télécharger","descendre","recevoir","bas"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","po":"M[12 -.5] [7.5 .32]L[12 -.5] 16.5L[12 .5] 16.5L[12 .5] [7.5 -.32]zM[8 -.354] [12.5 .354]L12 [16.5 .707]L[16 .354] [12.5 .354]L[16 -.354] [12.5 -.354]L12 [16.5 -.707]L[8 .354] [12.5 -.354]z","sq":true};

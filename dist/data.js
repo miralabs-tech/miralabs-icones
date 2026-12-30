@@ -1,24 +1,6 @@
 const R = (n) => Math.round(n * 100) / 100;
 export const circle = (cx, cy, r) => `M${R(cx - r)} ${cy}a${r} ${r} 0 1 0 ${R(2 * r)} 0a${r} ${r} 0 1 0 ${R(-2 * r)} 0z`;
 export const rr = (x, y, w, h, r) => `M${R(x + r)} ${y}h${R(w - 2 * r)}a${r} ${r} 0 0 1 ${r} ${r}v${R(h - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${r}h${R(-(w - 2 * r))}a${r} ${r} 0 0 1 ${-r} ${-r}v${R(-(h - 2 * r))}a${r} ${r} 0 0 1 ${r} ${-r}z`;
-function gear(teeth = 8, rOut = 9.6, rIn = 7.7) {
-  const step = Math.PI * 2 / teeth;
-  const pt = (a, r) => `${R(12 + Math.cos(a) * r)} ${R(12 + Math.sin(a) * r)}`;
-  let d = "";
-  for (let i = 0;i < teeth; i++) {
-    const a = i * step - Math.PI / 2;
-    d += `${i === 0 ? "M" : "L"}${pt(a + 0.05 * step, rIn)}L${pt(a + 0.15 * step, rOut)}L${pt(a + 0.45 * step, rOut)}L${pt(a + 0.55 * step, rIn)}`;
-  }
-  return `${d}z${circle(12, 12, 3.2)}`;
-}
-function seal(n = 8, ro = 9.5, ri = 8.3) {
-  let d = "";
-  for (let i = 0;i < 2 * n; i++) {
-    const a = i * Math.PI / n - Math.PI / 2, r = i % 2 ? ri : ro;
-    d += `${i ? "L" : "M"}${R(12 + Math.cos(a) * r)} ${R(12 + Math.sin(a) * r)}`;
-  }
-  return `${d}z`;
-}
 const GL = {
   L: "M0 0V6H4",
   R: "M0 6V0H2.4A1.5 1.5 0 0 1 2.4 3H0M2.2 3L4 6",
@@ -45,43 +27,7 @@ function tf(d, x, y, k) {
     return `${c}${R(x + n[0] * k)} ${R(y + n[1] * k)}`;
   });
 }
-const dot = (x, y, r = 0.5) => `${circle(x, y, r)}M${x} ${y}h.01`;
 export const txt = (s, x, y, k = 1, gap = 1.4) => [...s].map((ch, i) => tf(GL[ch], x + i * (4 + gap) * k, y, k)).join("");
-const CIRCLE = circle(12, 12, 9);
-const SQ = rr(3.5, 3.5, 17, 17, 3);
-const DOC = "M6.5 3h7L19 8.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z", FOLD = "M13.5 3v5.5H19";
-const FOLDER = "M3.5 7A1.5 1.5 0 0 1 5 5.5h4.4a1.5 1.5 0 0 1 1.06.44L12 7.5h7a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z";
-const TRAY = "M4 13h4.5l1.5 2.5h4l1.5-2.5H20v5.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z";
-const BELL = "M6 16V10.5a6 6 0 0 1 12 0V16l1.5 1.5H4.5zM9.75 17.5v.5a2.25 2.25 0 0 0 4.5 0v-.5z";
-const CLOUD = "M7 18.5h10.5a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.6 9.9 4.4 4.4 0 0 0 7 18.5z";
-const CLOUD_HI = "M7 16h10.5a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.6 7.4 4.4 4.4 0 0 0 7 16z";
-const FRAME = "M3.5 7A2.5 2.5 0 0 1 6 4.5h12A2.5 2.5 0 0 1 20.5 7v10a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17z";
-const SEAL = seal(), SHIELD = "M12 3 4.5 6v6c0 4.5 3 7.5 7.5 9 4.5-1.5 7.5-4.5 7.5-9V6z";
-const DPAD = "M9 3h6v6h6v6h-6v6H9v-6H3V9h6z", DPAD_C = "M12 5.5l.55.9h-1.1zM12 18.5l.55-.9h-1.1zM5.5 12l.9-.55v1.1zM18.5 12l-.9-.55v1.1z";
-const BTN_B = "M4 5.5h16v8.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z", BTN_T = "M4 18.5h16V10a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5z";
-const BATT = rr(2.5, 7.5, 17, 9, 2), BATT_T = "M21.5 10.5v3";
-const PERSON = `${circle(12, 7.5, 4)}M4.5 20.5a7.5 7.5 0 0 1 15 0z`;
-const SPK = "M4 9.5h3l5-4v13l-5-4H4z", MIC = "M9 5a3 3 0 0 1 6 0v6.75a3 3 0 0 1-6 0z", MIC_P = "M6 11.5a6 6 0 0 0 12 0M12 17.5V21M9 21h6";
-const SBOX = "M8.5 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5h-2";
-const MAG = "M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.1 15.1l5.4 5.4";
-const WAVES = "M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0", WIFI = `${WAVES}M8.5 16a5 5 0 0 1 7 0M12 19.5v.01`;
-const EYE = "M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z";
-const LOCK = "M6.5 10.5h11A1.5 1.5 0 0 1 19 12v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19v-7a1.5 1.5 0 0 1 1.5-1.5z";
-const CAL = "M3.5 7A2.5 2.5 0 0 1 6 4.5h12A2.5 2.5 0 0 1 20.5 7v11a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18z";
-const EYES = "M9.25 9v1.25M14.75 9v1.25";
-const CHECK = "M8.5 12l2.5 2.5 4.5-5";
-const CLOUD_LOW = "M6.5 20.5h9a3.5 3.5 0 0 0 .6-6.95A5.25 5.25 0 0 0 6.1 13 3.8 3.8 0 0 0 6.5 20.5z";
-const PHONE = "M6.5 3.5h3l1.5 4-2 1.5a10 10 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4.5 5.5a2 2 0 0 1 2-2z";
-const VIDEO = "M3.5 8A1.5 1.5 0 0 1 5 6.5h9A1.5 1.5 0 0 1 15.5 8v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 16zM15.5 10.5 20.5 8v8l-5-2.5z";
-const PERSON_SIDE = `${circle(10, 7.5, 4)}M2.5 20.5a7.5 7.5 0 0 1 15 0z`;
-const DASHES = Array.from({ length: 8 }, (_, i) => {
-  const at = (deg) => `${R(12 + Math.cos(deg * Math.PI / 180) * 9)} ${R(12 + Math.sin(deg * Math.PI / 180) * 9)}`;
-  return `M${at(i * 45 - 11)}A9 9 0 0 1 ${at(i * 45 + 11)}`;
-}).join("");
-const BEADS = Array.from({ length: 8 }, (_, i) => {
-  const a = i * Math.PI / 4 - Math.PI / 2;
-  return circle(R(12 + Math.cos(a) * 7.75), R(12 + Math.sin(a) * 7.75), 1.6);
-}).join("");
 export const WEIGHTS = [
   { id: "thin", label: "Fin", sw: 1, font: 200 },
   { id: "light", label: "Léger", sw: 1.25, font: 300 },
@@ -117,464 +63,643 @@ export const CATEGORIES = [
   { id: "manette", label: "Manette", glyph: "gamecontroller" },
   { id: "marques", label: "Évocations de marques", glyph: "cat.circle" }
 ];
-export const SYMBOLS = [
-  { name: "chevron.left", cat: "navigation", tags: ["retour", "précédent", "gauche", "flèche"], rtl: true, p: "M15 5 8 12l7 7" },
-  { name: "chevron.right", cat: "navigation", tags: ["suivant", "droite", "flèche", "disclosure"], rtl: true, p: "M9 5l7 7-7 7" },
-  { name: "chevron.up", cat: "navigation", tags: ["haut", "replier", "monter"], p: "M5 15l7-7 7 7" },
-  { name: "chevron.down", cat: "navigation", tags: ["bas", "déplier", "descendre", "menu"], p: "M5 9l7 7 7-7" },
-  { name: "chevron.up.chevron.down", cat: "navigation", tags: ["sélecteur", "select", "popup", "trier"], p: "M8 9.5l4-4 4 4M8 14.5l4 4 4-4" },
-  { name: "chevron.left.2", cat: "navigation", tags: ["début", "reculer vite", "double"], rtl: true, p: "M11 5 4 12l7 7M20 5l-7 7 7 7" },
-  { name: "chevron.right.2", cat: "navigation", tags: ["fin", "avancer vite", "double"], rtl: true, p: "M4 5l7 7-7 7M13 5l7 7-7 7" },
-  { name: "house", cat: "navigation", tags: ["accueil", "maison", "home"], e: "M4.5 10.5 12 4l7.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19z", p: "M10 20.5v-6h4v6", fade: "p" },
-  { name: "sidebar.left", cat: "navigation", tags: ["barre latérale", "panneau", "afficher", "masquer"], rtl: true, e: FRAME, p: "M9.5 4.5v15" },
-  { name: "sidebar.right", cat: "navigation", tags: ["inspecteur", "panneau droit", "afficher", "masquer"], rtl: true, e: FRAME, p: "M14.5 4.5v15" },
-  { name: "line.3.horizontal", cat: "navigation", tags: ["menu", "hamburger", "liste", "options"], p: "M4 7h16M4 12h16M4 17h16" },
-  { name: "magnifyingglass", cat: "navigation", tags: ["rechercher", "loupe", "chercher", "filtrer"], p: MAG },
-  { name: "ellipsis", cat: "navigation", tags: ["plus", "options", "davantage", "menu"], p: "M6 12h.01M12 12h.01M18 12h.01" },
-  { name: "square.grid.2x2", cat: "navigation", tags: ["grille", "galerie", "vue", "applications", "tous", "windows", "microsoft"], e: `${rr(4, 4, 7, 7, 1.5)}${rr(13, 4, 7, 7, 1.5)}${rr(4, 13, 7, 7, 1.5)}${rr(13, 13, 7, 7, 1.5)}` },
-  { name: "rectangle.portrait.and.arrow.right", cat: "navigation", tags: ["déconnexion", "quitter", "sortir", "logout"], rtl: true, p: "M14 6V5a1.5 1.5 0 0 0-1.5-1.5h-7A1.5 1.5 0 0 0 4 5v14a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 14 19v-1M9.5 12h11M17 8.5l3.5 3.5-3.5 3.5" },
-  { name: "rectangle.portrait.and.arrow.left", cat: "navigation", tags: ["connexion", "se connecter", "entrer", "login"], rtl: true, p: "M14 6V5a1.5 1.5 0 0 0-1.5-1.5h-7A1.5 1.5 0 0 0 4 5v14a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 14 19v-1M20.5 12h-11M13 8.5 9.5 12l3.5 3.5" },
-  { name: "arrow.left", cat: "fleches", tags: ["retour", "précédent", "gauche"], rtl: true, p: "M19 12H5M11 6l-6 6 6 6" },
-  { name: "arrow.right", cat: "fleches", tags: ["suivant", "continuer", "droite"], rtl: true, p: "M5 12h14M13 6l6 6-6 6" },
-  { name: "arrow.up", cat: "fleches", tags: ["haut", "monter", "envoyer"], p: "M12 19V5M6 11l6-6 6 6" },
-  { name: "arrow.down", cat: "fleches", tags: ["bas", "descendre", "télécharger"], p: "M12 5v14M6 13l6 6 6-6" },
-  { name: "arrow.up.right", cat: "fleches", tags: ["lien externe", "ouvrir", "sortant", "nouvelle fenêtre", "haut droite"], rtl: true, p: "M5 19 19 5M7 5h12v12" },
-  { name: "arrow.up.left", cat: "fleches", tags: ["coin", "haut gauche"], rtl: true, p: "M19 19 5 5M5 17V5h12" },
-  { name: "arrow.down.right", cat: "fleches", tags: ["coin", "bas droite"], rtl: true, p: "M5 5l14 14M19 7v12H7" },
-  { name: "arrow.down.left", cat: "fleches", tags: ["coin", "bas gauche"], rtl: true, p: "M19 5 5 19M17 19H5V7" },
-  { name: "arrow.left.arrow.right", cat: "fleches", tags: ["échanger", "permuter", "transfert", "aller-retour"], p: "M4 8h13M13.5 4.5 17 8l-3.5 3.5M20 16H7M10.5 12.5 7 16l3.5 3.5" },
-  { name: "arrow.up.arrow.down", cat: "fleches", tags: ["trier", "ordre", "croissant", "décroissant"], p: "M8 20V4M4.5 7.5 8 4l3.5 3.5M16 4v16M12.5 16.5 16 20l3.5-3.5" },
-  { name: "arrow.turn.up.left", cat: "fleches", tags: ["répondre", "reply", "retour"], rtl: true, p: "M9 6 4.5 10.5 9 15M4.5 10.5H15a4.5 4.5 0 0 1 4.5 4.5V19" },
-  { name: "arrow.uturn.backward", cat: "fleches", tags: ["annuler", "undo", "défaire", "retour"], rtl: true, p: "M7 9.25h5.5a4.5 4.5 0 0 1 0 9H8M7 9.25l3.5-3.5M7 9.25l3.5 3.5" },
-  { name: "arrow.uturn.forward", cat: "fleches", tags: ["rétablir", "redo", "refaire"], rtl: true, p: "M17 9.25h-5.5a4.5 4.5 0 0 0 0 9H16M17 9.25l-3.5-3.5M17 9.25l-3.5 3.5" },
-  { name: "arrow.clockwise", cat: "fleches", tags: ["actualiser", "recharger", "rafraîchir", "refresh"], p: "M20 12a8 8 0 1 1-2.34-5.66M17.66 6.34V2.5M17.66 6.34h-3.84" },
-  { name: "arrow.counterclockwise", cat: "fleches", tags: ["historique", "restaurer", "rembobiner", "réinitialiser"], p: "M4 12a8 8 0 1 0 2.34-5.66M6.34 6.34V2.5M6.34 6.34h3.84" },
-  { name: "arrow.triangle.2.circlepath", cat: "fleches", tags: ["synchroniser", "sync", "boucle", "mettre à jour"], p: "M4 12a8 8 0 0 1 13.66-5.66M17.66 6.34V2.5M17.66 6.34h-3.84M20 12a8 8 0 0 1-13.66 5.66M6.34 17.66V21.5M6.34 17.66h3.84" },
-  { name: "arrow.down.to.line", cat: "fleches", tags: ["télécharger", "enregistrer", "download", "importer", "bas"], p: "M12 3.5v12M6.5 10l5.5 5.5 5.5-5.5M5 20.5h14" },
-  { name: "arrow.up.to.line", cat: "fleches", tags: ["téléverser", "upload", "haut de page", "premier"], p: "M12 20.5V8.5M6.5 14l5.5-5.5 5.5 5.5M5 3.5h14" },
-  { name: "arrow.up.and.down.and.arrow.left.and.right", cat: "fleches", tags: ["déplacer", "glisser", "quatre directions", "move"], p: "M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" },
-  { name: "arrow.up.left.and.arrow.down.right", cat: "fleches", tags: ["agrandir", "plein écran", "étendre", "maximiser"], rtl: true, p: "M4 10V4h6M4 4l6 6M20 14v6h-6M20 20l-6-6" },
-  { name: "arrow.down.right.and.arrow.up.left", cat: "fleches", tags: ["réduire", "quitter le plein écran", "minimiser"], rtl: true, p: "M10 4v6H4M10 10 4 4M14 20v-6h6M14 14l6 6" },
-  { name: "arrow.right.circle", cat: "fleches", tags: ["suivant", "continuer", "aller", "droite"], rtl: true, e: CIRCLE, p: "M8 12h8.5M13 8.5l3.5 3.5-3.5 3.5" },
-  { name: "arrow.left.circle", cat: "fleches", tags: ["retour", "précédent", "gauche"], rtl: true, e: CIRCLE, p: "M16 12H7.5M11 8.5 7.5 12l3.5 3.5" },
-  { name: "arrow.up.circle", cat: "fleches", tags: ["envoyer", "monter", "publier", "haut"], e: CIRCLE, p: "M12 16V8M8.5 11.5 12 8l3.5 3.5" },
-  { name: "arrow.down.circle", cat: "fleches", tags: ["télécharger", "descendre", "recevoir", "bas"], e: CIRCLE, p: "M12 8v8M8.5 12.5l3.5 3.5 3.5-3.5" },
-  { name: "arrowshape.right", cat: "fleches", tags: ["flèche pleine", "suivant", "direction", "droite"], rtl: true, p: "M14 5l7 7-7 7v-4H3V9h11z", pf: "=" },
-  { name: "arrowshape.left", cat: "fleches", tags: ["flèche pleine", "retour", "direction", "gauche"], rtl: true, p: "M10 5 3 12l7 7v-4h11V9H10z", pf: "=" },
-  { name: "plus", cat: "actions", tags: ["ajouter", "nouveau", "créer"], p: "M12 5v14M5 12h14" },
-  { name: "minus", cat: "actions", tags: ["retirer", "supprimer", "moins", "réduire"], p: "M5 12h14" },
-  { name: "xmark", cat: "actions", tags: ["fermer", "annuler", "effacer", "croix"], p: "M6 6l12 12M18 6 6 18" },
-  { name: "checkmark", cat: "actions", tags: ["valider", "coche", "ok", "terminé", "sélectionné"], p: "M4.5 12.5l5 5 10-11" },
-  { name: "plus.circle", cat: "actions", tags: ["ajouter", "nouveau", "insérer"], e: CIRCLE, p: "M12 8v8M8 12h8" },
-  { name: "minus.circle", cat: "actions", tags: ["retirer", "supprimer", "réduire", "bouton moins"], e: CIRCLE, p: "M8 12h8" },
-  { name: "xmark.circle", cat: "actions", tags: ["effacer", "fermer", "clear", "champ de recherche", "croix"], e: CIRCLE, p: "M9 9l6 6M15 9l-6 6" },
-  { name: "checkmark.circle", cat: "actions", tags: ["succès", "validé", "terminé", "réussi"], e: CIRCLE, p: "M8 12.5l2.8 2.8L16.5 9" },
-  { name: "plus.square", cat: "actions", tags: ["ajouter", "nouveau", "case"], e: SQ, p: "M12 8v8M8 12h8" },
-  { name: "xmark.square", cat: "actions", tags: ["fermer", "supprimer", "case"], e: SQ, p: "M9 9l6 6M15 9l-6 6" },
-  { name: "checkmark.square", cat: "actions", tags: ["case à cocher", "coché", "sélectionné", "checkbox"], e: SQ, p: "M8 12.5l2.8 2.8 5.5-5.8" },
-  { name: "square.and.arrow.up", cat: "actions", tags: ["partager", "exporter", "envoyer"], e: SBOX, p: "M12 15V3.5M8 7.5l4-4 4 4", keep: true, fade: "e" },
-  { name: "square.and.arrow.down", cat: "actions", tags: ["importer", "enregistrer dans", "télécharger"], e: SBOX, p: "M12 3.5v12M8.5 12l3.5 3.5 3.5-3.5", keep: true, fade: "e", h: "M8.5 12l3.5 3.5 3.5-3.5V9h-7z" },
-  { name: "doc.on.doc", cat: "actions", tags: ["copier", "dupliquer", "presse-papiers", "clipboard"], e: "M9.5 10A1.5 1.5 0 0 1 11 8.5h7.5A1.5 1.5 0 0 1 20 10v9.5a1.5 1.5 0 0 1-1.5 1.5H11a1.5 1.5 0 0 1-1.5-1.5z", p: "M15 8.5V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v10A1.5 1.5 0 0 0 5.5 17h4", pf: "M15 8.5V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v10A1.5 1.5 0 0 0 5.5 17h4v-7A1.5 1.5 0 0 1 11 8.5z", fade: "p" },
-  { name: "trash", cat: "actions", tags: ["supprimer", "corbeille", "effacer", "jeter"], e: "M5.5 8.5h13l-.9 10.6a1.6 1.6 0 0 1-1.6 1.4H8a1.6 1.6 0 0 1-1.6-1.4z", p: "M4 6h16M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6", c: "M10 11.5v6M14 11.5v6", cut: false, fade: "p" },
-  { name: "star", cat: "actions", tags: ["favori", "étoile", "noter", "préféré"], p: "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z", pf: "=" },
-  { name: "heart", cat: "actions", tags: ["aimer", "favori", "cœur", "like"], p: "M12 19.2S4.5 14.8 4.5 9.2A4.1 4.1 0 0 1 12 6.6a4.1 4.1 0 0 1 7.5 2.6c0 5.6-7.5 10-7.5 10z", pf: "=" },
-  { name: "bookmark", cat: "actions", tags: ["marque-page", "enregistrer", "signet", "lire plus tard"], p: "M6.5 4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5V21L12 16.5 6.5 21z", pf: "=" },
-  { name: "paperplane", cat: "actions", tags: ["envoyer", "message", "soumettre", "avion", "telegram"], e: "M21 3 3 10.5l7.5 3 3 7.5z", p: "M10.5 13.5l6-6", fade: "p" },
-  { name: "sparkles", cat: "actions", tags: ["magie", "IA", "suggestion", "nouveau", "générer", "chatgpt", "openai"], p: "M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6zM17.5 13.5l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1z", pf: "=" },
-  { name: "scissors", cat: "actions", tags: ["couper", "ciseaux", "découper"], e: `${circle(6.5, 6.5, 2.5)}${circle(6.5, 17.5, 2.5)}`, p: "M8.3 8.3 20 19.5M8.3 15.7 20 4.5", cut: false },
-  { name: "crop", cat: "actions", tags: ["recadrer", "rogner", "cadre"], p: "M6 3v12a3 3 0 0 0 3 3h12M3 6h12a3 3 0 0 1 3 3v12" },
-  { name: "plus.magnifyingglass", cat: "actions", tags: ["zoom avant", "agrandir", "loupe"], p: `${MAG}M10.5 7.5v6M7.5 10.5h6` },
-  { name: "minus.magnifyingglass", cat: "actions", tags: ["zoom arrière", "réduire", "loupe"], p: `${MAG}M7.5 10.5h6` },
-  { name: "bold", cat: "texte", tags: ["gras", "texte", "format", "graisse"], p: "M7 4h5.5a3.5 3.5 0 0 1 0 7H7zM7 11h6.5a3.75 3.75 0 0 1 0 7.5H7z" },
-  { name: "italic", cat: "texte", tags: ["italique", "texte", "format", "oblique"], p: "M9.5 4h6M8.5 20h6M13.5 4l-3 16" },
-  { name: "underline", cat: "texte", tags: ["souligné", "texte", "format"], p: "M6 4v6a6 6 0 0 0 12 0V4M5 20.5h14" },
-  { name: "strikethrough", cat: "texte", tags: ["barré", "texte", "format", "rayer"], p: "M15.5 8A3.5 3.5 0 0 0 12 6h-.5a3 3 0 0 0 0 6M12.5 12a3 3 0 0 1 0 6H12a3.5 3.5 0 0 1-3.5-2M5 12h14" },
-  { name: "pencil", cat: "texte", tags: ["modifier", "éditer", "crayon", "écrire", "renommer"], p: "M4 20l1.2-4.7L15.5 5a2.1 2.1 0 0 1 3 3L8.2 18.3zM13.5 7l3 3" },
-  { name: "link", cat: "texte", tags: ["lien", "url", "hyperlien", "attacher"], p: "M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66L11.5 6.8M14 10a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.33-1.29" },
-  { name: "text.alignleft", cat: "texte", tags: ["aligner à gauche", "paragraphe", "alignement"], rtl: true, p: "M4 6h16M4 10h10M4 14h16M4 18h10" },
-  { name: "text.aligncenter", cat: "texte", tags: ["centrer", "paragraphe", "alignement"], p: "M4 6h16M7 10h10M4 14h16M7 18h10" },
-  { name: "text.alignright", cat: "texte", tags: ["aligner à droite", "paragraphe", "alignement"], rtl: true, p: "M4 6h16M10 10h10M4 14h16M10 18h10" },
-  { name: "text.justify", cat: "texte", tags: ["justifier", "paragraphe", "alignement"], p: "M4 6h16M4 10h16M4 14h16M4 18h16" },
-  { name: "list.bullet", cat: "texte", tags: ["liste à puces", "puces", "énumération"], rtl: true, p: "M9 6h11M9 12h11M9 18h11", f: `${circle(5, 6, 1.3)}${circle(5, 12, 1.3)}${circle(5, 18, 1.3)}` },
-  { name: "list.number", cat: "texte", tags: ["liste numérotée", "numéros", "ordonnée"], rtl: true, p: "M11 4.1h10M11 12h10M11 19.9h10M3 2.75 5 1.75v4.7M2.65 11.35a1.7 1.7 0 1 1 2.9 1.2L2.5 14.35h4M2.5 17.55h4L4.75 19.4a1.42 1.42 0 0 1 0 2.85A3.2 3.2 0 0 1 2.5 21.35" },
-  { name: "increase.indent", cat: "texte", tags: ["augmenter le retrait", "indenter", "décaler"], rtl: true, p: "M4 6h16M11 10h9M11 14h9M4 18h16M4 9.5 6.5 12 4 14.5" },
-  { name: "decrease.indent", cat: "texte", tags: ["diminuer le retrait", "désindenter"], rtl: true, p: "M4 6h16M11 10h9M11 14h9M4 18h16M6.5 9.5 4 12l2.5 2.5" },
-  { name: "textformat", cat: "texte", tags: ["police", "style de texte", "Aa", "typographie"], p: `M3 17 7.5 6l4.5 11M4.6 13h5.8${circle(17.5, 14.25, 2.75)}M20.25 11.5V17` },
-  { name: "textformat.size", cat: "texte", tags: ["taille du texte", "corps", "accessibilité", "zoom texte"], p: `${circle(6.25, 14.25, 2.75)}M9 11.5V17M12 17l4.5-11L21 17M13.6 13h5.8` },
-  { name: "character", cat: "texte", tags: ["caractère", "lettre", "glyphe", "A"], p: "M5 19 12 4l7 15M7.6 13.5h8.8" },
-  { name: "text.quote", cat: "texte", tags: ["citation", "guillemets", "bloc de citation"], p: "M6 11.5V15h3.5v-3.5H6a3.5 3.5 0 0 1 3.5-3.5M15 11.5V15h3.5v-3.5H15a3.5 3.5 0 0 1 3.5-3.5" },
-  { name: "paragraphsign", cat: "texte", tags: ["pied-de-mouche", "paragraphe", "caractères invisibles"], p: "M17.5 4H10a3.5 3.5 0 0 0 0 7h.5M10.5 4v16M14.5 4v16" },
+const SLOPE = 0.64;
+const trim = (n, digits) => String(+n.toFixed(digits)).replace(/^(-?)0\./, "$1.");
+const lin = (a, k) => Math.abs(k) < 0.0005 ? trim(a, 3) : `[${trim(a, 3)} ${trim(k, 3)}]`;
+function lines(d) {
+  const all = [];
+  let at = [0, 0];
+  for (const [, cmd, args] of d.matchAll(/([MLHVA])([^MLHVA]*)/g)) {
+    const n = args.trim().split(/[\s,]+/).map(Number);
+    if (cmd === "M") {
+      at = [n[0], n[1]];
+      all.push([]);
+    } else if (cmd === "A") {
+      const [r, , , large, sweep, x, y] = n;
+      const dx = x - at[0], dy = y - at[1], chord = Math.hypot(dx, dy), turn = sweep ? 1 : -1;
+      if (chord > 1.95 * r)
+        throw new Error(`write a half turn as two quarters: a rounded radius moves its centre, in ${d}`);
+      const rise = Math.sqrt(r * r - chord * chord / 4) * (large === sweep ? -1 : 1);
+      const cx = (at[0] + x) / 2 - dy / chord * rise, cy = (at[1] + y) / 2 + dx / chord * rise;
+      const tangent = (p) => [-turn * (p[1] - cy) / r, turn * (p[0] - cx) / r];
+      all.at(-1).push({ from: at, to: [x, y], start: tangent(at), end: tangent([x, y]), arc: { r, large, turn } });
+      at = [x, y];
+    } else {
+      for (let i = 0;i < n.length; i += cmd === "L" ? 2 : 1) {
+        const to = cmd === "L" ? [n[i], n[i + 1]] : cmd === "H" ? [n[i], at[1]] : [at[0], n[i]];
+        const l = Math.hypot(to[0] - at[0], to[1] - at[1]), u = [(to[0] - at[0]) / l, (to[1] - at[1]) / l];
+        all.at(-1).push({ from: at, to, start: u, end: u });
+        at = to;
+      }
+    }
+  }
+  return all;
+}
+export function out(d, cut = "") {
+  return lines(d).map((line) => {
+    const vertex = (i, side) => {
+      const before = line[i - 1], after = line[i], p = after ? after.from : before.to;
+      let v;
+      if (before && after) {
+        const a = [-before.end[1], before.end[0]], b = [-after.start[1], after.start[0]];
+        const dot = a[0] * b[0] + a[1] * b[1];
+        if ((before.arc || after.arc) && dot < 0.9999)
+          throw new Error(`arc off its tangent in ${d}`);
+        v = [(a[0] + b[0]) / (1 + dot), (a[1] + b[1]) / (1 + dot)];
+      } else {
+        const u = after ? after.start : before.end;
+        v = [-u[1], u[0]];
+        if (cut === "both" || cut === (after ? "start" : "end")) {
+          const across = v[0] - SLOPE * v[1];
+          if ((after ?? before).arc && Math.abs(across) < Math.hypot(1, SLOPE) - 0.001)
+            throw new Error(`arc cut off the slope in ${d}`);
+          v = [1 / across, -SLOPE / across];
+        }
+      }
+      return `${lin(p[0], side * v[0] / 2)} ${lin(p[1], side * v[1] / 2)}`;
+    };
+    const step = ({ arc }, to, side) => {
+      if (!arc)
+        return `L${vertex(to, side)}`;
+      const turn = side * arc.turn, r = lin(arc.r, -turn / 2);
+      return `A${r} ${r} 0 ${arc.large} ${(turn + 1) / 2} ${vertex(to, side)}`;
+    };
+    const there = line.map((s, i) => step(s, i + 1, 1)), back = line.map((s, i) => step(s, i, -1)).reverse();
+    return `M${vertex(0, 1)}${there.join("")}L${vertex(line.length, -1)}${back.join("")}z`;
+  }).join("");
+}
+export function shard(x, y, on = "middle", wide = 1.2, high = 1) {
+  const lean = SLOPE * wide / 2, top = on === "middle" ? -high / 2 : on === "foot" ? -high : 0;
+  return `M${lin(x, -wide / 2)} ${lin(y, top + high + lean)}L${lin(x, wide / 2)} ${lin(y, top + high - lean)}V${lin(y, top - lean)}L${lin(x, -wide / 2)} ${lin(y, top + lean)}z`;
+}
+const corner = (x, y, ...offsets) => `M${offsets.map(([dx, dy]) => `${lin(x, dx)} ${lin(y, dy)}`).join("L")}z`;
+const FOOT = [[-0.354, -0.354], [-0.65, -0.057], [-0.65, 0.5], [0, 0.5], [0, 0]];
+const lighter = (d, share) => d.replace(/\[(\S+) ([^\]]+)\]/g, (_, a, k) => lin(Number(a), Number(k) * share));
+const GLYPHS = {
+  1: ["M.6 [1.28 1.187]L2.6 [0 1.187]V0L.6 1.28z", ["M2.6 0V6", "start"]],
+  2: [["M.11 1.25A1.9 1.9 0 0 1 1.9 0A1.9 1.9 0 0 1 3.244 3.244L.49 6"], ["M.49 6H4"], [0.49, 6]],
+  3: [["M.49 .99A1.5 1.5 0 0 1 1.9 0A1.5 1.5 0 0 1 3.4 1.5A1.5 1.5 0 0 1 1.9 3H.9"], ["M1.9 3A1.5 1.5 0 0 1 3.4 4.5A1.5 1.5 0 0 1 1.9 6A1.5 1.5 0 0 1 .49 5.01"]],
+  4: [["M3 0V6", "start"], ["M3 1L0 4"], ["M0 4H4"], [0, 4]],
+  5: [["M3.5 0H.5V2.6H1.7A1.7 1.7 0 0 1 3.4 4.3A1.7 1.7 0 0 1 1.7 6A1.7 1.7 0 0 1 .1 4.88", "start"]],
+  G: [["M3.685 .922A2 2 0 0 0 2 0A2 2 0 0 0 0 2V4A2 2 0 0 0 2 6A2 2 0 0 0 4 4V3.25H2.25"]],
+  L: [["M0 0V6H3.75", "start"]],
+  T: [["M0 0H4", "start"], ["M2 0V6"]],
+  E: [["M3.75 0H0V6H3.75"], ["M0 3H3", "end"]],
+  A: [["M0 6V0H2.1A1.9 1.9 0 0 1 4 1.9V6"], ["M0 3.6H4"]],
+  B: [["M0 3H2.2A1.5 1.5 0 0 0 3.7 1.5A1.5 1.5 0 0 0 2.2 0H0V6H2.3A1.5 1.5 0 0 0 3.8 4.5A1.5 1.5 0 0 0 2.3 3"]],
+  R: [["M0 6V0H2.15A1.55 1.55 0 0 1 3.7 1.55A1.55 1.55 0 0 1 2.15 3.1H0"], ["M1.5 3.1A2.2 2.2 0 0 1 3.7 5.3V6"]],
+  X: [["M0 0A2 2 0 0 0 0.509 1.333L3.491 4.667A2 2 0 0 1 4 6"], ["M4 0A2 2 0 0 1 3.491 1.333L0.509 4.667A2 2 0 0 0 0 6"]],
+  Y: [["M0 0V1.6A2 2 0 0 0 2 3.6A2 2 0 0 0 4 1.6V0"], ["M2 3.6V6"]],
+  Z: [["M0 0H4", "start"], ["M4 0L0 6"], ["M0 6H4"], "M[4 .416] [0 .277]V[0 -.5]H4V0z", "M[0 -.416] [6 -.277]V[6 .5]H0V6z"]
+};
+function word(text, x, y, k, gap = 1.4) {
+  return [...text].map((letter, i) => {
+    const left = x + i * (4 + gap) * k, across = (n) => +(left + n * k).toFixed(3), down = (n) => +(y + n * k).toFixed(3);
+    const moved = (n, to) => n[0] === "[" ? n.replace(/[^[ ]+/, (a) => String(to(Number(a)))) : to(Number(n));
+    const placed = (d) => d.replace(/([MLHVA])([^MLHVAz]*)/g, (_, cmd, args) => {
+      const n = args.match(/\[[^\]]+\]|[-.\d]+/g);
+      if (cmd === "H")
+        return `H${moved(n[0], across)}`;
+      if (cmd === "V")
+        return `V${moved(n[0], down)}`;
+      if (cmd === "A")
+        return `A${Number(n[0]) * k} ${Number(n[1]) * k} 0 ${n[3]} ${n[4]} ${moved(n[5], across)} ${moved(n[6], down)}`;
+      return `${cmd}${moved(n[0], across)} ${moved(n[1], down)}`;
+    });
+    return GLYPHS[letter].map((part) => {
+      if (typeof part === "string")
+        return placed(part);
+      return typeof part[0] === "number" ? corner(across(part[0]), down(part[1]), ...FOOT) : out(placed(part[0]), part[1]);
+    }).join("");
+  }).join("");
+}
+export function disc(x, y, r, k) {
+  const quarter = `A${lin(r, k)} ${lin(r, k)} 0 0 0 `, [left, right] = [lin(x - r, -k), lin(x + r, k)], [top, bottom] = [lin(y - r, -k), lin(y + r, k)];
+  return `M${left} ${y}${quarter}${x} ${bottom}${quarter}${right} ${y}${quarter}${x} ${top}${quarter}${left} ${y}z`;
+}
+export const block = (x, y, a, k) => `M${lin(x - a, -k)} ${lin(y - a, -k)}V${lin(y + a, k)}H${lin(x + a, k)}V${lin(y - a, -k)}z`;
+export function surface(x0, y0, x1, y1, r = Math.ceil(2 * Math.min(x1 - x0, y1 - y0) / 3) / 2) {
+  return `M${x0} ${y1}V${y0}H${x1 - r}A${r} ${r} 0 0 1 ${x1} ${y0 + r}V${y1}z`;
+}
+const polar = (r, deg, cy = 12) => `${trim(12 + r * Math.cos(deg * Math.PI / 180), 2)} ${trim(cy + r * Math.sin(deg * Math.PI / 180), 2)}`;
+function gear(teeth, rOut, rIn, top, bottom) {
+  const deg = 180 / Math.PI, foot = Math.asin(bottom / 2 / rIn) * deg, head = Math.atan(top / 2 / rOut) * deg, far = Math.hypot(rOut, top / 2);
+  const tooth = (a) => `${polar(rIn, a - foot)}L${polar(far, a - head)}L${polar(far, a + head)}L${polar(rIn, a + foot)}`;
+  const arc = `A${rIn} ${rIn} 0 0 1 `;
+  return `M${Array.from({ length: teeth }, (_, i) => tooth(i * 360 / teeth - 90)).join(arc)}${arc}${polar(rIn, -90 - foot)}z`;
+}
+const star = (r, cy, ratio = 0.48, points = 5) => `M${Array.from({ length: 2 * points }, (_, i) => polar(i % 2 ? r * ratio : r, i * 180 / points - 90, cy)).join("L")}z`;
+const spark = (x, y, r, waist) => `M${Array.from({ length: 8 }, (_, i) => {
+  const a = i * Math.PI / 4, l = i % 2 ? waist * Math.SQRT2 : r;
+  return `${trim(x + l * Math.sin(a), 2)} ${trim(y - l * Math.cos(a), 2)}`;
+}).join("L")}z`;
+const CIRCLE = circle(12, 12, 9), SQUARE = surface(3.5, 3.5, 20.5, 20.5);
+const DOC = surface(5, 3, 19, 21), FOLD = "M14 3V8H19";
+const PLUS = "M12 7.5V16.5M7.5 12H16.5", CROSS = "M8.5 8.5L15.5 15.5M15.5 8.5L8.5 15.5";
+const FOLDER = "M3.5 19.5V5.5H9.5L12 8H16.5A4 4 0 0 1 20.5 12V19.5z", TRAY = "M4 13H8.5L10 15.5H14L15.5 13H20V20H4z";
+const EXIT = "M14 17V20.5H4V3.5H10.5A3.5 3.5 0 0 1 14 7";
+const LENS = circle(10.5, 10.5, 6.5), HANDLE = out("M15.1 15.1L20.5 20.5", "end");
+const PHONE = "M4.5 3.5H9.5L11 7.5 9 9A12.75 12.75 0 0 0 15 15L16.5 13 20.5 14.5V19.5A16 16 0 0 1 4.5 3.5z", SLASH = "M3.5 3.5L20.5 20.5";
+const BELL = "M6 15V10A6 6 0 0 1 18 10V15L19.5 17.5H4.5zM9.75 17.5V18A2.25 2.25 0 0 0 14.25 18V17.5";
+const VIDEO = `${surface(3.5, 6.5, 15.5, 17.5)}M15.5 10.5L20.5 8V16L15.5 13.5z`;
+const PINS = out("M8 5.57V2.75", "end") + out("M16 5.57V2.75", "end"), MONTH = surface(3.5, 5.5, 20.5, 20.5);
+const BATTERY = { e: surface(2.5, 7.5, 19.5, 16.5), p: "M21.75 10.5V13.5", cut: false }, CHARGE = "M5 14.25V9.75H15.5A1.5 1.5 0 0 1 17 11.25V14.25z";
+const [SAND_TOP, SAND_FOOT, PLATES] = ["M7.5 3.5H16.5V7L12 12 7.5 7z", "M7.5 20.5H16.5V17L12 12 7.5 17z", "M6 3.5H18M6 20.5H18"];
+const CUBE = "M12 3L20 7.5V16.5L12 21 4 16.5V7.5z", FACES = "M4 7.5L12 12 20 7.5M12 12V21";
+const FIGURES = lighter([
+  "M2.75 [3.28 1.187]L4.75 [2 1.187]V2L2.75 3.28z",
+  out("M4.75 2V6.75", "start"),
+  out("M2.5 9.5H4.65A1.5 1.5 0 0 1 5.71 12.06L3.27 14.5"),
+  out("M3.27 14.5H6.75"),
+  corner(3.27, 14.5, ...FOOT),
+  out("M2.5 17.4H5.7"),
+  out("M5.7 17.4L4.3 19.25"),
+  out("M4.3 19.25H4.75A1.5 1.5 0 0 1 6.25 20.75A1.5 1.5 0 0 1 4.75 22.25H2.5"),
+  corner(5.7, 17.4, [0, -0.5], [0, 0], [0.399, 0.302], [0.65, -0.031], [0.65, -0.5]),
+  corner(4.3, 19.25, [-0.399, -0.302], [-0.5, -0.168], [-0.5, 0.5], [0, 0.5], [0, 0])
+].join(""), 0.8);
+const DOOR = "V14H12.25A2 2 0 0 1 14.25 16V";
+const BACK = "M9.5 17H4V4H11.5A3.5 3.5 0 0 1 15 7.5V8.5";
+const BOX = "M8.5 10H5V21H19V13.5A3.5 3.5 0 0 0 15.5 10";
+const EYE = "M2.5 12A10.75 10.75 0 0 1 21.5 12A10.75 10.75 0 0 1 2.5 12z", TICK = out("M8 12.25L10.75 15L16 9.25", "start"), BANG = out("M12 7V12.75", "end") + shard(12, 15, "top", 1.1, 0.9);
+const PERSON_LEFT = `${circle(10, 7.5, 4)}M2.5 20.5A7.5 7.5 0 0 1 17.5 20.5z`, UNDER = "M8.5 15.5H3.5V3.5H11.5A4 4 0 0 1 15.5 7.5V8.5";
+const SHIELD = "M12 3L19.5 6V9A13.35 13.35 0 0 1 12 21A13.35 13.35 0 0 1 4.5 9V6z", SEAL = star(9.5, 12, 0.87, 8);
+const SPEAKER = "M3.5 9H7L12 5V19L7 15H3.5z", MIC = "M9 5.5A3 3 0 0 1 15 5.5V11.75A3 3 0 0 1 9 11.75z", STAND = "M6 10.5V11.5A6 6 0 0 0 18 11.5V10.5M12 17.5V21M8.5 21H15.5";
+const RECTANGLE = surface(3, 5, 21, 19), PAD = "M4.9 5H15.38A4.5 4.5 0 0 1 19.8 8.66L21.75 19H18L15.25 14.75H8.75L6 19H2.25z";
+const TRIGGER = surface(4, 5, 20, 18.5), BUMPER = "M20 5.5V19H8.5A4.5 4.5 0 0 1 4 14.5V5.5z";
+const trigger = (label) => ({ e: TRIGGER, co: lighter(word(label, 6.75, 8.75, 1, 2.5), 0.85) }), bumper = (label) => ({ e: BUMPER, co: lighter(word(label, 6.75, 9.25, 1, 2.5), 0.85) });
+const button = (letter, x = 9.6) => ({ e: CIRCLE, co: word(letter, x, 8.4, 1.2) });
+const cloud = (base) => `M2.6 ${base}V${base - 4.25}A4.4 4.4 0 0 1 6.6 ${trim(base - 8.63, 2)}A6 6 0 0 1 18.2 ${trim(base - 7.94, 2)}A4 4 0 0 1 17.5 ${base}z`;
+const CLOUD = cloud(18.5), CLOUD_HIGH = cloud(16), CLOUD_LOW = "M2.7 20.5V16.7A3.8 3.8 0 0 1 6.1 12.92A5.25 5.25 0 0 1 16.1 13.55A3.5 3.5 0 0 1 15.5 20.5z";
+const DPAD = "M9 3H15V9H21V15H15V21H9V15H3V9H9z";
+const arm = (x, y) => {
+  const at = (ahead, more, side) => `${lin(12 + x * ahead - y * side * 0.9, x * more - y * side * 0.25)} ${lin(12 + y * ahead + x * side * 0.9, y * more + x * side * 0.25)}`;
+  return `M${at(6.9, 0.2, 0)}L${at(5.4, -0.2, 1)}L${at(5.4, -0.2, -1)}z`;
+};
+const EYES = "M9.25 8.25V10.75M14.75 8.25V10.75";
+const hand = (x) => `M${x} 13.75V5.5H${x + 3}V3.5H${x + 6}V5.5H${x + 9}V8H${x + 10}A2 2 0 0 1 ${x + 12} 10V16L${x + 10} 21H${x + 2.5}L${x - 4.25} 13.5 ${x - 2.25} 11.5z`;
+const fingers = (x) => `M${x - 0.75} 12V4.75H${x + 1.5}V12H${x + 3}V2.75H${x + 5.25}V12H${x + 6.75}V4.75H${x + 9}V12H${x + 10.5}V7.25A2.25 2.25 0 0 1 ${x + 12.75} 9.5V16.25L${x + 10.5} 21.75H${x + 2.25}L${x - 5.25} 13.5 ${x - 2.25} 10.5z`;
+const BULLETS = [3.5, 10.25, 17];
+const SIGHT = out("M19.5 9.5V6.75", "end"), GRIP = out("M8.75 11.43L8 15.25", "end");
+const DRAWINGS = [
+  { name: "chevron.left", cat: "navigation", tags: ["retour", "précédent", "gauche", "flèche"], rtl: true, p: "M15.5 5L8.5 12 15.5 19" },
+  { name: "chevron.right", cat: "navigation", tags: ["suivant", "droite", "flèche", "disclosure"], rtl: true, p: "M8.5 5L15.5 12 8.5 19" },
+  { name: "chevron.up", cat: "navigation", tags: ["haut", "replier", "monter"], p: "M5 15.5L12 8.5 19 15.5" },
+  { name: "chevron.down", cat: "navigation", tags: ["bas", "déplier", "descendre", "menu"], p: "M5 8.5L12 15.5 19 8.5" },
+  { name: "chevron.up.chevron.down", cat: "navigation", tags: ["sélecteur", "select", "popup", "trier"], p: "M7.5 10L12 5.5 16.5 10M7.5 14L12 18.5 16.5 14" },
+  { name: "chevron.left.2", cat: "navigation", tags: ["début", "reculer vite", "double"], rtl: true, p: "M11.5 5L4.5 12 11.5 19M20 5L13 12 20 19" },
+  { name: "chevron.right.2", cat: "navigation", tags: ["fin", "avancer vite", "double"], rtl: true, p: "M12.5 5L19.5 12 12.5 19M4 5L11 12 4 19" },
+  { name: "house", cat: "navigation", tags: ["accueil", "maison", "home"], e: "M4.5 20.5V10.5L12 4.25 19.5 10.5V20.5z", p: `M9.75 20.5${DOOR}20.5`, h: `M9.75 21${DOOR}21z`, fade: "p" },
+  { name: "sidebar.left", cat: "navigation", tags: ["barre latérale", "panneau", "afficher", "masquer"], rtl: true, e: surface(3.5, 4.5, 20.5, 19.5), p: "M9.5 4.5V19.5" },
+  { name: "sidebar.right", cat: "navigation", tags: ["inspecteur", "panneau droit", "afficher", "masquer"], rtl: true, e: surface(3.5, 4.5, 20.5, 19.5), p: "M14.5 4.5V19.5" },
+  { name: "line.3.horizontal", cat: "navigation", tags: ["menu", "hamburger", "liste", "options"], p: "M3.5 7H20.5M3.5 12H20.5M3.5 17H20.5" },
+  { name: "magnifyingglass", cat: "navigation", tags: ["rechercher", "loupe", "chercher", "filtrer"], p: LENS, po: HANDLE },
+  { name: "ellipsis", cat: "navigation", tags: ["plus", "options", "davantage", "menu"], po: [5.5, 12, 18.5].map((x) => disc(x, 12, 0.35, 0.5)).join("") },
+  { name: "square.grid.2x2", cat: "navigation", tags: ["grille", "galerie", "vue", "applications", "tous", "windows", "microsoft"], e: surface(3.5, 3.5, 10.5, 10.5) + surface(13.5, 3.5, 20.5, 10.5) + surface(3.5, 13.5, 10.5, 20.5) + surface(13.5, 13.5, 20.5, 20.5) },
+  { name: "rectangle.portrait.and.arrow.right", cat: "navigation", tags: ["déconnexion", "quitter", "sortir", "logout"], rtl: true, p: EXIT, po: out("M9 12H20", "start") + out("M16 8L20 12L16 16") },
+  { name: "rectangle.portrait.and.arrow.left", cat: "navigation", tags: ["connexion", "se connecter", "entrer", "login"], rtl: true, p: EXIT, po: out("M20 12H8.5", "start") + out("M12 8.5L8.5 12L12 15.5") },
+  { name: "arrow.left", cat: "fleches", tags: ["retour", "précédent", "gauche"], rtl: true, po: out("M19 12H5.5", "start") + out("M11.5 6L5.5 12L11.5 18") },
+  { name: "arrow.right", cat: "fleches", tags: ["suivant", "continuer", "droite"], rtl: true, po: out("M5 12H18.5", "start") + out("M12.5 6L18.5 12L12.5 18") },
+  { name: "arrow.up", cat: "fleches", tags: ["haut", "monter", "envoyer"], po: out("M12 18.5V5.5", "start") + out("M6 11.5L12 5.5L18 11.5") },
+  { name: "arrow.down", cat: "fleches", tags: ["bas", "descendre", "télécharger"], po: out("M12 5.5V18.5", "start") + out("M6 12.5L12 18.5L18 12.5") },
+  { name: "arrow.up.right", cat: "fleches", tags: ["lien externe", "ouvrir", "sortant", "nouvelle fenêtre", "haut droite"], rtl: true, po: out("M5 19L19 5") + out("M7.5 5H19V16.5") },
+  { name: "arrow.up.left", cat: "fleches", tags: ["coin", "haut gauche"], rtl: true, po: out("M19 19L5 5", "start") + out("M5 16.5V5H16.5") },
+  { name: "arrow.down.right", cat: "fleches", tags: ["coin", "bas droite"], rtl: true, po: out("M5 5L19 19", "start") + out("M19 7.5V19H7.5") },
+  { name: "arrow.down.left", cat: "fleches", tags: ["coin", "bas gauche"], rtl: true, po: out("M19 5L5 19") + out("M16.5 19H5V7.5") },
+  { name: "arrow.left.arrow.right", cat: "fleches", tags: ["échanger", "permuter", "transfert", "aller-retour"], po: out("M4 8H17", "start") + out("M13.5 4.5L17 8L13.5 11.5") + out("M20 16H7", "start") + out("M10.5 12.5L7 16L10.5 19.5") },
+  { name: "arrow.up.arrow.down", cat: "fleches", tags: ["trier", "ordre", "croissant", "décroissant"], po: out("M8 20V4", "start") + out("M4.5 7.5L8 4L11.5 7.5") + out("M16 4V20", "start") + out("M12.5 16.5L16 20L19.5 16.5") },
+  { name: "arrow.turn.up.left", cat: "fleches", tags: ["répondre", "reply", "retour"], rtl: true, po: out("M19.5 19V15A4.5 4.5 0 0 0 15 10.5H4.5", "start") + out("M9 6L4.5 10.5L9 15") },
+  { name: "arrow.uturn.backward", cat: "fleches", tags: ["annuler", "undo", "défaire", "retour"], rtl: true, po: out("M8.5 18.5H13.5A4.5 4.5 0 0 0 18 14A4.5 4.5 0 0 0 13.5 9.5H6.5", "start") + out("M10.5 5.5L6.5 9.5L10.5 13.5") },
+  { name: "arrow.uturn.forward", cat: "fleches", tags: ["rétablir", "redo", "refaire"], rtl: true, po: out("M15.5 18.5H10.5A4.5 4.5 0 0 1 6 14A4.5 4.5 0 0 1 10.5 9.5H17.5", "start") + out("M13.5 5.5L17.5 9.5L13.5 13.5") },
+  { name: "arrow.clockwise", cat: "fleches", tags: ["actualiser", "recharger", "rafraîchir", "refresh"], po: out("M19.78 11.2V12A7.78 7.78 0 1 1 17.5 6.5", "start") + out("M17.5 2V6.5H13") },
+  { name: "arrow.counterclockwise", cat: "fleches", tags: ["historique", "restaurer", "rembobiner", "réinitialiser"], po: out("M4.22 11.2V12A7.78 7.78 0 1 0 6.5 6.5", "start") + out("M6.5 2V6.5H11") },
+  { name: "arrow.triangle.2.circlepath", cat: "fleches", tags: ["synchroniser", "sync", "boucle", "mettre à jour"], po: out("M4.22 12.8V12A7.78 7.78 0 0 1 17.5 6.5", "start") + out("M17.5 2V6.5H13") + out("M19.78 11.2V12A7.78 7.78 0 0 1 6.5 17.5", "start") + out("M6.5 22V17.5H11") },
+  { name: "arrow.down.to.line", cat: "fleches", tags: ["télécharger", "enregistrer", "download", "importer", "bas"], p: "M5 20.5H19", po: out("M12 3.5V15.5", "start") + out("M6 9.5L12 15.5L18 9.5") },
+  { name: "arrow.up.to.line", cat: "fleches", tags: ["téléverser", "upload", "haut de page", "premier"], p: "M5 3.5H19", po: out("M12 20.5V8.5", "start") + out("M6 14.5L12 8.5L18 14.5") },
+  { name: "arrow.up.and.down.and.arrow.left.and.right", cat: "fleches", tags: ["déplacer", "glisser", "quatre directions", "move"], p: "M12 3.5V20.5M3.5 12H20.5M9 6.5L12 3.5 15 6.5M9 17.5L12 20.5 15 17.5M6.5 9L3.5 12 6.5 15M17.5 9L20.5 12 17.5 15" },
+  { name: "arrow.up.left.and.arrow.down.right", cat: "fleches", tags: ["agrandir", "plein écran", "étendre", "maximiser"], rtl: true, po: out("M10 10L4 4", "start") + out("M4 10.5V4H10.5") + out("M14 14L20 20", "start") + out("M20 13.5V20H13.5") },
+  { name: "arrow.down.right.and.arrow.up.left", cat: "fleches", tags: ["réduire", "quitter le plein écran", "minimiser"], rtl: true, po: out("M4 4L10 10", "start") + out("M10 3.5V10H3.5") + out("M20 20L14 14", "start") + out("M14 20.5V14H20.5") },
+  { name: "arrow.right.circle", cat: "fleches", tags: ["suivant", "continuer", "aller", "droite"], rtl: true, e: CIRCLE, po: out("M7.5 12H16.5", "start") + out("M12.5 8L16.5 12L12.5 16") },
+  { name: "arrow.left.circle", cat: "fleches", tags: ["retour", "précédent", "gauche"], rtl: true, e: CIRCLE, po: out("M16.5 12H7.5", "start") + out("M11.5 8L7.5 12L11.5 16") },
+  { name: "arrow.up.circle", cat: "fleches", tags: ["envoyer", "monter", "publier", "haut"], e: CIRCLE, po: out("M12 16.5V7.5", "start") + out("M8 11.5L12 7.5L16 11.5") },
+  { name: "arrow.down.circle", cat: "fleches", tags: ["télécharger", "descendre", "recevoir", "bas"], e: CIRCLE, po: out("M12 7.5V16.5", "start") + out("M8 12.5L12 16.5L16 12.5") },
+  { name: "arrowshape.right", cat: "fleches", tags: ["flèche pleine", "suivant", "direction", "droite"], rtl: true, p: "M13.5 5L20.5 12 13.5 19V15H3.5V9H13.5z", pf: "=" },
+  { name: "arrowshape.left", cat: "fleches", tags: ["flèche pleine", "retour", "direction", "gauche"], rtl: true, p: "M10.5 5L3.5 12 10.5 19V15H20.5V9H10.5z", pf: "=" },
+  { name: "plus", cat: "actions", tags: ["ajouter", "nouveau", "créer"], p: "M12 4.5V19.5M4.5 12H19.5" },
+  { name: "minus", cat: "actions", tags: ["retirer", "supprimer", "moins", "réduire"], p: "M4.5 12H19.5" },
+  { name: "xmark", cat: "actions", tags: ["fermer", "annuler", "effacer", "croix"], p: "M5.75 5.75L18.25 18.25M18.25 5.75L5.75 18.25" },
+  { name: "checkmark", cat: "actions", tags: ["valider", "coche", "ok", "terminé", "sélectionné"], po: out("M4.5 12.5L9.5 17.5L19.5 6.5", "start") },
+  { name: "plus.circle", cat: "actions", tags: ["ajouter", "nouveau", "insérer"], e: CIRCLE, p: PLUS },
+  { name: "minus.circle", cat: "actions", tags: ["retirer", "supprimer", "réduire", "bouton moins"], e: CIRCLE, p: "M7.5 12H16.5" },
+  { name: "xmark.circle", cat: "actions", tags: ["effacer", "fermer", "clear", "champ de recherche", "croix"], e: CIRCLE, p: CROSS },
+  { name: "checkmark.circle", cat: "actions", tags: ["succès", "validé", "terminé", "réussi"], e: CIRCLE, po: TICK },
+  { name: "plus.square", cat: "actions", tags: ["ajouter", "nouveau", "case"], e: SQUARE, p: PLUS },
+  { name: "xmark.square", cat: "actions", tags: ["fermer", "supprimer", "case"], e: SQUARE, p: CROSS },
+  { name: "checkmark.square", cat: "actions", tags: ["case à cocher", "coché", "sélectionné", "checkbox"], e: SQUARE, po: TICK },
+  { name: "square.and.arrow.up", cat: "actions", tags: ["partager", "exporter", "envoyer"], e: BOX, po: out("M12 15V4", "start") + out("M8 8L12 4L16 8"), keep: true, fade: "e" },
+  { name: "square.and.arrow.down", cat: "actions", tags: ["importer", "enregistrer dans", "télécharger"], e: BOX, po: out("M12 3.5V16", "start") + out("M8.5 12.5L12 16L15.5 12.5"), keep: true, fade: "e" },
+  { name: "doc.on.doc", cat: "actions", tags: ["copier", "dupliquer", "presse-papiers", "clipboard"], e: surface(9.5, 8.5, 20, 21), p: BACK, pf: `${BACK}H9.5z`, fade: "p" },
+  { name: "trash", cat: "actions", tags: ["supprimer", "corbeille", "effacer", "jeter"], e: "M18 7L17 20.5H7L6 7", p: "M3.5 7H20.5M9 7V3.75H13A2 2 0 0 1 15 5.75V7", co: out("M10 10.5V17", "end") + out("M14 10.5V17", "end"), keep: true, fade: "p" },
+  { name: "star", cat: "actions", tags: ["favori", "étoile", "noter", "préféré"], p: star(8.25, 12.9), pf: star(9, 12.9) },
+  { name: "heart", cat: "actions", tags: ["aimer", "favori", "cœur", "like"], p: "M12 19.25L5.64 12.89A4.5 4.5 0 0 1 12 6.52A4.5 4.5 0 0 1 18.36 12.89z", pf: "=" },
+  { name: "bookmark", cat: "actions", tags: ["marque-page", "enregistrer", "signet", "lire plus tard"], p: "M6.5 20.25V3.5H13.5A4 4 0 0 1 17.5 7.5V20.25L12 15.75z", pf: "=" },
+  { name: "paperplane", cat: "actions", tags: ["envoyer", "message", "soumettre", "avion", "telegram"], e: "M20.5 3.5L4 10.25 10.65 13.35 13.75 20z", p: "M10.65 13.35L16.5 7.5", fade: "p" },
+  { name: "sparkles", cat: "actions", tags: ["magie", "IA", "suggestion", "nouveau", "générer", "chatgpt", "openai"], p: spark(9.5, 9.5, 5.5, 1.7) + spark(17.25, 17.25, 3.25, 1.15), pf: spark(9.5, 9.5, 6.75, 2) + spark(17.25, 17.25, 4.25, 1.4) },
+  { name: "scissors", cat: "actions", tags: ["couper", "ciseaux", "découper"], e: circle(6.5, 6.5, 2.5) + circle(6.5, 17.5, 2.5), p: "M8.27 8.27L20 19.5M8.27 15.73L20 4.5", cut: false },
+  { name: "crop", cat: "actions", tags: ["recadrer", "rogner", "cadre"], p: "M6 3V18H21M3 6H14A4 4 0 0 1 18 10V21" },
+  { name: "plus.magnifyingglass", cat: "actions", tags: ["zoom avant", "agrandir", "loupe"], p: `${LENS}M10.5 7V14M7 10.5H14`, po: HANDLE },
+  { name: "minus.magnifyingglass", cat: "actions", tags: ["zoom arrière", "réduire", "loupe"], p: `${LENS}M7 10.5H14`, po: HANDLE },
+  { name: "bold", cat: "texte", tags: ["gras", "texte", "format", "graisse"], p: "M7 4.5H12.5A3.5 3.5 0 0 1 12.5 11.5H7zM7 11.5H13.5A4 4 0 0 1 13.5 19.5H7z" },
+  { name: "italic", cat: "texte", tags: ["italique", "texte", "format", "oblique"], p: "M9.25 4.5H16.75M7.25 19.5H14.75M13.5 4.5L10.5 19.5" },
+  { name: "underline", cat: "texte", tags: ["souligné", "texte", "format"], p: "M4.5 20H19.5", po: out("M6.5 3.5V10A5.5 5.5 0 0 0 12 15.5A5.5 5.5 0 0 0 17.5 10V3.5") },
+  { name: "strikethrough", cat: "texte", tags: ["barré", "texte", "format", "rayer"], p: "M4.5 12H19.5", po: out("M16 5.5H10.75A3.25 3.25 0 0 0 7.5 8.75A3.25 3.25 0 0 0 10.75 12", "start") + out("M13.25 12A3.25 3.25 0 0 1 16.5 15.25A3.25 3.25 0 0 1 13.25 18.5H8", "end") },
+  { name: "pencil", cat: "texte", tags: ["modifier", "éditer", "crayon", "écrire", "renommer"], e: "M4 20L5 15.5 15.5 5 19 8.5 8.5 19z", c: "M13 7.5L16.5 11" },
+  { name: "link", cat: "texte", tags: ["lien", "url", "hyperlien", "attacher"], po: out("M9.46 13.33A4 4 0 0 0 15.66 14L18.49 11.17A4 4 0 0 0 18.49 5.51A4 4 0 0 0 12.83 5.51L11.65 6.69", "start") + out("M14.54 10.67A4 4 0 0 0 8.34 10L5.51 12.83A4 4 0 0 0 5.51 18.49A4 4 0 0 0 11.17 18.49L12.35 17.31", "start") },
+  { name: "text.alignleft", cat: "texte", tags: ["aligner à gauche", "paragraphe", "alignement"], rtl: true, p: "M3.5 6H20.5M3.5 10H14.5M3.5 14H20.5", po: out("M3.5 18H13", "end") },
+  { name: "text.aligncenter", cat: "texte", tags: ["centrer", "paragraphe", "alignement"], p: "M3.5 6H20.5M6.5 10H17.5M3.5 14H20.5", po: out("M6.5 18H16.5", "end") },
+  { name: "text.alignright", cat: "texte", tags: ["aligner à droite", "paragraphe", "alignement"], rtl: true, p: "M3.5 6H20.5M9.5 10H20.5M3.5 14H20.5", po: out("M11 18H20.5", "start") },
+  { name: "text.justify", cat: "texte", tags: ["justifier", "paragraphe", "alignement"], p: "M3.5 6H20.5M3.5 10H20.5M3.5 14H20.5M3.5 18H20.5" },
+  { name: "list.bullet", cat: "texte", tags: ["liste à puces", "puces", "énumération"], rtl: true, p: "M8.5 6H20.5M8.5 12H20.5", po: [6, 12, 18].map((y) => disc(4.75, y, 0.55, 0.5)).join("") + out("M8.5 18H17", "end") },
+  { name: "list.number", cat: "texte", tags: ["liste numérotée", "numéros", "ordonnée"], rtl: true, p: "M10.5 4.5H21M10.5 12H21", po: FIGURES + out("M10.5 19.5H18.5", "end") },
+  { name: "increase.indent", cat: "texte", tags: ["augmenter le retrait", "indenter", "décaler"], rtl: true, p: "M3.5 6H20.5M10.5 10H20.5M10.5 14H20.5M3.5 9.25L6.25 12 3.5 14.75", po: out("M3.5 18H17", "end") },
+  { name: "decrease.indent", cat: "texte", tags: ["diminuer le retrait", "désindenter"], rtl: true, p: "M3.5 6H20.5M10.5 10H20.5M10.5 14H20.5M7 9.25L4.25 12 7 14.75", po: out("M3.5 18H17", "end") },
+  { name: "textformat", cat: "texte", tags: ["police", "style de texte", "Aa", "typographie"], p: "M3.5 18.25V6H7.5A4 4 0 0 1 11.5 10V18.25M3.5 13H11.5M15 10.25A2.75 2.75 0 0 1 20.5 11.5V17.5H17.25A2.13 2.13 0 0 1 17.25 13.25H20.5" },
+  { name: "textformat.size", cat: "texte", tags: ["taille du texte", "corps", "accessibilité", "zoom texte"], p: "M12.5 18.25V6H16.5A4 4 0 0 1 20.5 10V18.25M12.5 13H20.5M3.5 10.25A2.75 2.75 0 0 1 9 11.5V17.5H5.75A2.13 2.13 0 0 1 5.75 13.25H9" },
+  { name: "character", cat: "texte", tags: ["caractère", "lettre", "glyphe", "A"], p: "M6 19.5V4.5H12.5A5.5 5.5 0 0 1 18 10V19.5M6 13.5H18" },
+  { name: "text.quote", cat: "texte", tags: ["citation", "guillemets", "bloc de citation"], p: "M9.5 8A4 4 0 0 0 5.5 12V16H9.5V12H5.5M18.5 8A4 4 0 0 0 14.5 12V16H18.5V12H14.5" },
+  { name: "paragraphsign", cat: "texte", tags: ["pied-de-mouche", "paragraphe", "caractères invisibles"], p: "M18 4H10A3.75 3.75 0 0 0 10 11.5H11", po: out("M11 4V20", "end") + out("M15 4V20", "end") },
   { name: "doc", cat: "fichiers", tags: ["document", "fichier", "page", "vierge"], e: DOC, c: FOLD },
-  { name: "doc.text", cat: "fichiers", tags: ["document", "fichier", "page", "texte", "note"], e: DOC, c: `${FOLD}M8.5 13h7M8.5 16.5h7` },
-  { name: "doc.zipper", cat: "fichiers", tags: ["archive", "zip", "compressé"], e: DOC, c: `${FOLD}M9 11h2M9 13.5h2M9 16h2M9 18.5h2` },
-  { name: "arrow.down.doc", cat: "fichiers", tags: ["télécharger le fichier", "document reçu"], e: DOC, c: `${FOLD}M12 10.5v6.5M9.5 14.5l2.5 2.5 2.5-2.5` },
-  { name: "folder", cat: "fichiers", tags: ["dossier", "fichiers", "répertoire", "classer"], e: FOLDER, c: "M3.5 10.5h17" },
-  { name: "folder.badge.plus", cat: "fichiers", tags: ["nouveau dossier", "ajouter un dossier"], e: FOLDER, c: "M12 11v6M9 14h6" },
-  { name: "clipboard", cat: "fichiers", tags: ["presse-papiers", "coller", "bloc-notes"], e: "M6.5 5.5H9V4.5A1 1 0 0 1 10 3.5h4a1 1 0 0 1 1 1v1h2.5A1.5 1.5 0 0 1 19 7v12a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V7a1.5 1.5 0 0 1 1.5-1.5z", c: "M9 5.5v2h6v-2M8.5 12h7M8.5 15.5h5" },
-  { name: "archivebox", cat: "fichiers", tags: ["archiver", "boîte", "ranger"], e: "M3.5 8.5v-3A1.5 1.5 0 0 1 5 4h14a1.5 1.5 0 0 1 1.5 1.5v3zM4.5 8.5h15V19a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19z", c: "M10 12.5h4" },
-  { name: "tray.and.arrow.down", cat: "fichiers", tags: ["boîte de réception", "recevoir", "inbox"], e: TRAY, p: "M12 3.5v9M8.5 9l3.5 3.5L15.5 9", cut: false },
-  { name: "tray.and.arrow.up", cat: "fichiers", tags: ["boîte d'envoi", "envoyer", "outbox"], e: TRAY, p: "M12 12.5v-9M8.5 7 12 3.5 15.5 7", cut: false },
-  { name: "externaldrive", cat: "fichiers", tags: ["disque externe", "stockage", "volume"], e: "M3.5 10A1.5 1.5 0 0 1 5 8.5h14a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 14z", c: "M16.5 12h1" },
-  { name: "cylinder.split.1x2", cat: "fichiers", tags: ["base de données", "database", "stockage", "table"], e: "M5 6.5c0-1.7 3.1-3 7-3s7 1.3 7 3v11c0 1.7-3.1 3-7 3s-7-1.3-7-3z", c: "M5 6.5c0 1.7 3.1 3 7 3s7-1.3 7-3M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" },
-  { name: "server.rack", cat: "fichiers", tags: ["serveur", "hébergement", "infrastructure", "cloud"], e: `${rr(4, 3, 16, 7, 1.5)}${rr(4, 14, 16, 7, 1.5)}`, c: "M7 6.5h1M7 17.5h1" },
-  { name: "tablecells", cat: "fichiers", tags: ["tableau", "grille", "cellules", "feuille de calcul"], e: rr(3.5, 4.5, 17, 15, 2), c: "M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15M15 4.5v15" },
-  { name: "chart.bar", cat: "fichiers", tags: ["graphique", "barres", "statistiques", "histogramme"], e: `${rr(5, 11, 3, 8, 1)}${rr(10.5, 5, 3, 14, 1)}${rr(16, 13, 3, 6, 1)}` },
-  { name: "chart.pie", cat: "fichiers", tags: ["graphique", "camembert", "répartition", "secteurs"], e: CIRCLE, c: "M12 3v9h9M12 12l6.36 6.36" },
-  { name: "chart.line.uptrend.xyaxis", cat: "fichiers", tags: ["graphique", "courbe", "hausse", "tendance", "croissance"], p: "M4 4v16h16M7 15l4-5 3 3 5-7M15.5 6H19v3.5" },
-  { name: "paperclip", cat: "fichiers", tags: ["pièce jointe", "trombone", "joindre"], p: "M16.5 6.5 9 14a2.12 2.12 0 0 0 3 3l7.5-7.5a4.24 4.24 0 0 0-6-6L6 11a6.36 6.36 0 0 0 9 9l6-6" },
-  { name: "printer", cat: "fichiers", tags: ["imprimer", "imprimante"], e: "M7 17H5a1.5 1.5 0 0 1-1.5-1.5V11A1.5 1.5 0 0 1 5 9.5h14a1.5 1.5 0 0 1 1.5 1.5v4.5A1.5 1.5 0 0 1 19 17h-2", p: "M7 9.5V4h10v5.5M7 14h10v6H7z", cut: false, fade: "p" },
-  { name: "qrcode", cat: "fichiers", tags: ["QR code", "scanner", "code"], e: `${rr(3.5, 3.5, 7, 7, 1.2)}${rr(13.5, 3.5, 7, 7, 1.2)}${rr(3.5, 13.5, 7, 7, 1.2)}`, c: "M6.5 7h1M16.5 7h1M6.5 17h1", p: "M13.75 13.75h3v3M20.25 13.75v.01M13.75 20.25v.01M17 20.25h3.25v-3", cut: false },
-  { name: "barcode", cat: "fichiers", tags: ["code-barres", "scanner", "produit"], p: "M3.5 6v12M7 6v12M9.5 6v12M13 6v12M16.5 6v12M20.5 6v12" },
-  { name: "envelope", cat: "communication", tags: ["mail", "courrier", "e-mail", "message", "enveloppe"], e: "M3.5 6.5A1.5 1.5 0 0 1 5 5h14a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z", c: "M3.5 7.5l8.5 6 8.5-6" },
-  { name: "envelope.open", cat: "communication", tags: ["mail lu", "ouvrir", "courrier"], e: "M3.5 10 12 4l8.5 6v8.5A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5z", c: "M3.5 10.5 12 16l8.5-5.5" },
-  { name: "bubble.left", cat: "communication", tags: ["message", "discussion", "chat", "commentaire", "bulle"], e: "M12 4c5 0 8.5 3 8.5 6.8S17 17.5 12 17.5c-1 0-2-.1-2.8-.4L5 19l1-3.4C4.6 14.3 3.5 12.6 3.5 10.8 3.5 7 7 4 12 4z" },
-  { name: "bubble.left.and.bubble.right", cat: "communication", tags: ["conversation", "discussion", "chat", "messagerie", "discord"], e: "M6.5 5h6a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H8.5L5 16.5v-2.9A3 3 0 0 1 3.5 11V8a3 3 0 0 1 3-3z", p: "M17.5 9.5a3 3 0 0 1 3 3v3a3 3 0 0 1-1.5 2.6v2.4l-3-2.5H12a3 3 0 0 1-2.5-1.5", cut: false, fade: "p" },
+  { name: "doc.text", cat: "fichiers", tags: ["document", "fichier", "page", "texte", "note"], e: DOC, c: FOLD, co: out("M8.5 13H15.5") + out("M8.5 16.5H13", "end") },
+  { name: "doc.zipper", cat: "fichiers", tags: ["archive", "zip", "compressé"], e: DOC, c: `${FOLD}M8.25 10.5H11.25M8.25 13H11.25M8.25 15.5H11.25M8.25 18H11.25` },
+  { name: "arrow.down.doc", cat: "fichiers", tags: ["télécharger le fichier", "document reçu"], e: DOC, c: FOLD, co: out("M12 10.5V17.5", "start") + out("M9 14.5L12 17.5L15 14.5") },
+  { name: "folder", cat: "fichiers", tags: ["dossier", "fichiers", "répertoire", "classer"], e: FOLDER, c: "M3.5 12H20.5" },
+  { name: "folder.badge.plus", cat: "fichiers", tags: ["nouveau dossier", "ajouter un dossier"], e: FOLDER, c: "M12 10.5V17M8.75 13.75H15.25" },
+  { name: "clipboard", cat: "fichiers", tags: ["presse-papiers", "coller", "bloc-notes"], e: "M5 20.5V5.5H9V3.5H15V5.5A4 4 0 0 1 19 9.5V20.5z", c: "M9 5.5V7.5H15V5.5M8.5 12H15.5", co: out("M8.5 16H13", "end") },
+  { name: "archivebox", cat: "fichiers", tags: ["archiver", "boîte", "ranger"], e: `${surface(3.5, 4, 20.5, 8.5)}M4.5 8.5H19.5V20H4.5z`, c: "M3.5 8.5H20.5M10 12.5H14" },
+  { name: "tray.and.arrow.down", cat: "fichiers", tags: ["boîte de réception", "recevoir", "inbox"], e: TRAY, po: out("M12 3.5V12.5", "start") + out("M8 8.5L12 12.5L16 8.5"), cut: false },
+  { name: "tray.and.arrow.up", cat: "fichiers", tags: ["boîte d'envoi", "envoyer", "outbox"], e: TRAY, po: out("M12 12.5V3.5", "start") + out("M8 7.5L12 3.5L16 7.5"), cut: false },
+  { name: "externaldrive", cat: "fichiers", tags: ["disque externe", "stockage", "volume"], e: surface(3.5, 8.5, 20.5, 15.5), c: "M15 12H17.25" },
+  { name: "cylinder.split.1x2", cat: "fichiers", tags: ["base de données", "database", "stockage", "table"], e: "M5 6.5A9.67 9.67 0 0 1 19 6.5V17.5A9.67 9.67 0 0 1 5 17.5z", c: "M5 6.5A9.67 9.67 0 0 0 19 6.5M5 12A9.67 9.67 0 0 0 19 12" },
+  { name: "server.rack", cat: "fichiers", tags: ["serveur", "hébergement", "infrastructure", "cloud"], e: surface(4, 3, 20, 10) + surface(4, 14, 20, 21), c: "M7 6.5H9.5M7 17.5H9.5" },
+  { name: "tablecells", cat: "fichiers", tags: ["tableau", "grille", "cellules", "feuille de calcul"], e: surface(3.5, 4.5, 20.5, 19.5), c: "M3.5 9.5H20.5M3.5 14.5H20.5M9 4.5V19.5M15 4.5V19.5" },
+  { name: "chart.bar", cat: "fichiers", tags: ["graphique", "barres", "statistiques", "histogramme"], e: "M4.5 19.5V11H7.5V19.5zM10.5 19.5V4.5H13.5V19.5zM16.5 19.5V13.5H19.5V19.5z" },
+  { name: "chart.pie", cat: "fichiers", tags: ["graphique", "camembert", "répartition", "secteurs"], e: CIRCLE, c: "M12 3V12L18.36 18.36M12 12H21" },
+  { name: "chart.line.uptrend.xyaxis", cat: "fichiers", tags: ["graphique", "courbe", "hausse", "tendance", "croissance"], p: "M7.5 15.5L11 10.5 14 13.5 19 6.5M14.75 6.5H19V10.75", po: out("M4 4V20H20", "start") },
+  { name: "paperclip", cat: "fichiers", tags: ["pièce jointe", "trombone", "joindre"], p: "M16.5 6.5L9 14A2.12 2.12 0 0 0 12 17L19.5 9.5A4.24 4.24 0 0 0 13.5 3.5L6 11A6.36 6.36 0 0 0 15 20L21 14" },
+  { name: "printer", cat: "fichiers", tags: ["imprimer", "imprimante"], e: "M7 17H3.5V9.5H18A2.5 2.5 0 0 1 20.5 12V17H17", p: "M7 9.5V4H15A2 2 0 0 1 17 6V9.5M7 14H17V20.5H7z", h: "M7 14H17V18H7z", cut: false, fade: "p" },
+  { name: "qrcode", cat: "fichiers", tags: ["QR code", "scanner", "code"], e: surface(3.5, 3.5, 10.5, 10.5) + surface(13.5, 3.5, 20.5, 10.5) + surface(3.5, 13.5, 10.5, 20.5), co: block(7, 7, 0.1, 0.5) + block(17, 7, 0.1, 0.5) + block(7, 17, 0.1, 0.5), p: "M12.75 13.5H17V17M17 20.5H20.5V17", po: block(20.5, 13.5, 0, 0.5) + block(13.5, 20.5, 0, 0.5), cut: false },
+  { name: "barcode", cat: "fichiers", tags: ["code-barres", "scanner", "produit"], p: "M3.5 5.5V18.5M7 5.5V18.5M9.5 5.5V18.5M13 5.5V18.5M16.5 5.5V18.5M20.5 5.5V18.5" },
+  { name: "envelope", cat: "communication", tags: ["mail", "courrier", "e-mail", "message", "enveloppe"], e: surface(3.5, 5, 20.5, 19), c: "M3.5 5L12 13.5 19.04 6.46" },
+  { name: "envelope.open", cat: "communication", tags: ["mail lu", "ouvrir", "courrier"], e: "M3.5 20V10L12 4 20.5 10V20z", c: "M3.5 10L12 16 20.5 10" },
+  { name: "bubble.left", cat: "communication", tags: ["message", "discussion", "chat", "commentaire", "bulle"], e: "M3.5 19.5V4.5H15.5A5 5 0 0 1 20.5 9.5V16H8.97z" },
+  { name: "bubble.left.and.bubble.right", cat: "communication", tags: ["conversation", "discussion", "chat", "messagerie", "discord"], e: "M3.5 15.38V3.5H12A3.5 3.5 0 0 1 15.5 7V12.5H8z", p: "M17.75 8.5H18A2.5 2.5 0 0 1 20.5 11V20.38L16 17.5H9.5V15", cut: false, fade: "p" },
   { name: "phone", cat: "communication", tags: ["téléphone", "appeler", "appel"], p: PHONE, pf: "=" },
   { name: "video", cat: "communication", tags: ["visio", "caméra", "appel vidéo", "enregistrer"], e: VIDEO },
-  { name: "at", cat: "communication", tags: ["arobase", "mention", "adresse e-mail"], p: "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM16 8v5.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1" },
-  { name: "number", cat: "communication", tags: ["dièse", "hashtag", "canal", "numéro", "slack"], p: "M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16" },
+  { name: "at", cat: "communication", tags: ["arobase", "mention", "adresse e-mail"], p: `${circle(12, 12, 4)}M16 8V13.5A2.5 2.5 0 0 0 21 13.5V12A9 9 0 1 0 17.5 19.1` },
+  { name: "number", cat: "communication", tags: ["dièse", "hashtag", "canal", "numéro", "slack"], p: "M9.5 4L7.5 20M16.5 4L14.5 20M4.5 9H20.5M3.5 15H19.5" },
   { name: "bell", cat: "communication", tags: ["notifications", "alerte", "cloche", "rappel"], e: BELL },
-  { name: "bell.badge", cat: "communication", tags: ["nouvelle notification", "non lu", "pastille"], e: BELL, f: circle(19, 4.5, 1.75) },
-  { name: "bell.slash", cat: "communication", tags: ["notifications coupées", "silencieux", "ne pas déranger"], e: BELL, p: "M4 4l16 16", keep: true },
-  { name: "megaphone", cat: "communication", tags: ["annonce", "promotion", "haut-parleur", "campagne"], e: "M4 10v4a1.5 1.5 0 0 0 1.5 1.5H8l9 4.5V4L8 8.5H5.5A1.5 1.5 0 0 0 4 10z", p: "M8 15.5v3.25a1.75 1.75 0 0 0 3.5 0v-1.5M19.5 9a4.5 4.5 0 0 1 0 6", cut: false, fade: "p" },
-  { name: "antenna.radiowaves.left.and.right", cat: "communication", tags: ["diffusion", "réseau cellulaire", "antenne", "signal", "live"], p: "M12 12v7.5M6.5 5a7.8 7.8 0 0 0 0 11M17.5 5a7.8 7.8 0 0 1 0 11M9 7.5a4.3 4.3 0 0 0 0 6M15 7.5a4.3 4.3 0 0 1 0 6", f: circle(12, 10.5, 1.6) },
-  { name: "headset", cat: "communication", tags: ["casque micro", "vocal", "discord", "twitch", "gaming", "support", "chat vocal"], e: `${rr(4, 11, 4, 7, 1.5)}${rr(16, 11, 4, 7, 1.5)}`, p: "M4 13v-2a8 8 0 0 1 16 0v2M18 18v1.5a2 2 0 0 1-2 2h-3.5", cut: false, fade: "p" },
-  { name: "headphones", cat: "communication", tags: ["casque", "écouter", "support", "audio"], e: `${rr(4, 13, 4, 7, 1.5)}${rr(16, 13, 4, 7, 1.5)}`, p: "M4 15v-3a8 8 0 0 1 16 0v3", cut: false, fade: "p" },
-  { name: "face.smiling", cat: "gestes", tags: ["sourire", "content", "emoji", "réaction", "heureux"], e: CIRCLE, c: `${EYES}M8.25 14a4 4 0 0 0 7.5 0` },
-  { name: "face.neutral", cat: "gestes", tags: ["neutre", "bof", "emoji", "réaction"], e: CIRCLE, c: `${EYES}M9 14.5h6` },
-  { name: "face.frowning", cat: "gestes", tags: ["triste", "mécontent", "emoji", "réaction"], e: CIRCLE, c: `${EYES}M8.25 16a4 4 0 0 1 7.5 0` },
-  { name: "hand.thumbsup", cat: "gestes", tags: ["pouce levé", "j'aime", "approuver", "like", "bravo", "facebook"], p: "M3 12A1.5 1.5 0 0 1 4.5 10.5H7V20H4.5A1.5 1.5 0 0 1 3 18.5zM7 10.5 10.3 4.3A1.9 1.9 0 0 1 13.9 5.2L13.3 9.5h5.2a2 2 0 0 1 2 2.3l-1.2 6.5A2 2 0 0 1 17.3 20H7z", pf: "=" },
-  { name: "hand.thumbsdown", cat: "gestes", tags: ["pouce baissé", "je n'aime pas", "désapprouver", "dislike"], p: "M3 12a1.5 1.5 0 0 0 1.5 1.5H7V4H4.5A1.5 1.5 0 0 0 3 5.5zM7 13.5l3.3 6.2a1.9 1.9 0 0 0 3.6-.9l-.6-4.3h5.2a2 2 0 0 0 2-2.3l-1.2-6.5A2 2 0 0 0 17.3 4H7z", pf: "=" },
-  { name: "hand.raised", cat: "gestes", tags: ["main levée", "stop", "bonjour", "attendre", "question"], p: "M8 15V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v6M17 12V8.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.7-2.3l-3-3.8a1.6 1.6 0 0 1 2.5-2L8 15" },
-  { name: "hand.point.up", cat: "gestes", tags: ["pointer", "index", "curseur", "toucher", "cliquer"], p: "M9 14.5V5a1.5 1.5 0 0 1 3 0v6h5.5a2.5 2.5 0 0 1 2.5 2.5V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.7-2.3l-2.9-3.7a1.5 1.5 0 0 1 2.4-1.9z", pf: "=" },
-  { name: "hand.wave", cat: "gestes", tags: ["saluer", "coucou", "bonjour", "au revoir", "main"], p: "M9 14.8V6a1.5 1.5 0 0 1 3 0v5M12 11V4.5a1.5 1.5 0 0 1 3 0V11M15 11V6a1.5 1.5 0 0 1 3 0v6M18 12V8.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.7-2.3l-2.9-3.7a1.5 1.5 0 0 1 2.4-1.9L9 14.8M5.75 5a6 6 0 0 0-1.5 3.5M3.25 2.5A9 9 0 0 0 1.75 7" },
-  { name: "person", cat: "personnes", tags: ["utilisateur", "profil", "compte", "contact", "personne"], e: PERSON },
-  { name: "person.2", cat: "personnes", tags: ["groupe", "équipe", "contacts", "partagé"], e: `${circle(9, 8, 3.5)}M2.5 19.5a6.5 6.5 0 0 1 13 0z`, p: "M15.5 4.6a3.5 3.5 0 0 1 0 6.8M17.5 13.5a6 6 0 0 1 4 6", keep: true, fade: "p" },
-  { name: "person.badge.plus", cat: "personnes", tags: ["ajouter un contact", "inviter", "nouvel utilisateur"], e: PERSON_SIDE, p: "M19.5 11v5M17 13.5h5", cut: false },
-  { name: "person.crop.circle", cat: "personnes", tags: ["profil", "compte", "utilisateur", "avatar", "personne"], e: CIRCLE, p: `${circle(12, 9.5, 3)}M5.97 18.68a6.4 6.4 0 0 1 12.06 0` },
-  { name: "person.crop.square", cat: "personnes", tags: ["portrait", "photo d'identité", "avatar carré"], e: SQ, p: `${circle(12, 10, 3)}M6.2 20.5a6.3 6.3 0 0 1 11.6 0` },
-  { name: "person.wave.2", cat: "personnes", tags: ["présentation", "bienvenue", "saluer", "onboarding"], e: `${circle(10.5, 7.5, 4)}M3 20.5a7.5 7.5 0 0 1 15 0z`, p: "M17 8a4 4 0 0 1 0 5.5M19.3 5.5a7.5 7.5 0 0 1 0 10.5", keep: true, fade: "p" },
-  { name: "creditcard", cat: "commerce", tags: ["carte bancaire", "paiement", "carte de crédit", "payer"], e: rr(2.5, 5, 19, 14, 2.5), c: "M2.5 9.5h19M6 15h4" },
-  { name: "banknote", cat: "commerce", tags: ["billet", "argent", "espèces", "cash"], e: rr(2.5, 6, 19, 12, 2), c: `${circle(12, 12, 3)}M6 12h1M17 12h1` },
-  { name: "cart", cat: "commerce", tags: ["panier", "acheter", "boutique", "commande"], p: "M3.5 4.5h2l2.4 10.5h10.6l2-7.5H6.19", f: `${circle(9.5, 19.5, 1.4)}${circle(17, 19.5, 1.4)}` },
-  { name: "bag", cat: "commerce", tags: ["sac", "achats", "boutique", "shopping"], e: "M6 8.5h12l1 11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5z", p: "M9 10.5V7a3 3 0 0 1 6 0v3.5", cut: false, fade: "p" },
-  { name: "tag", cat: "commerce", tags: ["étiquette", "label", "catégorie", "prix"], e: "M3.5 5A1.5 1.5 0 0 1 5 3.5h6.4a1.5 1.5 0 0 1 1.06.44l8.1 8.1a1.5 1.5 0 0 1 0 2.12l-6.4 6.4a1.5 1.5 0 0 1-2.12 0l-8.1-8.1A1.5 1.5 0 0 1 3.5 11.4z", c: "M8 8h.01" },
-  { name: "percent", cat: "commerce", tags: ["pourcentage", "remise", "promotion", "taux"], e: `${circle(7.5, 7.5, 2.5)}${circle(16.5, 16.5, 2.5)}`, p: "M18 6 6 18", cut: false },
-  { name: "gift", cat: "commerce", tags: ["cadeau", "offrir", "récompense", "bonus"], e: "M3.5 11h17v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z", p: "M3 7.5h18V11H3zM12 7.5V11M12 7.5C10.5 4.3 6.9 3.8 6.9 5.9s3.6 1.6 5.1 1.6S17.1 8 17.1 5.9s-3.6-1.6-5.1 1.6", cut: false, fade: "e", c: "M12 11v9.5" },
-  { name: "receipt", cat: "commerce", tags: ["reçu", "ticket", "facture", "note"], e: "M5.5 3.5h13V20.5l-2.17-1.5-2.16 1.5L12 19l-2.17 1.5-2.16-1.5L5.5 20.5z", c: "M9 8.5h6M9 12h6M9 15.5h3" },
-  { name: "wallet.pass", cat: "commerce", tags: ["portefeuille", "carte", "pass", "billets"], e: FRAME, c: "M3.5 10h17M15 14h2.5" },
-  { name: "storefront", cat: "commerce", tags: ["boutique", "magasin", "commerce", "vitrine"], e: "M4 9.87v9.13a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-9.13", p: "M3 6.5 5 3.5h14l2 3M3 6.5v1.5a2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0V6.5", c: "M10 20.5v-6h4v6", cut: false, fade: "e" },
-  { name: "dollarsign.circle", cat: "commerce", tags: ["dollar", "prix", "monnaie", "coût"], e: CIRCLE, p: "M12 6v12M14.7 9.25A2.25 2.25 0 0 0 12.45 7.5h-.9a2.25 2.25 0 0 0 0 4.5h.9a2.25 2.25 0 0 1 0 4.5h-.9A2.25 2.25 0 0 1 9.3 14.75" },
-  { name: "eurosign.circle", cat: "commerce", tags: ["euro", "prix", "monnaie", "coût"], e: CIRCLE, p: "M15.5 8.7a4.6 4.6 0 1 0 0 6.6M6.5 10.75h7M6.5 13.25h7" },
-  { name: "bitcoinsign.circle", cat: "commerce", tags: ["bitcoin", "crypto", "cryptomonnaie", "BTC"], e: CIRCLE, p: "M9.5 7.5v8.5M9.5 7.5h3.5a2 2 0 0 1 0 4H9.5M9.5 11.5h4a2.25 2.25 0 0 1 0 4.5H9.5M11 6v1.5M13 6v1.5M11 16V18M13 16V18" },
-  { name: "chart.candlestick", cat: "commerce", tags: ["bourse", "trading", "chandeliers", "cours", "marché"], e: `${rr(5, 8, 3, 6, 0.5)}${rr(10.5, 5, 3, 7, 0.5)}${rr(16, 10, 3, 7, 0.5)}`, p: "M6.5 5v3M6.5 14v4M12 3v2M12 12v3M17.5 7v3M17.5 17v3", cut: false },
-  { name: "chart.line.downtrend.xyaxis", cat: "commerce", tags: ["baisse", "perte", "tendance", "cours"], p: "M4 4v16h16M7 8l4 5 3-3 5 7M15.5 17H19v-3.5" },
-  { name: "iphone", cat: "appareils", tags: ["téléphone", "smartphone", "mobile", "appareil"], e: rr(6, 2.5, 12, 19, 2.5), c: "M10 5.5h4" },
-  { name: "ipad", cat: "appareils", tags: ["tablette", "appareil"], e: rr(3.5, 3, 17, 18, 2.5), c: "M11 18h2" },
-  { name: "laptopcomputer", cat: "appareils", tags: ["ordinateur portable", "mac", "notebook"], e: rr(4, 5, 16, 11, 1.5), p: "M2 19h20", cut: false },
-  { name: "desktopcomputer", cat: "appareils", tags: ["ordinateur", "écran", "bureau", "moniteur"], e: rr(3, 4, 18, 12, 2), p: "M12 16v4M8 20h8", cut: false },
-  { name: "watch", cat: "appareils", tags: ["montre", "montre connectée", "poignet"], e: rr(7, 6, 10, 12, 3), p: "M9 6.17V3h6v3.17M9 17.83V21h6v-3.17", cut: false },
-  { name: "keyboard", cat: "appareils", tags: ["clavier", "saisie", "touches"], e: rr(2.5, 6.5, 19, 11, 2), c: "M6 9.5h1M9.5 9.5h1M13 9.5h1M16.5 9.5h1M6 12.5h1M9.5 12.5h1M13 12.5h1M16.5 12.5h1M8 15.5h8" },
-  { name: "computermouse", cat: "appareils", tags: ["souris", "pointeur", "clic"], e: "M7 9a5 5 0 0 1 10 0v6a5 5 0 0 1-10 0z", c: "M12 4v4.5" },
-  { name: "battery.100", cat: "appareils", tags: ["batterie pleine", "énergie", "charge"], e: BATT, p: BATT_T, f: rr(4.5, 9.5, 13, 5, 1), cut: false },
-  { name: "battery.50", cat: "appareils", tags: ["batterie moitié", "énergie"], e: BATT, p: BATT_T, f: rr(4.5, 9.5, 6.5, 5, 1), cut: false },
-  { name: "battery.25", cat: "appareils", tags: ["batterie faible", "énergie", "alerte"], e: BATT, p: BATT_T, f: rr(4.5, 9.5, 3.5, 5, 1), cut: false },
-  { name: "battery.100.bolt", cat: "appareils", tags: ["en charge", "batterie", "éclair", "secteur"], e: BATT, p: BATT_T, f: rr(4.5, 9.5, 13, 5, 1), h: "M12.5 8.25 8.25 12.75h2.5l-1.25 3 4.25-4.5h-2.5z", cut: false },
-  { name: "bolt", cat: "appareils", tags: ["éclair", "énergie", "flash", "rapide", "charge"], p: "M13.5 2.5 5.5 13.5H11L10 21.5l8.5-11.5H13z", pf: "=" },
-  { name: "power", cat: "appareils", tags: ["marche/arrêt", "allumer", "éteindre", "alimentation"], p: "M12 3.5V12M7.05 7.05a7 7 0 1 0 9.9 0" },
-  { name: "wifi", cat: "appareils", tags: ["réseau", "connexion", "sans fil", "signal"], p: WIFI },
-  { name: "wifi.slash", cat: "appareils", tags: ["hors ligne", "pas de réseau", "déconnecté"], p: `${WAVES}M8.5 16a5 5 0 0 1 3.25-1.42M12 19.5v.01M4 4l16 16` },
-  { name: "bluetooth", cat: "appareils", tags: ["sans fil", "appairage", "casque", "connexion"], p: "M7 7.5l10 8.5-5 4V4l5 4-10 8.5" },
-  { name: "cellularbars", cat: "appareils", tags: ["réseau mobile", "signal", "barres", "réception"], e: `${rr(3, 15, 3, 5, 0.75)}${rr(8, 12, 3, 8, 0.75)}${rr(13, 8.5, 3, 11.5, 0.75)}${rr(18, 4.5, 3, 15.5, 0.75)}` },
-  { name: "edge", cat: "appareils", tags: ["réseau", "EDGE", "2G", "données mobiles"], p: txt("E", 8, 6, 2) },
-  { name: "2g", cat: "appareils", tags: ["réseau", "2G", "données mobiles", "GPRS"], p: txt("2G", 4.5, 7.2, 1.6) },
-  { name: "3g", cat: "appareils", tags: ["réseau", "3G", "données mobiles", "UMTS"], p: txt("3G", 4.5, 7.2, 1.6) },
-  { name: "4g", cat: "appareils", tags: ["réseau", "4G", "données mobiles"], p: txt("4G", 4.5, 7.2, 1.6) },
-  { name: "5g", cat: "appareils", tags: ["réseau", "5G", "données mobiles"], p: txt("5G", 4.5, 7.2, 1.6) },
-  { name: "lte", cat: "appareils", tags: ["réseau", "LTE", "4G", "données mobiles"], p: txt("LTE", 2.75, 8.7, 1.1, 2.4) },
-  { name: "cpu", cat: "appareils", tags: ["processeur", "puce", "calcul", "performances"], e: rr(6, 6, 12, 12, 2), c: rr(9.5, 9.5, 5, 5, 1), p: "M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3", cut: false },
-  { name: "memorychip", cat: "appareils", tags: ["mémoire", "RAM", "composant"], e: rr(4, 6, 16, 10, 1.5), c: "M8 9v4M12 9v4M16 9v4", p: "M6.5 16v3M10 16v3M14 16v3M17.5 16v3", cut: false },
-  { name: "sdcard", cat: "appareils", tags: ["carte SD", "stockage", "mémoire"], e: "M7 3.5h8l3 3V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V4.5a1 1 0 0 1 1-1z", c: "M9 7v2.5M12 7v2.5M15 7v2.5" },
-  { name: "airplane", cat: "appareils", tags: ["mode avion", "voyage", "vol"], p: "M12 3c.8 0 1.5.7 1.5 1.5V9l7.5 4.5v2l-7.5-2.5v4l2 1.5V20l-3.5-1-3.5 1v-1.5l2-1.5v-4L3 15.5v-2L10.5 9V4.5C10.5 3.7 11.2 3 12 3z", pf: "=" },
-  { name: "tv", cat: "appareils", tags: ["télévision", "écran", "diffuser"], e: rr(3, 5, 18, 12, 2), p: "M8 20.5h8", cut: false },
-  { name: "map", cat: "cartes", tags: ["carte", "plan", "itinéraire"], e: "M3.5 6.5 9 4l6 2.5 5.5-2.5v13.5L15 20l-6-2.5-5.5 2.5z", c: "M9 4v13.5M15 6.5V20" },
-  { name: "mappin", cat: "cartes", tags: ["épingle", "lieu", "position", "adresse"], e: "M12 21.5s-6.5-6.5-6.5-11.5a6.5 6.5 0 0 1 13 0c0 5-6.5 11.5-6.5 11.5z", c: circle(12, 10, 2.5) },
-  { name: "mappin.and.ellipse", cat: "cartes", tags: ["lieu", "position actuelle", "destination"], e: "M12 17s-5-5-5-9a5 5 0 0 1 10 0c0 4-5 9-5 9z", c: circle(12, 8, 2), p: "M6.5 17.5C5 18.1 4 18.9 4 19.75c0 1.5 3.6 2.5 8 2.5s8-1 8-2.5c0-.85-1-1.65-2.5-2.25", cut: false, fade: "p" },
-  { name: "location", cat: "cartes", tags: ["localisation", "position", "GPS", "boussole"], p: "M20 4 4 10.5l8 1.5 1.5 8z", pf: "=" },
-  { name: "location.north", cat: "cartes", tags: ["nord", "aiguille", "direction", "cap"], p: "M12 4l5 16-5-3-5 3z", pf: "=" },
-  { name: "compass", cat: "cartes", tags: ["boussole", "explorer", "navigateur", "direction", "safari"], e: CIRCLE, c: "M15.5 8.5 13.5 13.5 8.5 15.5l2-5z" },
-  { name: "globe", cat: "cartes", tags: ["monde", "langue", "international", "web", "planète", "chrome", "navigateur"], e: CIRCLE, c: "M3 12h18M12 3c-2.5 2.5-3.75 5.5-3.75 9s1.25 6.5 3.75 9c2.5-2.5 3.75-5.5 3.75-9S14.5 5.5 12 3" },
-  { name: "signpost.right", cat: "cartes", tags: ["panneau", "direction", "guide", "orientation"], rtl: true, e: "M5.5 6h10.5l3.5 3.5-3.5 3.5H5.5z", p: "M10.5 3v3M10.5 13v8M7.5 21h6", cut: false },
-  { name: "car", cat: "cartes", tags: ["voiture", "trajet", "transport", "route"], e: "M4 10.5 5.6 6.4A2 2 0 0 1 7.5 5h9a2 2 0 0 1 1.9 1.4L20 10.5v5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 15.5z", c: "M4 10.5h16M7.5 13.5h1.5M15 13.5h1.5", p: "M6.5 17v2.5M17.5 17v2.5", cut: false },
-  { name: "bus", cat: "cartes", tags: ["bus", "transport en commun", "trajet"], e: rr(4, 3.5, 16, 15, 2.5), c: "M4 9h16M4 14h16M8 16.5h1M15 16.5h1", p: "M7 18.5v2M17 18.5v2", cut: false },
-  { name: "flag", cat: "cartes", tags: ["drapeau", "signaler", "marquer", "jalon"], e: "M5 4.5c2-1.5 5-1.5 7 0s5 1.5 7 0V14c-2 1.5-5 1.5-7 0s-5-1.5-7 0z", p: "M5 21V4.5", cut: false },
-  { name: "building.2", cat: "cartes", tags: ["bâtiment", "bureau", "entreprise", "ville", "immeuble"], e: "M3.5 9.5h8v11h-8zM11.5 3.5h9v17h-9z", c: "M6.5 13h2M6.5 16.5h2M15 7.5h2M15 11h2M15 14.5h2" },
-  { name: "clock", cat: "temps", tags: ["heure", "récents", "historique", "horloge", "durée"], e: CIRCLE, c: "M12 7v5.2l3.3 2" },
-  { name: "alarm", cat: "temps", tags: ["réveil", "alarme", "rappel", "sonnerie"], e: circle(12, 13, 7.5), c: "M12 9v4l2.5 1.5", p: "M5 5.5 7.5 3M19 5.5 16.5 3", cut: false },
-  { name: "timer", cat: "temps", tags: ["minuteur", "compte à rebours", "chrono"], e: circle(12, 13.5, 7.5), c: "M12 9v4.5", p: "M10 3h4M12 3v3", cut: false },
-  { name: "hourglass", cat: "temps", tags: ["sablier", "attente", "chargement", "délai"], e: "M8 3.5h8V7a4 4 0 0 1-1.6 3.2L12 12l-2.4-1.8A4 4 0 0 1 8 7zM8 20.5h8V17a4 4 0 0 0-1.6-3.2L12 12l-2.4 1.8A4 4 0 0 0 8 17z", p: "M6.5 3.5h11M6.5 20.5h11", cut: false },
-  { name: "calendar", cat: "temps", tags: ["date", "agenda", "calendrier", "événement", "planning"], e: CAL, p: "M8 3v3M16 3v3", c: "M3.5 9.5h17", cut: false },
-  { name: "calendar.badge.plus", cat: "temps", tags: ["nouvel événement", "ajouter au calendrier", "planifier"], e: CAL, p: "M8 3v3M16 3v3", c: "M3.5 9.5h17M12 12.5v5M9.5 15h5", cut: false },
-  { name: "calendar.badge.clock", cat: "temps", tags: ["échéance", "rendez-vous", "horaire", "deadline"], e: circle(17, 17, 4.5), p: "M20.5 9.5V7A2.5 2.5 0 0 0 18 4.5H6A2.5 2.5 0 0 0 3.5 7v11A2.5 2.5 0 0 0 6 20.5h5M3.5 9.5h17M8 3v3M16 3v3", c: "M17 14.75V17l1.5 1", pf: `${rr(7.25, 2.25, 1.5, 4, 0.75)}${rr(15.25, 2.25, 1.5, 4, 0.75)}M3.5 8.75V7A2.5 2.5 0 0 1 6 4.5h12A2.5 2.5 0 0 1 20.5 7v1.75zM3.5 10.25h17V18a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18z`, fade: "p" },
-  { name: "terminal", cat: "dev", tags: ["terminal", "console", "ligne de commande", "shell"], e: rr(2.5, 4, 19, 16, 2.5), c: "M6.5 9l3 3-3 3M12 15h5" },
-  { name: "chevron.left.forwardslash.chevron.right", cat: "dev", tags: ["code", "développeur", "source", "balise", "html"], p: "M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16" },
-  { name: "curlybraces", cat: "dev", tags: ["accolades", "JSON", "objet", "code"], p: "M8.5 4H8a2 2 0 0 0-2 2v3.5a2 2 0 0 1-2 2 2 2 0 0 1 2 2V18a2 2 0 0 0 2 2h.5M15.5 4h.5a2 2 0 0 1 2 2v3.5a2 2 0 0 0 2 2 2 2 0 0 0-2 2V18a2 2 0 0 1-2 2h-.5" },
-  { name: "arrow.triangle.branch", cat: "dev", tags: ["git", "branche", "fork", "version"], e: `${circle(6, 4.5, 2.5)}${circle(6, 19.5, 2.5)}${circle(18, 8, 2.5)}`, p: "M6 7v10M18 10.5a6 6 0 0 1-6 6H6", cut: false },
-  { name: "arrow.triangle.merge", cat: "dev", tags: ["git", "fusionner", "merge", "version"], e: `${circle(6, 4.5, 2.5)}${circle(18, 4.5, 2.5)}${circle(12, 19.5, 2.5)}`, p: "M6 7v2.5a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V7M12 13.5V17", cut: false },
-  { name: "arrow.triangle.pull", cat: "dev", tags: ["git", "pull request", "demande de fusion", "revue"], e: `${circle(6, 4.5, 2.5)}${circle(6, 19.5, 2.5)}${circle(18, 19.5, 2.5)}`, p: "M6 7v10M13 4.5h2.5A2.5 2.5 0 0 1 18 7v10M13 4.5 15 2.5M13 4.5 15 6.5", cut: false },
-  { name: "point.3.connected.trianglepath.dotted", cat: "dev", tags: ["graphe", "nœuds", "réseau", "commits", "relations"], e: `${circle(12, 5, 2.5)}${circle(5, 18.5, 2.5)}${circle(19, 18.5, 2.5)}`, p: "M10.8 7.2 6.3 16.3M13.2 7.2l4.5 9.1M7.5 18.5h9", cut: false },
-  { name: "ladybug", cat: "dev", tags: ["bug", "bogue", "insecte", "erreur", "débogage"], e: "M12 8c3.5 0 6 2.7 6 6.5S15.5 21 12 21s-6-2.7-6-6.5S8.5 8 12 8z", c: "M12 8v13M9.25 12.5h.01M14.75 12.5h.01M9.5 16.5h.01M14.5 16.5h.01", p: "M9 4l1.35 4.25M15 4l-1.35 4.25M6.25 12.5H3M17.75 12.5h3.25M6.42 17.05l-2.42 1.45M17.58 17.05l2.42 1.45", cut: false },
-  { name: "hammer", cat: "dev", tags: ["build", "construire", "outil", "marteau", "compiler"], e: "M9.5 6l3-3 8 8-3 3z", p: "M3.5 18.5 10 12M3.5 18.5 5.5 20.5 12 14", cut: false },
-  { name: "wrench", cat: "dev", tags: ["outil", "réparer", "réglage", "maintenance", "clé"], p: "M17 4a5.5 5.5 0 0 0-7.18 7.18L3.75 17.25a2.12 2.12 0 0 0 3 3l6.07-6.07A5.5 5.5 0 0 0 20 7l-3.75 3.75-3-3z", pf: "=" },
-  { name: "puzzlepiece", cat: "dev", tags: ["extension", "module", "plugin", "intégration"], p: "M10 5.5a2 2 0 1 1 4 0h2.5A1.5 1.5 0 0 1 18 7v2.5a2 2 0 1 1 0 4V16a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H7.5A1.5 1.5 0 0 1 6 16v-2.5a2 2 0 1 1 0-4V7a1.5 1.5 0 0 1 1.5-1.5z", pf: "=" },
-  { name: "cube", cat: "dev", tags: ["3D", "objet", "paquet", "volume", "package"], e: "M12 3 20 7.5v9L12 21l-8-4.5v-9z", c: "M4 7.5l8 4.5 8-4.5M12 12v9" },
-  { name: "shippingbox", cat: "dev", tags: ["colis", "livraison", "paquet", "dépendance", "npm"], e: "M12 3 20 7.5v9L12 21l-8-4.5v-9z", c: "M4 7.5l8 4.5 8-4.5M12 12v9M8 5.25l8 4.5" },
-  { name: "command", cat: "dev", tags: ["commande", "raccourci", "cmd", "touche"], p: "M9 9V6.5a2.5 2.5 0 1 0-2.5 2.5H9zM15 9h2.5A2.5 2.5 0 1 0 15 6.5V9zM9 15v2.5A2.5 2.5 0 1 1 6.5 15H9zM15 15v2.5a2.5 2.5 0 1 0 2.5-2.5H15zM9 9h6v6H9z" },
-  { name: "option", cat: "dev", tags: ["option", "alt", "touche", "raccourci"], p: "M3.5 6.5h5l7 11h5M14.5 6.5h6" },
-  { name: "control", cat: "dev", tags: ["contrôle", "ctrl", "touche", "raccourci"], p: "M6 14.5 12 8.5l6 6" },
-  { name: "shift", cat: "dev", tags: ["majuscule", "shift", "touche"], p: "M12 4 4 12.5h4.5V20h7v-7.5H20z", pf: "=" },
-  { name: "delete.left", cat: "dev", tags: ["retour arrière", "backspace", "effacer", "supprimer"], rtl: true, e: "M8.5 5h11A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-11l-6-7z", c: "M11.5 9.5l5 5M16.5 9.5l-5 5" },
-  { name: "return", cat: "dev", tags: ["entrée", "retour", "valider", "touche"], rtl: true, p: "M20 6v5.5a2.5 2.5 0 0 1-2.5 2.5H4M8 10l-4 4 4 4" },
-  { name: "macwindow", cat: "dev", tags: ["fenêtre", "application", "bureau", "interface"], e: rr(3, 4, 18, 16, 2.5), c: "M3 8.5h18M6.5 6.25h.5M9.5 6.25h.5" },
-  { name: "cat", cat: "dev", tags: ["chat", "github", "mascotte", "open source", "dépôt", "animal"], e: "M5 4.5 8.5 8h7L19 4.5v8.5a7 7 0 0 1-14 0z", c: "M9.5 12h.01M14.5 12h.01M11 15.5 12 14.5l1 1", p: "M2.5 14.5h2.66M18.84 14.5h2.66", cut: false },
-  { name: "function", cat: "dev", tags: ["fonction", "formule", "ƒ", "expression"], p: "M15.5 4.5h-1a2 2 0 0 0-2 1.8L11.2 18a2 2 0 0 1-2 1.8H8.5M8.5 10.5h7" },
-  { name: "lock", cat: "securite", tags: ["verrouillé", "sécurité", "cadenas", "privé", "protégé"], e: LOCK, p: "M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5", cut: false, fade: "p" },
-  { name: "lock.open", cat: "securite", tags: ["déverrouillé", "ouvert", "accès", "cadenas ouvert"], e: LOCK, p: "M7.5 10.5V8a4.5 4.5 0 0 1 8.7-1.6", cut: false, fade: "p" },
-  { name: "key", cat: "securite", tags: ["clé", "mot de passe", "accès", "identifiant"], e: circle(15.5, 8.5, 5), p: "M12 12 3.5 20.5M5.5 18.5l2 2M8.5 15.5l2 2", cut: false },
+  { name: "bell.badge", cat: "communication", tags: ["nouvelle notification", "non lu", "pastille"], e: BELL, f: circle(19.5, 4.25, 1.75) },
+  { name: "bell.slash", cat: "communication", tags: ["notifications coupées", "silencieux", "ne pas déranger"], e: BELL, p: SLASH, keep: true },
+  { name: "megaphone", cat: "communication", tags: ["annonce", "promotion", "haut-parleur", "campagne"], e: "M3.5 8.5H8L17 4V20L8 15.5H3.5z", p: "M8 15.43V20.5H11.5V17.18M19.5 9A4.5 4.5 0 0 1 19.5 15", cut: false, fade: "p" },
+  { name: "antenna.radiowaves.left.and.right", cat: "communication", tags: ["diffusion", "réseau cellulaire", "antenne", "signal", "live"], p: "M12 11.35V20M6.5 5A7.8 7.8 0 0 0 6.5 16M17.5 5A7.8 7.8 0 0 1 17.5 16M9 7.5A4.3 4.3 0 0 0 9 13.5M15 7.5A4.3 4.3 0 0 1 15 13.5", po: disc(12, 10.5, 0.85, 0.5) },
+  { name: "headset", cat: "communication", tags: ["casque micro", "vocal", "discord", "twitch", "gaming", "support", "chat vocal"], e: "M4 11.5H8V18.5H4zM16 11.5H20V18.5H16z", p: "M4 11.57V11A8 8 0 0 1 20 11V11.57", po: out("M18 18.43V21.5H13", "end"), cut: false, fade: "p" },
+  { name: "headphones", cat: "communication", tags: ["casque", "écouter", "support", "audio"], e: "M4 13H8V20H4zM16 13H20V20H16z", p: "M4 13.07V12A8 8 0 0 1 20 12V13.07", cut: false, fade: "p" },
+  { name: "face.smiling", cat: "gestes", tags: ["sourire", "content", "emoji", "réaction", "heureux"], e: CIRCLE, c: `${EYES}M8 14A4.5 4.5 0 0 0 16 14` },
+  { name: "face.neutral", cat: "gestes", tags: ["neutre", "bof", "emoji", "réaction"], e: CIRCLE, c: `${EYES}M8.5 15H15.5` },
+  { name: "face.frowning", cat: "gestes", tags: ["triste", "mécontent", "emoji", "réaction"], e: CIRCLE, c: `${EYES}M8 16.5A4.5 4.5 0 0 1 16 16.5` },
+  { name: "hand.thumbsup", cat: "gestes", tags: ["pouce levé", "j'aime", "approuver", "like", "bravo", "facebook"], e: "M3.5 10.5H8.25L10.75 3.5H11A2.5 2.5 0 0 1 13.5 6V9.5H17.5A3 3 0 0 1 20.5 12.5V20H3.5z", c: "M7.5 10.5V20" },
+  { name: "hand.thumbsdown", cat: "gestes", tags: ["pouce baissé", "je n'aime pas", "désapprouver", "dislike"], e: "M3.5 4H17.5A3 3 0 0 1 20.5 7V14.5H13.5V18A2.5 2.5 0 0 1 11 20.5H10.75L8.25 13.5H3.5z", c: "M7.5 4V13.5" },
+  { name: "hand.raised", cat: "gestes", tags: ["main levée", "stop", "bonjour", "attendre", "question"], p: `${hand(8)}M11 5.5V11.5M14 5.5V11.5M17 8V11.5`, pf: fingers(8) },
+  { name: "hand.point.up", cat: "gestes", tags: ["pointer", "index", "curseur", "toucher", "cliquer"], p: "M9 13.75V3.5H12V10.5H16A4 4 0 0 1 20 14.5V16L18 21H11L4.25 13.75 6.25 11.75z", pf: "=" },
+  { name: "hand.wave", cat: "gestes", tags: ["saluer", "coucou", "bonjour", "au revoir", "main"], p: `${hand(9)}M12 5.5V11.5M15 5.5V11.5M18 8V11.5`, pf: fingers(9), f: out("M6 5A6 6 0 0 0 4.5 8.5") + out("M3.5 2.5A9 9 0 0 0 2 7") },
+  { name: "person", cat: "personnes", tags: ["utilisateur", "profil", "compte", "contact", "personne"], e: `${circle(12, 7.5, 4)}M4.5 20.5A7.5 7.5 0 0 1 19.5 20.5z` },
+  { name: "person.2", cat: "personnes", tags: ["groupe", "équipe", "contacts", "partagé"], e: `${circle(9, 8, 3.5)}M2.5 19.5A6.5 6.5 0 0 1 15.5 19.5z`, p: "M15.5 4.5A3.5 3.5 0 0 1 15.5 11.5M17.55 13.86A6 6 0 0 1 21.5 19.5V[19.5 .5]", keep: true, fade: "p" },
+  { name: "person.badge.plus", cat: "personnes", tags: ["ajouter un contact", "inviter", "nouvel utilisateur"], e: PERSON_LEFT, p: "M19.25 10.25V15.75M16.5 13H22", cut: false },
+  { name: "person.crop.circle", cat: "personnes", tags: ["profil", "compte", "utilisateur", "avatar", "personne"], e: CIRCLE, p: `${circle(12, 9, 2.75)}M6.28 18.95A6 6 0 0 1 17.72 18.95` },
+  { name: "person.crop.square", cat: "personnes", tags: ["portrait", "photo d'identité", "avatar carré"], e: SQUARE, p: `${circle(12, 9.25, 2.75)}M6.02 20.5A6 6 0 0 1 17.98 20.5` },
+  { name: "person.wave.2", cat: "personnes", tags: ["présentation", "bienvenue", "saluer", "onboarding"], e: PERSON_LEFT, p: "M16.32 4.96A7.5 7.5 0 0 1 16.32 13.04M19.27 3.07A11 11 0 0 1 19.27 14.93", cut: false, fade: "p" },
+  { name: "creditcard", cat: "commerce", tags: ["carte bancaire", "paiement", "carte de crédit", "payer"], e: surface(2.5, 5, 21.5, 19), c: "M2.5 10H21.5M6 15H10.5" },
+  { name: "banknote", cat: "commerce", tags: ["billet", "argent", "espèces", "cash"], e: surface(2.5, 6, 21.5, 18), c: `${circle(12, 12, 3)}M5.25 12H6.75M17.25 12H18.75` },
+  { name: "cart", cat: "commerce", tags: ["panier", "acheter", "boutique", "commande"], po: out("M3 4.5H5.5L7.9 15H18.5L20.5 7.5H6.19", "start") + disc(9.5, 19.5, 0.65, 0.5) + disc(17, 19.5, 0.65, 0.5) },
+  { name: "bag", cat: "commerce", tags: ["sac", "achats", "boutique", "shopping"], e: "M6 8.5H18L19 21H5z", p: "M9 11V7A3 3 0 0 1 15 7V11", cut: false, fade: "p" },
+  { name: "tag", cat: "commerce", tags: ["étiquette", "label", "catégorie", "prix"], e: "M3.5 3.5H12L20.75 12.25 12.25 20.75 3.5 12z", co: disc(8, 8, 0.35, 0.5) },
+  { name: "percent", cat: "commerce", tags: ["pourcentage", "remise", "promotion", "taux"], e: circle(7.5, 7.5, 2.5) + circle(16.5, 16.5, 2.5), p: "M18 6L6 18", cut: false },
+  { name: "gift", cat: "commerce", tags: ["cadeau", "offrir", "récompense", "bonus"], e: "M4.5 11H19.5V20.5H4.5z", c: "M12 11V20.5", p: "M3 7.5H21V11H3zM12 7.5V11M12 7.5A4.5 4.5 0 0 0 7.5 3V7.5M12 7.5A4.5 4.5 0 0 1 16.5 3V7.5", cut: false, fade: "e" },
+  { name: "receipt", cat: "commerce", tags: ["reçu", "ticket", "facture", "note"], e: "M5.5 20.5V3.5H14A4.5 4.5 0 0 1 18.5 8V20.5L16.33 19 14.17 20.5 12 19 9.83 20.5 7.67 19z", c: "M9 8.5H14M9 12H15", co: out("M9 15.5H12", "end") },
+  { name: "wallet.pass", cat: "commerce", tags: ["portefeuille", "carte", "pass", "billets"], e: surface(3.5, 4.5, 20.5, 19.5), c: "M3.5 9.5H20.5M14.5 14.5H17.5" },
+  { name: "storefront", cat: "commerce", tags: ["boutique", "magasin", "commerce", "vitrine"], e: "M4 9.87V20.5H20V9.87", p: "M16.5 8A2.25 2.25 0 0 0 21 8V7L19 3.5H5L3 7V8A2.25 2.25 0 0 0 7.5 8M7.5 8A2.25 2.25 0 0 0 12 8M12 8A2.25 2.25 0 0 0 16.5 8", c: `M9.75 20.5${DOOR}20.5`, cut: false, fade: "e" },
+  { name: "dollarsign.circle", cat: "commerce", tags: ["dollar", "prix", "monnaie", "coût"], e: CIRCLE, po: out("M15 8H10.9A2 2 0 0 0 8.9 10A2 2 0 0 0 10.9 12H13.1A2 2 0 0 1 15.1 14A2 2 0 0 1 13.1 16H9", "both") + out("M12 5.5V8") + out("M12 16V18.5") },
+  { name: "eurosign.circle", cat: "commerce", tags: ["euro", "prix", "monnaie", "coût"], e: CIRCLE, p: "M16 8.6A4.6 4.6 0 1 0 16 15.4M6.75 10.75H13.5M6.75 13.25H13.5" },
+  { name: "bitcoinsign.circle", cat: "commerce", tags: ["bitcoin", "crypto", "cryptomonnaie", "BTC"], e: CIRCLE, p: "M9 7.5H12.75A2 2 0 0 1 12.75 11.5H9zM9 11.5H13.25A2.25 2.25 0 0 1 13.25 16H9zM10.5 5.75V7.5M13 5.75V7.5M10.5 16V17.75M13 16V17.75" },
+  { name: "chart.candlestick", cat: "commerce", tags: ["bourse", "trading", "chandeliers", "cours", "marché"], e: "M5 8H8V14H5zM10.5 5H13.5V12H10.5zM16 10H19V17H16z", p: "M6.5 4.5V8.07M6.5 13.93V18M12 2V5.07M12 11.93V15.5M17.5 6.5V10.07M17.5 16.93V21", cut: false },
+  { name: "chart.line.downtrend.xyaxis", cat: "commerce", tags: ["baisse", "perte", "tendance", "cours"], p: "M7.5 7L11 12 14 9 19 16M14.75 16H19V11.75", po: out("M4 4V20H20", "start") },
+  { name: "iphone", cat: "appareils", tags: ["téléphone", "smartphone", "mobile", "appareil"], e: surface(6, 2.5, 18, 21.5), c: "M10 5.5H14" },
+  { name: "ipad", cat: "appareils", tags: ["tablette", "appareil"], e: surface(3.5, 3, 20.5, 21), c: "M10.5 18H13.5" },
+  { name: "laptopcomputer", cat: "appareils", tags: ["ordinateur portable", "mac", "notebook"], e: surface(4, 5, 20, 16), p: "M2 19.5H22", cut: false },
+  { name: "desktopcomputer", cat: "appareils", tags: ["ordinateur", "écran", "bureau", "moniteur"], e: surface(3, 4, 21, 16), p: "M12 15.93V20M7.5 20H16.5", cut: false },
+  { name: "watch", cat: "appareils", tags: ["montre", "montre connectée", "poignet"], e: surface(7, 6, 17, 18, 2.5), p: "M9.5 6.07V3H14.5V6.07M9.5 17.93V21H14.5V17.93", cut: false },
+  { name: "keyboard", cat: "appareils", tags: ["clavier", "saisie", "touches"], e: surface(2.5, 6.5, 21.5, 17.5), c: "M8 15H16", co: [9.5, 12.25].flatMap((y) => [6.25, 10.08, 13.92, 17.75].map((x) => block(x, y, 0.1, 0.45))).join("") },
+  { name: "computermouse", cat: "appareils", tags: ["souris", "pointeur", "clic"], e: "M7 9A5 5 0 0 1 17 9V15A5 5 0 0 1 7 15z", co: out("M12 4V8.5", "end") },
+  { name: "battery.100", cat: "appareils", tags: ["batterie pleine", "énergie", "charge"], ...BATTERY, f: CHARGE },
+  { name: "battery.50", cat: "appareils", tags: ["batterie moitié", "énergie"], ...BATTERY, f: "M5 9.75H11V14.25H5z", h: "M12 9.75H17V14.25H12z" },
+  { name: "battery.25", cat: "appareils", tags: ["batterie faible", "énergie", "alerte"], ...BATTERY, f: "M5 9.75H8V14.25H5z", h: "M9 9.75H17V14.25H9z" },
+  { name: "battery.100.bolt", cat: "appareils", tags: ["en charge", "batterie", "éclair", "secteur"], ...BATTERY, f: CHARGE, h: "M12.5 8.25L8.25 12.75H10.75L9.5 15.75L13.75 11.25H11.25z" },
+  { name: "bolt", cat: "appareils", tags: ["éclair", "énergie", "flash", "rapide", "charge"], p: "M10 3.5H16.5L14 9.5H18.5L8.5 19 10 13.5H6z", pf: "M9.49 2.75L17.63 2.75L15.13 8.75L20.38 8.75L7.07 21.39L9.02 14.25L4.89 14.25z" },
+  { name: "power", cat: "appareils", tags: ["marche/arrêt", "allumer", "éteindre", "alimentation"], p: "M12 3V12M7.05 7.05A7 7 0 1 0 16.95 7.05" },
+  { name: "wifi", cat: "appareils", tags: ["réseau", "connexion", "sans fil", "signal"], p: "M2.5 9A14 14 0 0 1 21.5 9M5.5 12.5A9.5 9.5 0 0 1 18.5 12.5M8.5 16A5 5 0 0 1 15.5 16", po: disc(12, 19.25, 0.35, 0.5) },
+  { name: "wifi.slash", cat: "appareils", tags: ["hors ligne", "pas de réseau", "déconnecté"], p: "M2.5 9A14 14 0 0 1 21.5 9M5.5 12.5A9.5 9.5 0 0 1 18.5 12.5M8.5 16A5 5 0 0 1 11.75 14.58M4 4L20 20", po: disc(12, 19.25, 0.35, 0.5) },
+  { name: "bluetooth", cat: "appareils", tags: ["sans fil", "appairage", "casque", "connexion"], p: "M7 7.5L17 16 12 20V4L17 8 7 16.5" },
+  { name: "cellularbars", cat: "appareils", tags: ["réseau mobile", "signal", "barres", "réception"], e: "M2.75 20V15.5H5.5V20zM8 20V12H10.75V20zM13.25 20V8.5H16V20zM18.5 20V4.5H21.25V20z" },
+  { name: "edge", cat: "appareils", tags: ["réseau", "EDGE", "2G", "données mobiles"], p: "M16.5 5.5H8V18.5H16.5", po: out("M8 12H14.5", "end") },
+  { name: "2g", cat: "appareils", tags: ["réseau", "2G", "données mobiles", "GPRS"], po: word("2G", 4.5, 7.2, 1.6) },
+  { name: "3g", cat: "appareils", tags: ["réseau", "3G", "données mobiles", "UMTS"], po: word("3G", 4.5, 7.2, 1.6) },
+  { name: "4g", cat: "appareils", tags: ["réseau", "4G", "données mobiles"], po: word("4G", 4.5, 7.2, 1.6) },
+  { name: "5g", cat: "appareils", tags: ["réseau", "5G", "données mobiles"], po: word("5G", 4.5, 7.2, 1.6) },
+  { name: "lte", cat: "appareils", tags: ["réseau", "LTE", "4G", "données mobiles"], po: word("LTE", 2.75, 8.7, 1.1, 2.4) },
+  { name: "cpu", cat: "appareils", tags: ["processeur", "puce", "calcul", "performances"], e: surface(6, 6, 18, 18), c: surface(9.5, 9.5, 14.5, 14.5), p: "M9 6.07V3M12 6.07V3M15 6.2V3M9 21V17.93M12 21V17.93M15 21V17.93M6.07 9H3M6.07 12H3M6.07 15H3M21 9H17.8M21 12H17.93M21 15H17.93", cut: false },
+  { name: "memorychip", cat: "appareils", tags: ["mémoire", "RAM", "composant"], e: surface(4, 6, 20, 16), co: [8, 12, 16].map((x) => out(`M${x} 9.5V12.75`, "end")).join(""), p: "M6.5 15.93V19M10.17 15.93V19M13.83 15.93V19M17.5 15.93V19", cut: false },
+  { name: "sdcard", cat: "appareils", tags: ["carte SD", "stockage", "mémoire"], e: surface(6, 3.5, 18, 20.5), co: [9, 12, 15].map((x) => out(`M${x} 7V10`, "end")).join("") },
+  { name: "airplane", cat: "appareils", tags: ["mode avion", "voyage", "vol"], p: "M10.5 9V4.5A1.5 1.5 0 0 1 13.5 4.5V9L21 13.5V16L13.5 13.5V17.5L15.5 19V21L12 20 8.5 21V19L10.5 17.5V13.5L3 16V13.5z", pf: "=" },
+  { name: "tv", cat: "appareils", tags: ["télévision", "écran", "diffuser"], e: surface(3, 5, 21, 17), p: "M8 20.5H16", cut: false },
+  { name: "map", cat: "cartes", tags: ["carte", "plan", "itinéraire"], e: "M3.5 6.5L9 4 15 6.5 20.5 4V17.5L15 20 9 17.5 3.5 20z", c: "M9 4V17.5M15 6.5V20" },
+  { name: "mappin", cat: "cartes", tags: ["épingle", "lieu", "position", "adresse"], e: "M12 20.75L6.64 12.92A6.5 6.5 0 1 1 17.36 12.92z", c: circle(12, 9.25, 2.5) },
+  { name: "mappin.and.ellipse", cat: "cartes", tags: ["lieu", "position actuelle", "destination"], e: "M12 16.5L7.9 10.61A5 5 0 1 1 16.1 10.61z", c: circle(12, 7.75, 2), p: "M6.5 17.2A8.25 2.75 0 1 0 17.5 17.2", cut: false, fade: "p" },
+  { name: "location", cat: "cartes", tags: ["localisation", "position", "GPS", "boussole"], p: "M19.5 4.5L4.75 10.75 11.5 12.5 13.25 19.25z", pf: "=" },
+  { name: "location.north", cat: "cartes", tags: ["nord", "aiguille", "direction", "cap"], p: "M12 5.5L18 19.5 12 16 6 19.5z", pf: "=" },
+  { name: "compass", cat: "cartes", tags: ["boussole", "explorer", "navigateur", "direction", "safari"], e: CIRCLE, c: "M15 9L13.5 13.5 9 15 10.5 10.5z" },
+  { name: "globe", cat: "cartes", tags: ["monde", "langue", "international", "web", "planète", "chrome", "navigateur"], e: CIRCLE, c: "M3 12H21M12 3A12.67 12.67 0 0 0 12 21A12.67 12.67 0 0 0 12 3" },
+  { name: "signpost.right", cat: "cartes", tags: ["panneau", "direction", "guide", "orientation"], rtl: true, e: "M5 5.5H16L19.5 9 16 12.5H5z", p: "M10.5 12.43V21M7 21H14", po: out("M10.5 5.57V2.75", "end"), cut: false },
+  { name: "car", cat: "cartes", tags: ["voiture", "trajet", "transport", "route"], e: "M4 17V10.5L6 5H15.9A3 3 0 0 1 18.72 6.97L20 10.5V17z", c: "M4 10.5H20M7 13.75H9M15 13.75H17", p: "M6.5 16.93V20M17.5 16.93V20", cut: false },
+  { name: "bus", cat: "cartes", tags: ["bus", "transport en commun", "trajet"], e: surface(4, 3, 20, 18.5), c: "M4 8H20M4 13H20M7 15.9H9M15 15.9H17", p: "M7 18.43V21M17 18.43V21", cut: false },
+  { name: "flag", cat: "cartes", tags: ["drapeau", "signaler", "marquer", "jalon"], e: surface(4.25, 5, 19.75, 14.5), po: out("M4.25 21V2.75", "end"), cut: false },
+  { name: "building.2", cat: "cartes", tags: ["bâtiment", "bureau", "entreprise", "ville", "immeuble"], e: `M3.5 20.5V9.5H11.5V20.5z${surface(11.5, 3.5, 20.5, 20.5)}`, c: "M6.5 13H8.5M6.5 16.5H8.5M15 7.5H17M15 11H17M15 14.5H17" },
+  { name: "clock", cat: "temps", tags: ["heure", "récents", "historique", "horloge", "durée"], e: CIRCLE, co: out("M12 7V12.5L15.5 14.75", "start") },
+  { name: "alarm", cat: "temps", tags: ["réveil", "alarme", "rappel", "sonnerie"], e: circle(12, 13, 7.5), co: out("M12 8.75V13.25L14.75 15", "start"), p: "M4.75 5.75L7.75 2.75M19.25 5.75L16.25 2.75", cut: false },
+  { name: "timer", cat: "temps", tags: ["minuteur", "compte à rebours", "chrono"], e: circle(12, 13.5, 7.5), co: out("M12 9.25V14.25", "start"), p: "M9.5 3H14.5M12 3V6.07", cut: false },
+  { name: "hourglass", cat: "temps", tags: ["sablier", "attente", "chargement", "délai"], e: SAND_TOP + SAND_FOOT, p: PLATES, cut: false },
+  { name: "calendar", cat: "temps", tags: ["date", "agenda", "calendrier", "événement", "planning"], e: MONTH, c: "M3.5 10.5H20.5", po: PINS, cut: false },
+  { name: "calendar.badge.plus", cat: "temps", tags: ["nouvel événement", "ajouter au calendrier", "planifier"], e: MONTH, c: "M3.5 10.5H20.5M12 12.75V18.25M9.25 15.5H14.75", po: PINS, cut: false },
+  { name: "calendar.badge.clock", cat: "temps", tags: ["échéance", "rendez-vous", "horaire", "deadline"], e: circle(17, 17, 4.5), c: "M17 14.75V17L18.75 18.1", p: "M11 20.5H3.5V5.5H15.5A5 5 0 0 1 20.5 10.5H3.5", po: PINS, pf: `M3.5 5.5V9.75H20.44A5 5 0 0 0 15.5 5.5zM3.5 11.25V20.5H20.5V11.25z${PINS}`, fade: "p" },
+  { name: "terminal", cat: "dev", tags: ["terminal", "console", "ligne de commande", "shell"], e: surface(2.5, 4, 21.5, 20), co: out("M6.5 9L9.5 12L6.5 15") + out("M12 15H17", "end") },
+  { name: "chevron.left.forwardslash.chevron.right", cat: "dev", tags: ["code", "développeur", "source", "balise", "html"], p: "M8 7L3 12 8 17M16 7L21 12 16 17M14 4L10 20" },
+  { name: "curlybraces", cat: "dev", tags: ["accolades", "JSON", "objet", "code"], p: "M9.25 4H8.5A2.5 2.5 0 0 0 6 6.5V9.75A2.25 2.25 0 0 1 3.75 12M2.4 12H3.75A2.25 2.25 0 0 1 6 14.25V17.5A2.5 2.5 0 0 0 8.5 20H9.25M14.75 4H15.5A2.5 2.5 0 0 1 18 6.5V9.75A2.25 2.25 0 0 0 20.25 12M21.6 12H20.25A2.25 2.25 0 0 0 18 14.25V17.5A2.5 2.5 0 0 1 15.5 20H14.75" },
+  { name: "arrow.triangle.branch", cat: "dev", tags: ["git", "branche", "fork", "version"], e: circle(6, 4.5, 2.5) + circle(6, 19.5, 2.5) + circle(18, 8, 2.5), p: "M6 6.93V17.07M18 10.43A6 6 0 0 1 12 16.5H6", cut: false },
+  { name: "arrow.triangle.merge", cat: "dev", tags: ["git", "fusionner", "merge", "version"], e: circle(6, 4.5, 2.5) + circle(18, 4.5, 2.5) + circle(12, 19.5, 2.5), p: "M6 6.93V9.5A4 4 0 0 0 10 13.5H14A4 4 0 0 0 18 9.5V6.93M12 13.5V17.07", cut: false },
+  { name: "arrow.triangle.pull", cat: "dev", tags: ["git", "pull request", "demande de fusion", "revue"], e: circle(6, 4.5, 2.5) + circle(6, 19.5, 2.5) + circle(18, 19.5, 2.5), p: "M6 6.93V17.07M13 4.5H15.5A2.5 2.5 0 0 1 18 7V17.07M15.5 2L13 4.5 15.5 7", cut: false },
+  { name: "point.3.connected.trianglepath.dotted", cat: "dev", tags: ["graphe", "nœuds", "réseau", "commits", "relations"], e: circle(12, 5, 2.5) + circle(5, 18.5, 2.5) + circle(19, 18.5, 2.5), p: "M10.88 7.16L6.12 16.34M13.12 7.16L17.88 16.34M7.43 18.5H16.57", cut: false },
+  { name: "ladybug", cat: "dev", tags: ["bug", "bogue", "insecte", "erreur", "débogage"], e: circle(12, 14.5, 6.5), c: "M12 8V21", co: [[8.75, 12.5], [15.25, 12.5], [9, 16.75], [15, 16.75]].map(([x, y]) => disc(x, y, 0.1, 0.5)).join(""), p: "M9 3.5L10.37 8.28M15 3.5L13.63 8.28M5.88 12.5H2.75M18.12 12.5H21.25M6.32 17.51L3.75 19.25M17.68 17.51L20.25 19.25", cut: false },
+  { name: "hammer", cat: "dev", tags: ["build", "construire", "outil", "marteau", "compiler"], e: "M9.5 6L12.5 3 20.5 11 17.5 14z", p: "M12.75 9.25L3.5 18.5 5.5 20.5 14.75 11.25", cut: false },
+  { name: "wrench", cat: "dev", tags: ["outil", "réparer", "réglage", "maintenance", "clé"], p: "M17 4A5.5 5.5 0 0 0 9.82 11.18L3.75 17.25 6.75 20.25 12.82 14.18A5.5 5.5 0 0 0 20 7L16.25 10.75 13.25 7.75z", pf: "=" },
+  { name: "puzzlepiece", cat: "dev", tags: ["extension", "module", "plugin", "intégration"], p: "M6 18V14A2 2 0 1 1 6 10V6H10A2 2 0 1 1 14 6H16A2 2 0 0 1 18 8V10A2 2 0 1 1 18 14V18H14A2 2 0 1 1 10 18z", pf: "=" },
+  { name: "cube", cat: "dev", tags: ["3D", "objet", "paquet", "volume", "package"], e: CUBE, c: FACES },
+  { name: "shippingbox", cat: "dev", tags: ["colis", "livraison", "paquet", "dépendance", "npm"], e: CUBE, c: `${FACES}M8 5.25L16 9.75` },
+  { name: "command", cat: "dev", tags: ["commande", "raccourci", "cmd", "touche"], p: "M9 9V6.5A2.5 2.5 0 1 0 6.5 9H9zM15 9H17.5A2.5 2.5 0 1 0 15 6.5V9zM9 15V17.5A2.5 2.5 0 1 1 6.5 15H9zM15 15V17.5A2.5 2.5 0 1 0 17.5 15H15zM9 9H15V15H9z" },
+  { name: "option", cat: "dev", tags: ["option", "alt", "touche", "raccourci"], p: "M3.5 6.5H8.5L15.5 17.5H20.5M14.5 6.5H20.5" },
+  { name: "control", cat: "dev", tags: ["contrôle", "ctrl", "touche", "raccourci"], p: "M5.5 15L12 8.5 18.5 15" },
+  { name: "shift", cat: "dev", tags: ["majuscule", "shift", "touche"], p: "M12 4L4 12.5H8.5V20H15.5V12.5H20z", pf: "=" },
+  { name: "delete.left", cat: "dev", tags: ["retour arrière", "backspace", "effacer", "supprimer"], rtl: true, e: "M8.5 19L2.5 12 8.5 5H16.5A4.5 4.5 0 0 1 21 9.5V19z", c: "M11.25 9.25L16.75 14.75M16.75 9.25L11.25 14.75" },
+  { name: "return", cat: "dev", tags: ["entrée", "retour", "valider", "touche"], rtl: true, po: out("M20 6V9.5A4.5 4.5 0 0 1 15.5 14H4", "start") + out("M8.5 9.5L4 14L8.5 18.5") },
+  { name: "macwindow", cat: "dev", tags: ["fenêtre", "application", "bureau", "interface"], e: surface(3, 4, 21, 20), c: "M3 9.5H21", co: disc(6.5, 6.75, 0.1, 0.5) + disc(9.75, 6.75, 0.1, 0.5) },
+  { name: "cat", cat: "dev", tags: ["chat", "github", "mascotte", "open source", "dépôt", "animal"], e: "M5 4.5L8.5 8H15.5L19 4.5V13A7 7 0 0 1 5 13z", c: "M10.75 16L12 14.75 13.25 16", co: disc(9.25, 11.5, 0.1, 0.5) + disc(14.75, 11.5, 0.1, 0.5), p: "M2.5 14.5H5.23M18.77 14.5H21.5", cut: false },
+  { name: "function", cat: "dev", tags: ["fonction", "formule", "ƒ", "expression"], p: "M16 4.5H14.5A2 2 0 0 0 12.5 6.3L11.2 18A2 2 0 0 1 9.2 19.8H7.75M8.25 10.5H15.75" },
+  { name: "lock", cat: "securite", tags: ["verrouillé", "sécurité", "cadenas", "privé", "protégé"], e: surface(5, 10.5, 19, 20.5), p: "M8 10.57V7.5A4 4 0 0 1 16 7.5V10.57", cut: false, fade: "p" },
+  { name: "lock.open", cat: "securite", tags: ["déverrouillé", "ouvert", "accès", "cadenas ouvert"], e: surface(5, 10.5, 19, 20.5), p: "M8 10.57V7.5A4 4 0 0 1 15.37 5.35", cut: false, fade: "p" },
+  { name: "key", cat: "securite", tags: ["clé", "mot de passe", "accès", "identifiant"], e: circle(15.5, 8.5, 5), h: circle(16.75, 7.25, 1.25), p: "M12 12L3.5 20.5M5.5 18.5L7.75 20.75M8.5 15.5L10.75 17.75", cut: false },
   { name: "shield", cat: "securite", tags: ["protection", "sécurité", "bouclier", "confidentialité"], e: SHIELD },
-  { name: "checkmark.shield", cat: "securite", tags: ["protégé", "vérifié", "sécurisé", "conforme"], e: SHIELD, c: CHECK },
-  { name: "exclamationmark.shield", cat: "securite", tags: ["risque", "alerte de sécurité", "vulnérabilité"], e: SHIELD, c: "M12 8v4.5M12 15.75v.01" },
-  { name: "checkmark.seal", cat: "securite", tags: ["certifié", "vérifié", "badge", "authentique"], e: SEAL, c: CHECK },
-  { name: "xmark.seal", cat: "securite", tags: ["révoqué", "non vérifié", "refusé", "badge"], e: SEAL, c: "M9.5 9.5l5 5M14.5 9.5l-5 5" },
-  { name: "touchid", cat: "securite", tags: ["empreinte", "biométrie", "authentification", "doigt"], p: "M4.5 8.5A8.5 8.5 0 0 1 12 4a8.5 8.5 0 0 1 7.5 4.5M6.5 20a11 11 0 0 1-1-5v-2a6.5 6.5 0 0 1 13 0v.5M9.5 20.5a8 8 0 0 1-1-3.5v-4a3.5 3.5 0 0 1 7 0v4.5M12 13v7.5M15.5 16.5a6 6 0 0 0 .5 3" },
-  { name: "faceid", cat: "securite", tags: ["reconnaissance faciale", "biométrie", "visage", "authentification"], p: "M3.5 8V5.5A2 2 0 0 1 5.5 3.5H8M16 3.5h2.5a2 2 0 0 1 2 2V8M20.5 16v2.5a2 2 0 0 1-2 2H16M8 20.5H5.5a2 2 0 0 1-2-2V16M8.5 9v1.5M15.5 9v1.5M12 9v4h-1.2M8.5 15a5 5 0 0 0 7 0" },
+  { name: "checkmark.shield", cat: "securite", tags: ["protégé", "vérifié", "sécurisé", "conforme"], e: SHIELD, po: out("M8 11.75L10.75 14.5L16 8.75", "start") },
+  { name: "exclamationmark.shield", cat: "securite", tags: ["risque", "alerte de sécurité", "vulnérabilité"], e: SHIELD, po: BANG },
+  { name: "checkmark.seal", cat: "securite", tags: ["certifié", "vérifié", "badge", "authentique"], e: SEAL, po: TICK },
+  { name: "xmark.seal", cat: "securite", tags: ["révoqué", "non vérifié", "refusé", "badge"], e: SEAL, p: CROSS },
+  { name: "touchid", cat: "securite", tags: ["empreinte", "biométrie", "authentification", "doigt"], p: "M4 7.88A9.5 9.5 0 0 1 20 7.88", po: out("M5.75 18.5V13A6.25 6.25 0 0 1 12 6.75A6.25 6.25 0 0 1 18.25 13V17", "both") + out("M8.9 21V13A3.1 3.1 0 0 1 12 9.9A3.1 3.1 0 0 1 15.1 13V20", "both") + out("M12 13V19", "end") },
+  { name: "faceid", cat: "securite", tags: ["reconnaissance faciale", "biométrie", "visage", "authentification"], p: "M3.5 8V3.5H8M15.5 3.5H16A4.5 4.5 0 0 1 20.5 8V8.5M20.5 16V20.5H16M8 20.5H3.5V16M8.5 8.75V11M15.5 8.75V11M12 8.75V13H10.5M8.5 15A5 5 0 0 0 15.5 15" },
   { name: "eye", cat: "securite", tags: ["afficher", "visible", "aperçu", "mot de passe", "œil"], e: EYE, p: circle(12, 12, 3) },
-  { name: "eye.slash", cat: "securite", tags: ["masquer", "invisible", "caché", "mot de passe"], e: EYE, p: `${circle(12, 12, 3)}M4 4l16 16`, keep: true },
-  { name: "accessibility", cat: "securite", tags: ["accessibilité", "handicap", "a11y", "inclusif"], e: CIRCLE, c: "M12 6.75v.01M7 10.5l5 1 5-1M12 11.5v3.5l-2.5 3.5M12 15l2.5 3.5" },
-  { name: "ear", cat: "securite", tags: ["audition", "écouter", "son", "malentendant"], p: "M6 10a6 6 0 0 1 12 0c0 3-2 4-2.5 6.5S14 21 12 21a2.5 2.5 0 0 1-2.5-2.5M9 10a3 3 0 0 1 6 0c0 1.5-1 2-1.5 3.5" },
-  { name: "figure.roll", cat: "securite", tags: ["fauteuil roulant", "mobilité réduite", "accessibilité", "PMR"], e: circle(9, 16.5, 4.5), p: "M9 12V6.5h4l1.5 5.5h4l1.5 5M13 3.5v.01", cut: false },
-  { name: "gearshape", cat: "reglages", tags: ["réglages", "paramètres", "préférences", "engrenage", "configuration"], e: gear() },
-  { name: "slider.horizontal.3", cat: "reglages", tags: ["réglages", "filtres", "ajuster", "curseurs"], e: `${circle(9, 7, 2.25)}${circle(15, 12, 2.25)}${circle(8, 17, 2.25)}`, p: "M4 7h2.75M11.25 7H20M4 12h8.75M17.25 12H20M4 17h1.75M10.25 17H20", cut: false },
-  { name: "switch.2", cat: "reglages", tags: ["interrupteurs", "options", "activer", "bascules"], e: `${circle(9, 7, 2.5)}${circle(15, 17, 2.5)}`, p: "M4.5 7h2M11.5 7h8M4.5 17h8M17.5 17h2", cut: false },
-  { name: "line.3.horizontal.decrease", cat: "reglages", tags: ["filtrer", "trier", "affiner", "entonnoir"], p: "M4 7h16M7 12h10M10 17h4" },
-  { name: "pin", cat: "reglages", tags: ["épingler", "fixer", "punaise", "garder en haut"], e: "M8 15.75h8l-1-5V6.25l1.5-2.5h-9L9 6.25v4.5z", p: "M12 15.75v4.5", cut: false },
-  { name: "moon", cat: "reglages", tags: ["mode sombre", "nuit", "ne pas déranger", "lune"], p: "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z", pf: "=" },
-  { name: "paintbrush", cat: "reglages", tags: ["apparence", "thème", "pinceau", "personnaliser", "couleur"], e: "M9.5 12.5a3 3 0 0 1 3 3c0 2.5-3 5-9 5 0-6 2.5-8 6-8z", p: "M11.36 13.14 20.5 4", cut: false },
-  { name: "info.circle", cat: "statut", tags: ["information", "aide", "détails", "à propos"], e: CIRCLE, p: "M12 11v5.5M12 7.75v.01" },
-  { name: "questionmark.circle", cat: "statut", tags: ["aide", "question", "support", "inconnu"], e: CIRCLE, p: "M9.6 9.6a2.5 2.5 0 1 1 3.8 2.1c-.9.6-1.4 1.2-1.4 2.1M12 17v.01" },
-  { name: "exclamationmark.circle", cat: "statut", tags: ["erreur", "attention", "important", "alerte"], e: CIRCLE, p: "M12 7.5v5M12 16.25v.01" },
-  { name: "exclamationmark.triangle", cat: "statut", tags: ["attention", "avertissement", "erreur", "danger", "warning"], e: "M10.7 4.6a1.5 1.5 0 0 1 2.6 0l7.6 13.2a1.5 1.5 0 0 1-1.3 2.2H5.4a1.5 1.5 0 0 1-1.3-2.2z", p: "M12 9.5v4M12 16.75v.01" },
-  { name: "ellipsis.circle", cat: "statut", tags: ["plus d'options", "menu", "davantage", "en cours"], e: CIRCLE, p: "M8 12h.01M12 12h.01M16 12h.01" },
-  { name: "nosign", cat: "statut", tags: ["interdit", "indisponible", "bloqué", "désactivé"], e: CIRCLE, p: "M5.64 5.64 18.36 18.36", keep: true },
-  { name: "lightbulb", cat: "statut", tags: ["idée", "astuce", "conseil", "inspiration"], e: "M12 3a6 6 0 0 1 3.5 10.9c-.8.6-1.5 1.5-1.5 2.6H10c0-1.1-.7-2-1.5-2.6A6 6 0 0 1 12 3z", p: "M10 19.5h4M10.5 21.5h3", cut: false, fade: "p" },
-  { name: "gauge", cat: "statut", tags: ["jauge", "vitesse", "performance", "compteur", "mesure"], p: "M4.5 17a8 8 0 1 1 15 0M12 17l3-5", f: circle(12, 17, 1.5) },
-  { name: "hourglass.bottomhalf.filled", cat: "statut", tags: ["chargement", "patienter", "en cours", "presque fini"], e: "M8 3.5h8V7a4 4 0 0 1-1.6 3.2L12 12l-2.4-1.8A4 4 0 0 1 8 7z", f: "M8 20.5h8V17a4 4 0 0 0-1.6-3.2L12 12l-2.4 1.8A4 4 0 0 0 8 17z", p: "M6.5 3.5h11M6.5 20.5h11", cut: false },
-  { name: "play", cat: "media", tags: ["lecture", "lire", "démarrer", "vidéo"], p: "M6.5 4.5v15l12-7.5z", pf: "=" },
-  { name: "pause", cat: "media", tags: ["pause", "suspendre", "arrêter"], p: "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z", pf: "=" },
-  { name: "stop", cat: "media", tags: ["stop", "arrêter", "fin"], p: rr(5, 5, 14, 14, 2), pf: "=" },
-  { name: "backward", cat: "media", tags: ["reculer", "précédent", "rembobiner", "piste précédente"], p: "M11.5 6 4 12l7.5 6zM20 6l-7.5 6 7.5 6z", pf: "=" },
-  { name: "forward", cat: "media", tags: ["avancer", "suivant", "avance rapide", "piste suivante"], p: "M4 6l7.5 6L4 18zM12.5 6l7.5 6-7.5 6z", pf: "=" },
-  { name: "backward.end", cat: "media", tags: ["début", "piste précédente", "revenir au début"], p: "M6 6v12M18 6l-9 6 9 6z" },
-  { name: "forward.end", cat: "media", tags: ["fin", "piste suivante", "aller à la fin"], p: "M18 6v12M6 6l9 6-9 6z" },
-  { name: "play.rectangle", cat: "media", tags: ["vidéo", "lecteur", "film", "regarder", "youtube"], e: rr(3, 5, 18, 14, 2.5), c: "M10 9v6l5-3z" },
-  { name: "record.circle", cat: "media", tags: ["enregistrer", "rec", "capture", "en direct"], e: CIRCLE, f: circle(12, 12, 4) },
-  { name: "shuffle", cat: "media", tags: ["aléatoire", "mélanger", "lecture aléatoire"], p: "M4 7h2.5a5 5 0 0 1 4 2l3 6a5 5 0 0 0 4 2H20M17.5 14.5 20 17l-2.5 2.5M4 17h2a5 5 0 0 0 4-2l.5-1M13.5 10l.5-1a5 5 0 0 1 4-2H20M17.5 4.5 20 7l-2.5 2.5" },
-  { name: "repeat", cat: "media", tags: ["répéter", "boucle", "en boucle", "loop"], p: "M5 11V9.5A2.5 2.5 0 0 1 7.5 7H19M16.5 4.5 19 7l-2.5 2.5M19 13v1.5a2.5 2.5 0 0 1-2.5 2.5H5M7.5 19.5 5 17l2.5-2.5" },
-  { name: "speaker.wave.2", cat: "media", tags: ["son", "volume", "haut-parleur", "audio"], e: SPK, p: "M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11", cut: false, fade: "p" },
-  { name: "speaker.slash", cat: "media", tags: ["muet", "son coupé", "silence", "mute"], e: SPK, p: "M15.5 9.5l5 5M20.5 9.5l-5 5", cut: false },
-  { name: "mic", cat: "media", tags: ["micro", "dictée", "enregistrer", "voix"], e: MIC, p: MIC_P, cut: false, fade: "p" },
-  { name: "mic.slash", cat: "media", tags: ["micro coupé", "muet", "silence"], e: MIC, p: `${MIC_P}M4 4l16 16`, keep: true, fade: "e" },
-  { name: "camera", cat: "media", tags: ["appareil photo", "capturer", "prendre une photo"], e: "M3.5 8.5A1.5 1.5 0 0 1 5 7h2.6l1.4-2h6l1.4 2H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z", p: circle(12, 12.5, 3.5) },
-  { name: "photo", cat: "media", tags: ["image", "photo", "galerie", "illustration"], e: "M3.5 6.5A2 2 0 0 1 5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z", c: "M3.5 16.5l4.5-4.5 4 4 3-3 5.5 4M16 9v.01" },
-  { name: "music.note", cat: "media", tags: ["musique", "note", "audio", "chanson"], p: "M9 18.5V5l10-2v12.5", f: `${circle(6.5, 18.5, 2.5)}${circle(16.5, 15.5, 2.5)}` },
-  { name: "waveform", cat: "media", tags: ["forme d'onde", "audio", "son", "podcast", "égaliseur"], p: "M4 10v4M8 6v12M12 3v18M16 8v8M20 10v4" },
-  { name: "film", cat: "media", tags: ["film", "cinéma", "vidéo", "pellicule"], e: rr(3, 4, 18, 16, 2), c: "M7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4" },
-  { name: "sun.max", cat: "meteo", tags: ["soleil", "mode clair", "luminosité", "jour"], e: circle(12, 12, 4), p: "M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8", cut: false, fade: "p" },
+  { name: "eye.slash", cat: "securite", tags: ["masquer", "invisible", "caché", "mot de passe"], e: EYE, p: circle(12, 12, 3) + SLASH, keep: true },
+  { name: "accessibility", cat: "securite", tags: ["accessibilité", "handicap", "a11y", "inclusif"], e: CIRCLE, c: "M7.25 10.25H16.75M12 10.25V14L9.25 17.75M12 14L14.75 17.75", co: disc(12, 7, 0.4, 0.5) },
+  { name: "ear", cat: "securite", tags: ["audition", "écouter", "son", "malentendant"], po: out("M6 11.5V10A6 6 0 0 1 12 4A6 6 0 0 1 17.196 13L13.37 19.625A2.75 2.75 0 0 1 8.67 19.73", "start"), p: "M9.25 10.5V10A2.75 2.75 0 1 1 14.38 11.38L13 13.76" },
+  { name: "figure.roll", cat: "securite", tags: ["fauteuil roulant", "mobilité réduite", "accessibilité", "PMR"], e: circle(8.5, 16, 4.5), p: "M11 6.5V12.3H16.25L18.25 19.5H21M11 9H15.5", po: disc(11, 3.9, 0.5, 0.5), cut: false },
+  { name: "gearshape", cat: "reglages", tags: ["réglages", "paramètres", "préférences", "engrenage", "configuration"], e: gear(8, 9.3, 7.3, 2.7, 3.6) + circle(12, 12, 3.2) },
+  { name: "slider.horizontal.3", cat: "reglages", tags: ["réglages", "filtres", "ajuster", "curseurs"], e: circle(9, 7, 2.25) + circle(15, 12, 2.25) + circle(8, 17, 2.25), p: "M3.5 7H6.82M11.18 7H20.5M3.5 12H12.82M17.18 12H20.5M3.5 17H5.82M10.18 17H20.5", cut: false },
+  { name: "switch.2", cat: "reglages", tags: ["interrupteurs", "options", "activer", "bascules"], e: circle(9, 7, 2.5) + circle(15, 17, 2.5), p: "M3.5 7H6.57M11.43 7H20.5M3.5 17H12.57M17.43 17H20.5", cut: false },
+  { name: "line.3.horizontal.decrease", cat: "reglages", tags: ["filtrer", "trier", "affiner", "entonnoir"], p: "M3.5 7H20.5M6.75 12H17.25M10 17H14" },
+  { name: "pin", cat: "reglages", tags: ["épingler", "fixer", "punaise", "garder en haut"], e: "M7 3.5H17L15 6.5V10.5L17.5 14.5H6.5L9 10.5V6.5z", po: out("M12 14.43V21", "end"), cut: false },
+  { name: "moon", cat: "reglages", tags: ["mode sombre", "nuit", "ne pas déranger", "lune"], p: "M20 14.5A8.25 8.25 0 0 1 9.5 4A8.25 8.25 0 1 0 20 14.5z", pf: "=" },
+  { name: "paintbrush", cat: "reglages", tags: ["apparence", "thème", "pinceau", "personnaliser", "couleur"], e: "M3.5 20.5V18.5A6 6 0 0 1 9.5 12.5A3 3 0 0 1 12.5 15.5A5 5 0 0 1 7.5 20.5z", p: "M11.57 13.43L20.25 4.75", cut: false },
+  { name: "info.circle", cat: "statut", tags: ["information", "aide", "détails", "à propos"], e: CIRCLE, po: shard(12, 8.5, "foot", 1, 1.15) + out("M12 10.75V17", "start") },
+  { name: "questionmark.circle", cat: "statut", tags: ["aide", "question", "support", "inconnu"], e: CIRCLE, po: out("M9.67 8.31A2.75 2.75 0 0 1 12.25 6.5A2.75 2.75 0 0 1 15 9.25A2.75 2.75 0 0 1 12.25 12H12V13.5", "end") + shard(12, 15.5, "top", 1.1, 0.9) },
+  { name: "exclamationmark.circle", cat: "statut", tags: ["erreur", "attention", "important", "alerte"], e: CIRCLE, po: BANG },
+  { name: "exclamationmark.triangle", cat: "statut", tags: ["attention", "avertissement", "erreur", "danger", "warning"], e: "M12 4.5L20.66 19.5H3.34z", po: out("M12 9.75V12.75", "end") + shard(12, 15, "top", 1.1, 0.9) },
+  { name: "ellipsis.circle", cat: "statut", tags: ["plus d'options", "menu", "davantage", "en cours"], e: CIRCLE, po: [8, 12, 16].map((x) => disc(x, 12, 0.25, 0.5)).join("") },
+  { name: "nosign", cat: "statut", tags: ["interdit", "indisponible", "bloqué", "désactivé"], e: CIRCLE, p: "M5.64 5.64L18.36 18.36", keep: true },
+  { name: "lightbulb", cat: "statut", tags: ["idée", "astuce", "conseil", "inspiration"], e: "M9.5 16.5V14.45A6 6 0 1 1 14.5 14.45V16.5z", p: "M9.5 19H14.5M10.75 21.5H13.25", cut: false, fade: "p" },
+  { name: "gauge", cat: "statut", tags: ["jauge", "vitesse", "performance", "compteur", "mesure"], p: "M4.5 17A8 8 0 1 1 19.5 17M12.39 16.36L15 12", po: disc(12, 17, 0.75, 0.5) },
+  { name: "hourglass.bottomhalf.filled", cat: "statut", tags: ["chargement", "patienter", "en cours", "presque fini"], e: SAND_TOP + SAND_FOOT, f: SAND_FOOT, h: "M9.25 5H14.75V6.4L12 9.45 9.25 6.4z", p: PLATES, cut: false },
+  { name: "play", cat: "media", tags: ["lecture", "lire", "démarrer", "vidéo"], p: "M6.5 5V19L17.75 12z", pf: "=" },
+  { name: "pause", cat: "media", tags: ["pause", "suspendre", "arrêter"], p: "M7 5H10.5V19H7zM13.5 5H17V19H13.5z", pf: "=" },
+  { name: "stop", cat: "media", tags: ["stop", "arrêter", "fin"], p: "M5.5 5.5H18.5V18.5H5.5z", pf: "=" },
+  { name: "backward", cat: "media", tags: ["reculer", "précédent", "rembobiner", "piste précédente"], p: "M11.5 5.75L4 12 11.5 18.25zM20.25 5.75L12.75 12 20.25 18.25z", pf: "=" },
+  { name: "forward", cat: "media", tags: ["avancer", "suivant", "avance rapide", "piste suivante"], p: "M12.5 5.75L20 12 12.5 18.25zM3.75 5.75L11.25 12 3.75 18.25z", pf: "=" },
+  { name: "backward.end", cat: "media", tags: ["début", "piste précédente", "revenir au début"], p: "M5.5 5.5V18.5M19 5.5L9.5 12 19 18.5z", pf: "M4.75 5.5H6.25V18.5H4.75zM19 5.5L9.5 12 19 18.5z" },
+  { name: "forward.end", cat: "media", tags: ["fin", "piste suivante", "aller à la fin"], p: "M18.5 5.5V18.5M5 5.5L14.5 12 5 18.5z", pf: "M17.75 5.5H19.25V18.5H17.75zM5 5.5L14.5 12 5 18.5z" },
+  { name: "play.rectangle", cat: "media", tags: ["vidéo", "lecteur", "film", "regarder", "youtube"], e: RECTANGLE, c: "M10 8.5V15.5L15.75 12z" },
+  { name: "record.circle", cat: "media", tags: ["enregistrer", "rec", "capture", "en direct"], e: CIRCLE, f: circle(12, 12, 4), h: `${circle(12, 12, 5.75)}M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12z` },
+  { name: "shuffle", cat: "media", tags: ["aléatoire", "mélanger", "lecture aléatoire"], po: out("M3.5 7H7.5L15 17H20.5", "start") + out("M17 13.5L20.5 17L17 20.5") + out("M3.5 17H7.5L9.93 13.76", "start") + out("M12.57 10.24L15 7H20.5") + out("M17 3.5L20.5 7L17 10.5") },
+  { name: "repeat", cat: "media", tags: ["répéter", "boucle", "en boucle", "loop"], po: out("M4.5 12.5V11A4 4 0 0 1 8.5 7H19.5", "start") + out("M16 3.5L19.5 7L16 10.5") + out("M19.5 11.5V13A4 4 0 0 1 15.5 17H4.5", "start") + out("M8 13.5L4.5 17L8 20.5") },
+  { name: "speaker.wave.2", cat: "media", tags: ["son", "volume", "haut-parleur", "audio"], e: SPEAKER, p: "M15.13 9.04A5.5 5.5 0 0 1 15.13 14.96M18.5 6.88A9.5 9.5 0 0 1 18.5 17.12", cut: false, fade: "p" },
+  { name: "speaker.slash", cat: "media", tags: ["muet", "son coupé", "silence", "mute"], e: SPEAKER, p: "M15.5 9.25L21 14.75M21 9.25L15.5 14.75", cut: false },
+  { name: "mic", cat: "media", tags: ["micro", "dictée", "enregistrer", "voix"], e: MIC, p: STAND, cut: false, fade: "p" },
+  { name: "mic.slash", cat: "media", tags: ["micro coupé", "muet", "silence"], e: MIC, p: STAND + SLASH, keep: true, fade: "e" },
+  { name: "camera", cat: "media", tags: ["appareil photo", "capturer", "prendre une photo"], e: "M3.5 19V7H7.5L9 4.5H15L16.5 7A4 4 0 0 1 20.5 11V19z", p: circle(12, 12.75, 3.25) },
+  { name: "photo", cat: "media", tags: ["image", "photo", "galerie", "illustration"], e: surface(3.5, 4.5, 20.5, 19.5), c: "M3.5 16.5L8.5 11.5 13.5 16.5 17 13 20.5 16.5", co: disc(15.5, 9.25, 0.6, 0.35) },
+  { name: "music.note", cat: "media", tags: ["musique", "note", "audio", "chanson"], p: "M9 17.75V4.5H15A4 4 0 0 1 19 8.5V17.75", f: circle(6.5, 17.75, 2.5) + circle(16.5, 17.75, 2.5) },
+  { name: "waveform", cat: "media", tags: ["forme d'onde", "audio", "son", "podcast", "égaliseur"], p: "M4 9.5V14.5M8 6V18M12 3V21M16 8V16M20 9.5V14.5" },
+  { name: "film", cat: "media", tags: ["film", "cinéma", "vidéo", "pellicule"], e: surface(3, 4, 21, 20), c: "M7 4V20M17 4.21V20M3 9.5H7M3 14.5H7M17 9.5H21M17 14.5H21" },
+  { name: "sun.max", cat: "meteo", tags: ["soleil", "mode clair", "luminosité", "jour"], e: circle(12, 12, 4), p: "M12 2V5M12 19V22M2 12H5M19 12H22M4.93 4.93L7.05 7.05M16.95 16.95L19.07 19.07M4.93 19.07L7.05 16.95M16.95 7.05L19.07 4.93", cut: false, fade: "p" },
   { name: "cloud", cat: "meteo", tags: ["nuage", "météo", "icloud", "synchronisation"], e: CLOUD },
-  { name: "cloud.arrow.up", cat: "meteo", tags: ["téléverser", "sauvegarde cloud", "upload", "envoyer vers le cloud"], e: CLOUD, c: "M12 16v-6M9.5 12.5 12 10l2.5 2.5" },
-  { name: "cloud.arrow.down", cat: "meteo", tags: ["télécharger du cloud", "restaurer", "download", "synchroniser"], e: CLOUD, c: "M12 10v6M9.5 13.5 12 16l2.5-2.5" },
-  { name: "cloud.rain", cat: "meteo", tags: ["pluie", "averse", "météo"], e: CLOUD_HI, p: "M8.5 18.5v2.5M12 18.5v2.5M15.5 18.5v2.5", cut: false, fade: "p" },
-  { name: "cloud.bolt", cat: "meteo", tags: ["orage", "éclair", "tempête", "météo"], e: CLOUD_HI, p: "M13 16l-2 3h3l-2 3", cut: false, fade: "p" },
-  { name: "snowflake", cat: "meteo", tags: ["neige", "froid", "flocon", "hiver", "climatisation"], p: "M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M12 3l-2.5 1.5M12 3l2.5 1.5M12 21l-2.5-1.5M12 21l2.5-1.5" },
-  { name: "wind", cat: "meteo", tags: ["vent", "air", "brise", "ventilation"], p: "M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7a2.5 2.5 0 1 1-2.5 2.5" },
-  { name: "thermometer", cat: "meteo", tags: ["température", "chaleur", "fièvre", "degrés"], e: "M9.5 14.5V5a2.5 2.5 0 0 1 5 0v9.5a4 4 0 1 1-5 0z", c: "M12 8.5v8.5" },
-  { name: "umbrella", cat: "meteo", tags: ["parapluie", "pluie", "protection", "assurance"], e: "M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z", p: "M12 12v6.5a2 2 0 0 0 4 0", cut: false, fade: "p" },
-  { name: "drop", cat: "meteo", tags: ["goutte", "eau", "pluie", "humidité", "encre"], p: "M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z", pf: "=" },
-  { name: "flame", cat: "meteo", tags: ["feu", "tendance", "populaire", "chaud", "flamme"], p: "M12 20a6 6 0 0 0 6-6c0-3.5-2.5-5.5-3.5-8.5-1 1.5-1.5 2.5-1.5 4-1-1-1.5-3-1.5-5.5C8.5 6 6 9 6 14a6 6 0 0 0 6 6z", pf: "=" },
+  { name: "cloud.arrow.up", cat: "meteo", tags: ["téléverser", "sauvegarde cloud", "upload", "envoyer vers le cloud"], e: CLOUD, co: out("M12 16V10", "start") + out("M9 13L12 10L15 13") },
+  { name: "cloud.arrow.down", cat: "meteo", tags: ["télécharger du cloud", "restaurer", "download", "synchroniser"], e: CLOUD, co: out("M12 9V15", "start") + out("M9 12L12 15L15 12") },
+  { name: "cloud.rain", cat: "meteo", tags: ["pluie", "averse", "météo"], e: CLOUD_HIGH, po: [8, 12, 16].map((x) => out(`M${x} 18.75V21.5`, "both")).join(""), cut: false, fade: "p" },
+  { name: "cloud.bolt", cat: "meteo", tags: ["orage", "éclair", "tempête", "météo"], e: CLOUD_HIGH, po: out("M13 15.93L11 19H14L12 22"), cut: false, fade: "p" },
+  { name: "snowflake", cat: "meteo", tags: ["neige", "froid", "flocon", "hiver", "climatisation"], p: `M12 3V21M${polar(9, -30)}L${polar(9, 150)}M${polar(9, 30)}L${polar(9, 210)}${Array.from({ length: 6 }, (_, i) => `M${polar(8.07, i * 60 - 106.2)}L${polar(5.5, i * 60 - 90)}L${polar(8.07, i * 60 - 73.8)}`).join("")}` },
+  { name: "wind", cat: "meteo", tags: ["vent", "air", "brise", "ventilation"], po: out("M3 8.5H14.5A2.75 2.75 0 0 0 17.25 5.75A2.75 2.75 0 0 0 14.5 3H12.5", "end") + out("M3 12.5H17.5A3 3 0 0 1 20.5 15.5A3 3 0 0 1 17.5 18.5H15.5", "end") + out("M3 16.5H9.5A2.5 2.5 0 0 1 12 19A2.5 2.5 0 0 1 9.5 21.5H7.5", "end") },
+  { name: "thermometer", cat: "meteo", tags: ["température", "chaleur", "fièvre", "degrés"], e: "M9.5 14.5V5A2.5 2.5 0 0 1 14.5 5V14.5A4 4 0 1 1 9.5 14.5z", co: out("M12 17.04V8.5", "end") + disc(12, 17.62, 0.6, 0.5) },
+  { name: "umbrella", cat: "meteo", tags: ["parapluie", "pluie", "protection", "assurance"], e: "M3 12A9 9 0 0 1 21 12z", po: out("M12 11.93V18.5A2.25 2.25 0 0 0 14.25 20.75A2.25 2.25 0 0 0 16.5 18.5V17.5", "end"), cut: false, fade: "p" },
+  { name: "drop", cat: "meteo", tags: ["goutte", "eau", "pluie", "humidité", "encre"], p: "M12 3.75L17.02 10.53A6.25 6.25 0 1 1 6.98 10.53z", pf: "=" },
+  { name: "flame", cat: "meteo", tags: ["feu", "tendance", "populaire", "chaud", "flamme"], p: "M5.5 14.5A11.05 11.05 0 0 1 8 7.5L10.25 10 13.25 3.25A14.68 14.68 0 0 1 18.5 14.5A6.5 6.5 0 0 1 12 21A6.5 6.5 0 0 1 5.5 14.5z", pf: "=" },
   { name: "circle", cat: "formes", tags: ["cercle", "rond", "point", "statut"], p: CIRCLE, pf: "=" },
-  { name: "square", cat: "formes", tags: ["carré", "case", "arrêt"], p: SQ, pf: "=" },
-  { name: "triangle", cat: "formes", tags: ["triangle", "delta", "avertissement"], p: "M12 4.5 20.5 19H3.5z", pf: "=" },
-  { name: "diamond", cat: "formes", tags: ["losange", "diamant", "joyau"], p: "M12 3l9 9-9 9-9-9z", pf: "=" },
-  { name: "hexagon", cat: "formes", tags: ["hexagone", "polygone", "badge"], p: "M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z", pf: "=" },
-  { name: "capsule", cat: "formes", tags: ["capsule", "pilule", "bouton", "gélule"], p: rr(3, 7, 18, 10, 5), pf: "=" },
-  { name: "rectangle", cat: "formes", tags: ["rectangle", "cadre", "paysage"], p: rr(3, 5.5, 18, 13, 2.5), pf: "=" },
+  { name: "square", cat: "formes", tags: ["carré", "case", "arrêt"], p: SQUARE, pf: "=" },
+  { name: "triangle", cat: "formes", tags: ["triangle", "delta", "avertissement"], p: "M12 4.5L20.66 19.5H3.34z", pf: "=" },
+  { name: "diamond", cat: "formes", tags: ["losange", "diamant", "joyau"], p: "M12 3L21 12 12 21 3 12z", pf: "=" },
+  { name: "hexagon", cat: "formes", tags: ["hexagone", "polygone", "badge"], p: "M12 3L19.79 7.5V16.5L12 21 4.21 16.5V7.5z", pf: "=" },
+  { name: "capsule", cat: "formes", tags: ["capsule", "pilule", "bouton", "gélule"], p: "M8 7H16A5 5 0 0 1 16 17H8A5 5 0 0 1 8 7z", pf: "=" },
+  { name: "rectangle", cat: "formes", tags: ["rectangle", "cadre", "paysage"], p: surface(3, 5.5, 21, 18.5), pf: "=" },
   { name: "seal", cat: "formes", tags: ["sceau", "badge", "certifié", "macaron"], p: SEAL, pf: "=" },
-  { name: "circle.lefthalf.filled", cat: "formes", tags: ["contraste", "thème", "moitié", "apparence", "clair sombre"], e: CIRCLE, f: "M12 3a9 9 0 0 0 0 18z" },
+  { name: "circle.lefthalf.filled", cat: "formes", tags: ["contraste", "thème", "moitié", "apparence", "clair sombre"], e: CIRCLE, f: "M12 3A9 9 0 0 0 12 21z", h: "M12 [3 1]A[9 -1] [9 -1] 0 0 1 12 [21 -1]z" },
   { name: "circle.grid.3x3", cat: "formes", tags: ["applications", "lanceur", "grille de points", "menu"], e: [5.5, 12, 18.5].flatMap((y) => [5.5, 12, 18.5].map((x) => circle(x, y, 1.75))).join("") },
-  { name: "rectangle.3.group", cat: "formes", tags: ["tableau de bord", "disposition", "dashboard", "mise en page"], e: `${rr(3, 4, 8, 7, 1.5)}${rr(13, 4, 8, 16, 1.5)}${rr(3, 13, 8, 7, 1.5)}` },
-  { name: "rectangle.split.2x1", cat: "formes", tags: ["colonnes", "séparer", "vue divisée", "côte à côte"], e: rr(3, 5, 18, 14, 2.5), c: "M12 5v14" },
-  { name: "square.3.layers.3d", cat: "formes", tags: ["calques", "couches", "empiler", "niveaux"], e: "M4 8.5 12 4l8 4.5-8 4.5z", p: "M4 12.5 12 17l8-4.5M4 16.5 12 21l8-4.5", cut: false, fade: "p" },
-  { name: "square.on.square", cat: "formes", tags: ["superposer", "dupliquer", "copie", "calque"], e: rr(8.5, 8.5, 12, 12, 2), p: "M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3", pf: "M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3v-5a2 2 0 0 1 2-2z", fade: "p" },
-  { name: "gamecontroller", cat: "manette", tags: ["manette", "jeu", "gamepad", "console"], e: "M7 7h10a5 5 0 0 1 5 5.5l-.7 3.6a2.3 2.3 0 0 1-4 1.1L15.6 15H8.4l-1.7 2.2a2.3 2.3 0 0 1-4-1.1L2 12.5A5 5 0 0 1 7 7z", c: "M7.5 11h3M9 9.5v3M15 10.75v.01M17.25 12.5v.01" },
-  { name: "gamecontroller.grips", cat: "manette", tags: ["manette", "xbox", "poignées", "sticks décalés", "gamepad"], e: "M8.5 5h7a5 5 0 0 1 4.9 4l1.1 6.3a3 3 0 0 1-5.3 2.2L14.8 15.5H9.2l-1.4 2a3 3 0 0 1-5.3-2.2L3.6 9A5 5 0 0 1 8.5 5z", c: `${circle(8, 9.75, 1.75)}${dot(13.75, 12)}M15 8.25h.01M17.25 10.25h.01` },
-  { name: "gamecontroller.touchpad", cat: "manette", tags: ["manette", "playstation", "ps5", "dualsense", "pavé tactile", "gamepad"], e: "M8 5.25h8l2.2 2.4a3.5 3.5 0 0 1 2.4 2.7l1.2 6.2a2.6 2.6 0 0 1-4.9 1.3L15.5 15.25h-7l-1.4 2.6a2.6 2.6 0 0 1-4.9-1.3l1.2-6.2a3.5 3.5 0 0 1 2.4-2.7z", c: `M9 5.25v2.5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-2.5${dot(6.25, 10.25)}${dot(17.75, 10.25)}${dot(9.75, 12)}${dot(14.25, 12)}` },
-  { name: "dpad", cat: "manette", tags: ["croix directionnelle", "d-pad", "directions", "navigation spatiale"], e: DPAD, c: DPAD_C },
-  { name: "dpad.up", cat: "manette", tags: ["d-pad haut", "direction haut", "appuyé"], e: DPAD, c: DPAD_C, f: "M9 3h6v6H9z" },
-  { name: "dpad.down", cat: "manette", tags: ["d-pad bas", "direction bas", "appuyé"], e: DPAD, c: DPAD_C, f: "M9 15h6v6H9z" },
-  { name: "dpad.left", cat: "manette", tags: ["d-pad gauche", "direction gauche", "appuyé"], e: DPAD, c: DPAD_C, f: "M3 9h6v6H3z" },
-  { name: "dpad.right", cat: "manette", tags: ["d-pad droite", "direction droite", "appuyé"], e: DPAD, c: DPAD_C, f: "M15 9h6v6h-6z" },
-  { name: "a.circle", cat: "manette", tags: ["bouton a", "confirmer", "valider", "manette"], e: CIRCLE, c: "M8.5 15.5 12 8l3.5 7.5M9.67 13h4.66" },
-  { name: "b.circle", cat: "manette", tags: ["bouton b", "retour", "annuler", "manette"], e: CIRCLE, c: "M9.5 8.5h3a1.75 1.75 0 0 1 0 3.5h-3zm0 3.5h3.5a1.75 1.75 0 0 1 0 3.5H9.5z" },
-  { name: "x.circle", cat: "manette", tags: ["bouton x", "action", "manette", "xbox"], e: CIRCLE, c: "M9.25 8.5l5.5 7M14.75 8.5l-5.5 7" },
-  { name: "y.circle", cat: "manette", tags: ["bouton y", "action secondaire", "manette"], e: CIRCLE, c: "M9.5 8.5l2.5 4 2.5-4M12 12.5v3" },
-  { name: "triangle.circle", cat: "manette", tags: ["bouton triangle", "playstation", "manette"], e: CIRCLE, c: "M12 8l4 7H8z" },
-  { name: "square.circle", cat: "manette", tags: ["bouton carré", "playstation", "manette"], e: CIRCLE, c: rr(8.5, 8.5, 7, 7, 1) },
+  { name: "rectangle.3.group", cat: "formes", tags: ["tableau de bord", "disposition", "dashboard", "mise en page"], e: surface(3.5, 4, 10.5, 10.5) + surface(13.5, 4, 20.5, 20) + surface(3.5, 13.5, 10.5, 20) },
+  { name: "rectangle.split.2x1", cat: "formes", tags: ["colonnes", "séparer", "vue divisée", "côte à côte"], e: RECTANGLE, c: "M12 5V19" },
+  { name: "square.3.layers.3d", cat: "formes", tags: ["calques", "couches", "empiler", "niveaux"], e: "M4 8.5L12 4 20 8.5 12 13z", p: "M4 12.5L12 17 20 12.5M4 16.5L12 21 20 16.5", cut: false, fade: "p" },
+  { name: "square.on.square", cat: "formes", tags: ["superposer", "dupliquer", "copie", "calque"], e: surface(8.5, 8.5, 20.5, 20.5), p: UNDER, pf: `${UNDER}H8.5z`, fade: "p" },
+  { name: "gamecontroller", cat: "manette", tags: ["manette", "jeu", "gamepad", "console"], e: "M4.75 6H15.5A4.5 4.5 0 0 1 19.9 9.56L21.75 18.25H18L15.25 14.25H8.75L6 18.25H2.25z", c: "M8.25 8.5V12M6.5 10.25H10", co: disc(16.75, 9.4, 0.1, 0.5) + disc(14.25, 11.1, 0.1, 0.5) },
+  { name: "gamecontroller.grips", cat: "manette", tags: ["manette", "xbox", "poignées", "sticks décalés", "gamepad"], e: PAD, c: circle(8, 9.5, 1.75), co: disc(13, 11.75, 0.35, 0.5) + disc(14.5, 8.25, 0.1, 0.5) + disc(16.75, 10.1, 0.1, 0.5) },
+  { name: "gamecontroller.touchpad", cat: "manette", tags: ["manette", "playstation", "ps5", "dualsense", "pavé tactile", "gamepad"], e: PAD, c: "M9.5 5V8.5H14.5V5", co: [[6.75, 9], [17.25, 9], [9.25, 11.9], [14.75, 11.9]].map(([x, y]) => disc(x, y, 0.1, 0.5)).join("") },
+  { name: "dpad", cat: "manette", tags: ["croix directionnelle", "d-pad", "directions", "navigation spatiale"], e: DPAD, co: arm(0, -1) + arm(0, 1) + arm(-1, 0) + arm(1, 0) },
+  { name: "dpad.up", cat: "manette", tags: ["d-pad haut", "direction haut", "appuyé"], e: DPAD, f: "M9 3H15V[9 .5]H9z", h: arm(0, -1) },
+  { name: "dpad.down", cat: "manette", tags: ["d-pad bas", "direction bas", "appuyé"], e: DPAD, f: "M9 [15 -.5]H15V21H9z", h: arm(0, 1) },
+  { name: "dpad.left", cat: "manette", tags: ["d-pad gauche", "direction gauche", "appuyé"], e: DPAD, f: "M3 9H[9 .5]V15H3z", h: arm(-1, 0) },
+  { name: "dpad.right", cat: "manette", tags: ["d-pad droite", "direction droite", "appuyé"], e: DPAD, f: "M[15 -.5] 9H21V15H[15 -.5]z", h: arm(1, 0) },
+  { name: "a.circle", cat: "manette", tags: ["bouton a", "confirmer", "valider", "manette"], ...button("A") },
+  { name: "b.circle", cat: "manette", tags: ["bouton b", "retour", "annuler", "manette"], ...button("B", 9.75) },
+  { name: "x.circle", cat: "manette", tags: ["bouton x", "action", "manette", "xbox"], ...button("X") },
+  { name: "y.circle", cat: "manette", tags: ["bouton y", "action secondaire", "manette"], ...button("Y") },
+  { name: "triangle.circle", cat: "manette", tags: ["bouton triangle", "playstation", "manette"], e: CIRCLE, c: "M12 7.5L16 14.5H8z" },
+  { name: "square.circle", cat: "manette", tags: ["bouton carré", "playstation", "manette"], e: CIRCLE, c: "M8.5 8.5H15.5V15.5H8.5z" },
   { name: "circle.circle", cat: "manette", tags: ["bouton rond", "playstation", "manette"], e: CIRCLE, c: circle(12, 12, 3.75) },
-  { name: "l.joystick", cat: "manette", tags: ["stick gauche", "joystick", "analogique", "manette"], e: CIRCLE, c: txt("L", 10, 9) },
-  { name: "r.joystick", cat: "manette", tags: ["stick droit", "joystick", "analogique", "manette"], e: CIRCLE, c: txt("R", 10, 9) },
-  { name: "l1.rectangle.roundedbottom", cat: "manette", tags: ["L1", "gâchette", "bouton d'épaule", "manette"], e: BTN_B, c: txt("L1", 6.75, 9.25, 1, 2.5) },
-  { name: "r1.rectangle.roundedbottom", cat: "manette", tags: ["R1", "gâchette", "bouton d'épaule", "manette"], e: BTN_B, c: txt("R1", 6.75, 9.25, 1, 2.5) },
-  { name: "l2.rectangle.roundedtop", cat: "manette", tags: ["L2", "gâchette", "bouton d'épaule", "manette"], e: BTN_T, c: txt("L2", 6.75, 8.75, 1, 2.5) },
-  { name: "r2.rectangle.roundedtop", cat: "manette", tags: ["R2", "gâchette", "bouton d'épaule", "manette"], e: BTN_T, c: txt("R2", 6.75, 8.75, 1, 2.5) },
-  { name: "lb.rectangle.roundedbottom", cat: "manette", tags: ["LB", "bumper", "xbox", "manette"], e: BTN_B, c: txt("LB", 6.75, 9.25, 1, 2.5) },
-  { name: "rb.rectangle.roundedbottom", cat: "manette", tags: ["RB", "bumper", "xbox", "manette"], e: BTN_B, c: txt("RB", 6.75, 9.25, 1, 2.5) },
-  { name: "lt.rectangle.roundedtop", cat: "manette", tags: ["LT", "gâchette", "xbox", "manette"], e: BTN_T, c: txt("LT", 6.75, 8.75, 1, 2.5) },
-  { name: "rt.rectangle.roundedtop", cat: "manette", tags: ["RT", "gâchette", "xbox", "manette"], e: BTN_T, c: txt("RT", 6.75, 8.75, 1, 2.5) },
-  { name: "zl.rectangle.roundedtop", cat: "manette", tags: ["ZL", "gâchette", "switch", "manette"], e: BTN_T, c: txt("ZL", 6.75, 8.75, 1, 2.5) },
-  { name: "zr.rectangle.roundedtop", cat: "manette", tags: ["ZR", "gâchette", "switch", "manette"], e: BTN_T, c: txt("ZR", 6.75, 8.75, 1, 2.5) },
-  { name: "line.3.horizontal.circle", cat: "manette", tags: ["bouton menu", "options", "start", "manette"], e: CIRCLE, c: "M8 9h8M8 12h8M8 15h8" },
-  { name: "house.circle", cat: "manette", tags: ["bouton home", "accueil", "guide", "manette"], e: CIRCLE, c: "M8 11.25 12 7.75l4 3.5v4a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z" },
-  { name: "trophy", cat: "manette", tags: ["trophée", "victoire", "récompense", "classement", "succès", "achievement"], e: "M7.5 3.5h9V9a4.5 4.5 0 0 1-9 0z", p: "M7.5 5.5h-3V7a3 3 0 0 0 3.11 3M16.5 5.5h3V7a3 3 0 0 1-3.11 3M12 13.5v3M8 20.5h8M9.5 16.5h5v4h-5z", cut: false },
-  { name: "dice", cat: "manette", tags: ["dé", "hasard", "aléatoire", "jeu de société", "chance"], e: rr(3.5, 3.5, 17, 17, 3.5), c: "M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" },
-  { name: "gamecontroller.split", cat: "manette", tags: ["manette", "switch", "nintendo", "joy-con", "console portable", "écran"], e: rr(2.5, 6.5, 19, 11, 3), c: "M8 6.5v11M16 6.5v11M5.25 10h.01M5.25 14h.01M18.75 10h.01M18.75 14h.01" },
-  { name: "crown", cat: "objets", tags: ["couronne", "premium", "vip", "roi", "abonnement"], e: "M3.5 17.5 3 7l4.5 3.5L12 4.5l4.5 6L21 7l-.5 10.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z", c: "M3.36 14.5h17.28" },
-  { name: "rocket", cat: "objets", tags: ["fusée", "lancer", "démarrage", "déploiement", "startup", "publier"], e: "M12 3c3 2 4.5 6 4.5 10v3.5l-4.5 3-4.5-3V13C7.5 9 9 5 12 3zM7.5 12.5 4 16v4l3.5-3.5zM16.5 12.5 20 16v4l-3.5-3.5z", c: circle(12, 10, 1.75), p: "M12 19.5v2", cut: false },
-  { name: "scope", cat: "objets", tags: ["cible", "objectif", "viser", "précision", "focus"], p: `${circle(12, 12, 8.5)}${circle(12, 12, 4)}M12 2v3M12 19v3M2 12h3M19 12h3` },
-  { name: "wand.and.stars", cat: "objets", tags: ["baguette", "magie", "IA", "retouche automatique", "améliorer", "auto"], p: "M3.5 20.5l9-9", f: "M16 3l1.2 2.8L20 7l-2.8 1.2L16 11l-1.2-2.8L12 7l2.8-1.2zM19 12l.65 1.6 1.6.65-1.6.65-.65 1.6-.65-1.6-1.6-.65 1.6-.65zM6.5 4l.65 1.6 1.6.65-1.6.65-.65 1.6-.65-1.6-1.6-.65 1.6-.65z" },
-  { name: "cursorarrow", cat: "objets", tags: ["curseur", "pointeur", "souris", "cliquer", "sélectionner"], p: "M5.5 4.5 19 11l-6 1.5-3 5.5z", pf: "=" },
-  { name: "leaf", cat: "objets", tags: ["feuille", "écologie", "nature", "durable", "bio", "vert"], e: "M20 4c-8 0-14 4-15.5 12 3 1.5 6 1.5 8.5 0 4-2.5 6.5-7 7-12z", c: "M5.5 19.5c3-5 6-8.5 10-11.5" },
-  { name: "graduationcap", cat: "objets", tags: ["diplôme", "formation", "apprentissage", "école", "tutoriel", "cours"], e: "M2.5 9.5 12 5l9.5 4.5L12 14z", p: "M6 11.16v5.34c1.5 1.5 3.5 2.5 6 2.5s4.5-1 6-2.5v-5.34M21.5 9.5v6", cut: false, fade: "p" },
-  { name: "book", cat: "objets", tags: ["livre", "documentation", "lecture", "guide", "manuel", "docs"], e: "M3.5 5.5A1.5 1.5 0 0 1 5 4h4.5A2.5 2.5 0 0 1 12 6.5v14A2.5 2.5 0 0 0 9.5 18H5a1.5 1.5 0 0 1-1.5-1.5zM20.5 5.5A1.5 1.5 0 0 0 19 4h-4.5A2.5 2.5 0 0 0 12 6.5v14A2.5 2.5 0 0 1 14.5 18H19a1.5 1.5 0 0 0 1.5-1.5z" },
-  { name: "ticket", cat: "objets", tags: ["billet", "ticket", "événement", "entrée", "coupon", "réservation"], e: "M3.5 8A1.5 1.5 0 0 1 5 6.5h14A1.5 1.5 0 0 1 20.5 8v2a2 2 0 0 0 0 4v2a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 16v-2a2 2 0 0 0 0-4z", c: "M9 6.5v11" },
-  { name: "fork.knife", cat: "objets", tags: ["restaurant", "repas", "manger", "cuisine", "couverts"], p: "M6 3.5v6a2 2 0 0 0 4 0v-6M8 9.5v11M17.5 3.5c-2 1.5-3.5 4.5-3.5 8v2h3.5zM17.5 13.5v7" },
-  { name: "mug", cat: "objets", tags: ["café", "tasse", "pause", "boisson", "thé"], e: "M3.5 5h11v8a4 4 0 0 1-4 4H7.5a4 4 0 0 1-4-4z", p: "M14.5 7.5H17a2.5 2.5 0 0 1 0 5h-2.5M5 19h10", cut: false },
-  { name: "cross.case", cat: "objets", tags: ["santé", "médical", "premiers secours", "trousse", "pharmacie", "urgence"], e: rr(3, 7.5, 18, 12.5, 2), c: "M12 11v5M9.5 13.5h5", p: "M8.5 7.5V6a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 6v1.5", cut: false },
-  { name: "pawprint", cat: "objets", tags: ["animal", "patte", "chien", "chat", "vétérinaire"], e: `M12 11.5c-3 0-5.5 2.5-5.5 5s2 4 5.5 4 5.5-1.5 5.5-4-2.5-5-5.5-5z${circle(5.5, 10, 2)}${circle(18.5, 10, 2)}${circle(9, 5.5, 2)}${circle(15, 5.5, 2)}` },
-  { name: "moon.stars", cat: "objets", tags: ["nuit", "sommeil", "mode nuit", "étoiles", "coucher"], p: "M17 15.5A7 7 0 0 1 8.5 7a7 7 0 1 0 8.5 8.5z", pf: "=", f: "M17.5 3l.95 2.3 2.3.95-2.3.95-.95 2.3-.95-2.3-2.3-.95 2.3-.95zM20 10l.6 1.4L22 12l-1.4.6L20 14l-.6-1.4L18 12l1.4-.6z" },
-  { name: "equal", cat: "objets", tags: ["égal", "identique", "équivalent", "mathématiques"], p: "M5 9.5h14M5 14.5h14" },
-  { name: "face.bubble", cat: "marques", tags: ["discord", "bot", "communauté", "chat vocal", "serveur", "assistant"], e: "M7 3.5h10A4.5 4.5 0 0 1 21.5 8v5a4.5 4.5 0 0 1-4.5 4.5h-5.5L7 20.5V17.5A4.5 4.5 0 0 1 2.5 13V8A4.5 4.5 0 0 1 7 3.5z", c: `${dot(9, 10.5)}${dot(15, 10.5)}` },
-  { name: "cat.circle", cat: "marques", tags: ["github", "chat", "dépôt", "open source", "code source"], e: CIRCLE, c: "M7.5 7.5V13a4.5 4.5 0 0 0 9 0V7.5L14 10h-4zM10.5 13h.01M13.5 13h.01" },
-  { name: "arrow.branch.diamond", cat: "marques", tags: ["git", "versionnage", "branche", "commit", "contrôle de version"], e: "M12 2.5 21.5 12 12 21.5 2.5 12z", c: `${dot(10, 8.5)}${dot(10, 15.5)}${dot(14.5, 11)}M10 9v6M14.5 11.5a2.5 2.5 0 0 1-2.5 2.5H10` },
-  { name: "fox", cat: "marques", tags: ["gitlab", "firefox", "renard", "navigateur", "animal"], e: "M4 5 8.5 8.5h7L20 5l-1 8.5a7 7 0 0 1-14 0z", c: "M9.5 12h.01M14.5 12h.01M11 15.5l1 1.5 1-1.5" },
-  { name: "bird", cat: "marques", tags: ["twitter", "oiseau", "tweet", "gazouillis", "animal"], e: "M4.5 19c0-5 3-8.5 7-8.5h1V8.5a3 3 0 0 1 6 0v1.2l2.5 1.3-2.5.5V14a5 5 0 0 1-5 5z", c: "M16.5 8.5v.01M8 16.5c2.5 0 4.5-1.5 5.5-4" },
-  { name: "butterfly", cat: "marques", tags: ["bluesky", "papillon", "réseau social", "animal"], e: "M12 9c-1.5-3-4-4.5-6.5-4.5C3 4.5 3 8 4.5 10c1.25 1.7 4.5 2.25 7.5 2.25zM12 9c1.5-3 4-4.5 6.5-4.5C21 4.5 21 8 19.5 10c-1.25 1.7-4.5 2.25-7.5 2.25zM12 12.25c-3.5.25-6 1.25-6.5 3-.5 2 .5 4 2.5 4.25 2 .25 3.5-2 4-5zM12 12.25c3.5.25 6 1.25 6.5 3 .5 2-.5 4-2.5 4.25-2 .25-3.5-2-4-5z", p: "M12 6.5V19M10.5 3.5l1.5 3 1.5-3", keep: true },
-  { name: "penguin", cat: "marques", tags: ["linux", "manchot", "pingouin", "animal", "système"], e: "M12 3c-3.5 0-5.5 3-5.5 7v3c-1.5 1-2.5 3-2.5 5 0 1.5.5 2.5 1.5 3h13c1-.5 1.5-1.5 1.5-3 0-2-1-4-2.5-5v-3c0-4-2-7-5.5-7z", c: "M12 10.5c-2 0-3.5 2-3.5 5v5.5h7V15.5c0-3-1.5-5-3.5-5zM10 7.5h.01M14 7.5h.01", p: "M11 9.5h2l-1 1.5z", cut: false },
-  { name: "robot", cat: "marques", tags: ["android", "bot", "IA", "automate", "assistant"], e: rr(4.5, 8.5, 15, 12, 3), c: "M9 14h.01M15 14h.01M9.5 17.5h5", p: `M12 8.5V6.25${circle(12, 4.5, 1.75)}M2 13v3M22 13v3`, cut: false },
-  { name: "apple", cat: "marques", tags: ["apple", "pomme", "fruit", "santé", "nutrition"], e: "M12 7.5c2.5-1.5 6 0 6.5 4 .5 3.5-1.5 8-4 9.5-1 .5-1.5.5-2.5 0-1 .5-1.5.5-2.5 0-2.5-1.5-4.5-6-4-9.5.5-4 4-5.5 6.5-4z", f: "M12 7.5c-.5-3 1.25-5.25 4.25-5.5.25 3.25-1.5 5.25-4.25 5.5z" },
-  { name: "briefcase", cat: "marques", tags: ["linkedin", "mallette", "travail", "emploi", "professionnel", "portfolio"], e: rr(3, 7.5, 18, 12, 2), c: "M3 12.5h18M12 12.5v2.5", p: "M8.5 7.5V6a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 6v1.5", cut: false },
-  { name: "cube.stack", cat: "marques", tags: ["docker", "conteneurs", "pile", "empiler", "infrastructure"], p: "M9 4.5h6v5h3v5h3v5H3v-5h3v-5h3zM9 9.5h6M12 9.5v5M6 14.5h12M9 14.5v5M15 14.5v5", pf: `${rr(9.42, 4.5, 5.17, 4.17, 0.75)}${rr(6.21, 9.92, 5.17, 4.17, 0.75)}${rr(12.62, 9.92, 5.17, 4.17, 0.75)}${rr(3, 15.33, 5.17, 4.17, 0.75)}${rr(9.42, 15.33, 5.17, 4.17, 0.75)}${rr(15.83, 15.33, 5.17, 4.17, 0.75)}` },
-  { name: "phone.bubble.left", cat: "marques", tags: ["whatsapp", "appel", "messagerie", "téléphone", "contact"], e: "M12 3.5c4.7 0 8.5 3.4 8.5 7.5s-3.8 7.5-8.5 7.5c-1.3 0-2.5-.2-3.6-.7L4 20l1.4-3.6C4.2 15 3.5 13.1 3.5 11c0-4.1 3.8-7.5 8.5-7.5z", c: "M8.75 8.5l1.05-1.05.65.65L9.4 9.15zM14.5 14.25l1.05-1.05-.65-.65-1.05 1.05zM8.75 8.5a5 5 0 0 0 5.75 5.75" },
-  { name: "dot.radiowaves.upright", cat: "marques", tags: ["rss", "flux", "abonnement", "podcast", "fil"], p: "M6.5 6.5A11 11 0 0 1 17.5 17.5M6.5 11a6.5 6.5 0 0 1 6.5 6.5", f: circle(7.75, 16.25, 1.75) },
-  { name: "pen.nib", cat: "marques", tags: ["figma", "plume", "stylo", "design vectoriel", "tracé", "dessin"], e: "M12 3 6 9v6l6 6 6-6V9z", c: `${circle(12, 12, 1.6)}M12 13.6V21` },
-  { name: "music.note.circle", cat: "marques", tags: ["spotify", "musique", "lecture", "playlist", "audio"], e: CIRCLE, c: `M10.5 15V8l5-1v6.5${dot(9.6, 15, 0.9)}${dot(14.6, 13.5, 0.9)}` },
-  { name: "figure.stand", cat: "vetements", tags: ["corps", "silhouette", "debout", "personnage", "morphologie"], p: `${circle(12, 4.75, 2.25)}M12 9v6M12 15l-3.25 6M12 15l3.25 6M6.5 13.5 12 10.5l5.5 3` },
-  { name: "hair", cat: "vetements", tags: ["cheveux", "coiffure", "mèche", "coupe", "personnage"], e: "M12 3.5c-4.4 0-7.5 3.2-7.5 7.5v8.5h3V12c2.5 0 5-1 6.5-3 .5 1.5 1.25 2.5 2.5 3v7.5h3V11c0-4.3-3.1-7.5-7.5-7.5z", p: "M7.5 12v1.5a4.5 4.5 0 0 0 9 0V12", cut: false },
-  { name: "helmet", cat: "vetements", tags: ["casque", "chapeau", "couvre-chef", "tête", "tenue"], e: "M4.5 16.5v-2a7.5 7.5 0 0 1 15 0v2z", c: "M12 7v4.5", p: "M2.5 16.5h19", cut: false },
-  { name: "tshirt", cat: "vetements", tags: ["t-shirt", "haut", "maillot", "vêtement", "tenue"], e: "M9 4 4 6.5l-1.5 4 3 1.5 1-2V20h11V10l1 2 3-1.5-1.5-4L15 4c-.5 1.5-1.5 2.5-3 2.5S9.5 5.5 9 4z" },
-  { name: "jacket", cat: "vetements", tags: ["veste", "pull", "manteau", "torse", "par-dessus", "tenue"], e: "M9 3.5 4.5 5.5 3 9.5V20h18V9.5l-1.5-4L15 3.5l-3 4z", c: "M12 7.5V20M6.5 12v8M17.5 12v8" },
-  { name: "gloves", cat: "vetements", tags: ["gants", "manchettes", "mains", "bras", "tenue"], e: "M8.5 20.5V13L6 10.5a1.5 1.5 0 0 1 2.1-2.1L9 9.3V6a1.5 1.5 0 0 1 3 0V4.5a1.5 1.5 0 0 1 3 0V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-1.5 4v2.5z", c: "M8.5 17.5h8.39M12 6v4M15 6v4" },
-  { name: "pants", cat: "vetements", tags: ["pantalon", "pantacourt", "jambes", "bas", "tenue"], e: "M6 3.5h12l1 17h-4.5L12 10l-2.5 10.5H5z", c: "M5.8 7h12.4" },
-  { name: "shoe", cat: "vetements", tags: ["chaussures", "basket", "pieds", "tenue"], e: "M3.5 6.5H8L9.5 9.5h2l7 3a3.75 3.75 0 0 1 2.5 3.5v2H3.5z", c: "M3.5 15.25h17.4M11.5 9.5l-.9 2.2M14.5 10.79l-.9 2.2" },
-  { name: "underwear", cat: "vetements", tags: ["sous-vêtements", "slip", "culotte", "caleçon", "tenue"], e: "M3.5 5.5h17v3c-4 1-6.5 4.5-7 9.5h-3c-.5-5-3-8.5-7-9.5z", c: "M3.5 8.5h17" },
-  { name: "eyeglasses", cat: "vetements", tags: ["lunettes", "vue", "accessoire", "yeux"], e: `${circle(7, 12.5, 3.5)}${circle(17, 12.5, 3.5)}`, p: "M10.5 12.5a1.5 1.5 0 0 1 3 0M3.5 12.5 2.5 9M20.5 12.5l1-3.5", cut: false },
-  { name: "earring", cat: "vetements", tags: ["boucle d'oreille", "oreille", "créole", "bijou", "accessoire"], p: `M7 6.5a2.5 2.5 0 0 1 5 0V9${circle(12, 14.5, 5.5)}` },
-  { name: "necklace", cat: "vetements", tags: ["collier", "cou", "foulard", "pendentif", "bijou", "accessoire"], e: "M12 15l2.25 2.75L12 21l-2.25-3.25z", p: "M5 3.5c0 7 3 11.5 7 11.5s7-4.5 7-11.5", cut: false },
-  { name: "bracelet", cat: "vetements", tags: ["bracelet", "poignet", "montre", "bijou", "accessoire"], e: BEADS },
-  { name: "anklet", cat: "vetements", tags: ["chevillère", "cheville", "bracelet de cheville", "bijou", "accessoire"], p: "M11 3v10.5L6.5 16.5a2.2 2.2 0 0 0 1.2 4H16.5a1.5 1.5 0 0 0 1.5-1.5V3", f: "M11 10h7v2.5h-7z" },
-  { name: "ring", cat: "vetements", tags: ["bague", "doigts", "alliance", "bijou", "accessoire"], e: "M10 3.5h4l2 2.5-4 3.5-4-3.5z", p: circle(12, 15, 5.5), cut: false },
-  { name: "vest", cat: "vetements", tags: ["gilet", "gilet pare-balles", "protection", "torse", "accessoire"], e: "M7 3.5h2.5c.5 2.5 1.2 4 2.5 4s2-1.5 2.5-4H17c0 3 1 5.5 2.5 6.5v10.5h-15V10C6 9 7 6.5 7 3.5z", c: "M12 7.5v13M4.5 14.5h15" },
-  { name: "parachute", cat: "vetements", tags: ["parachute", "saut", "chute", "accessoire"], e: `M3 11a9 9 0 0 1 18 0c-1.5-1-3-1-4.5 0-1.5-1-3-1-4.5 0-1.5-1-3-1-4.5 0-1.5-1-3-1-4.5 0z${rr(10, 18, 4, 3, 1)}`, p: "M3 11l7.29 7.29M21 11l-7.29 7.29M12 11v7", cut: false },
-  { name: "hat", cat: "vetements", tags: ["chapeau", "feutre", "borsalino", "couvre-chef", "tenue"], e: `M7.5 15l1-6.5A1.5 1.5 0 0 1 10 7.2h4a1.5 1.5 0 0 1 1.5 1.3l1 6.5z${rr(2.5, 15, 19, 2.7, 1.35)}`, c: "M7.9 12.3h8.2" },
-  { name: "cap", cat: "vetements", tags: ["casquette", "visière", "couvre-chef", "tenue"], e: "M3.5 16.5V14a7 7 0 0 1 14 0v.5H20a1.5 1.5 0 0 1 1.5 1.5v.5z" },
-  { name: "beanie", cat: "vetements", tags: ["bonnet", "pompon", "hiver", "couvre-chef", "tenue"], e: "M5 16v-3a7 7 0 0 1 14 0v3zM4 16h16v3a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z", c: "M4 16h16M8 16v4.5M12 16v4.5M16 16v4.5", f: circle(12, 4.25, 1.75) },
-  { name: "helmet.motorcycle", cat: "vetements", tags: ["casque moto", "casque intégral", "visière", "motard", "tenue"], e: "M6 19.5C3.8 17.5 2.8 14.5 3.2 11.5 3.8 7 7.5 4 12 4c4.5 0 7.8 2.8 9 7l.5 4.5-3.5 4z", c: "M9 10c3.8-1 7.8-1.2 11.7-.6l.6 3.6H11a2 2 0 0 1-2-2zM13 16.75h4" },
-  { name: "helmet.motocross", cat: "vetements", tags: ["casque motocross", "cross", "enduro", "mentonnière", "tenue"], e: "M6 19.5C3.8 17.5 3 14.5 3.3 11.5 3.8 7 7.5 4.5 11.5 4.5c2.5 0 4.8.9 6.5 2.5V9.5h-5.5A1.5 1.5 0 0 0 11 11v2a1.5 1.5 0 0 0 1.5 1.5H17l4.5 1.5-3.5 3.5z", p: "M11.5 4.5l10 2-1.5 3H18", cut: false },
-  { name: "vest.armor", cat: "vetements", tags: ["gilet pare-balles", "kevlar", "porte-plaques", "protection", "accessoire"], e: "M7 3.5h3V7h4V3.5h3v4l2.5 2v11h-15v-11L7 7.5z", c: "M4.5 12.5h15M8 15.5h8M8 18h8" },
-  { name: "boot", cat: "vetements", tags: ["botte", "bottine", "rangers", "chaussures", "tenue"], e: "M5 3.5h7.5V13l5.5 1.8a2.5 2.5 0 0 1 1.5 2.3V20H5z", c: "M5 17h14.5M5 6.5h7.5" },
-  { name: "shoe.heel", cat: "vetements", tags: ["talon", "escarpin", "talons hauts", "chaussures", "tenue"], e: "M3.5 15.5c0-1.2 1-2 2.5-2.3l4.5-1L17.5 6a1.5 1.5 0 0 1 2.2.2l.3.5V10l-1.5 1.5v7h-1.5l-1-6.5C13 13 11 17 6 17.5a2.5 2.5 0 0 1-2.5-2z" },
-  { name: "shorts", cat: "vetements", tags: ["short", "bermuda", "bas", "jambes", "tenue"], e: "M5.5 6.5h13l1 11h-6L12 12.5l-1.5 5h-6z", c: "M5.23 9.5h13.54" },
-  { name: "skirt", cat: "vetements", tags: ["jupe", "plissée", "bas", "tenue"], e: "M7.5 5h9l3.5 14h-16z", c: "M6.75 8h10.5M10 8l-1 11M14 8l1 11" },
-  { name: "hoodie", cat: "vetements", tags: ["sweat à capuche", "hoodie", "capuche", "pull", "tenue"], e: "M8.5 6C8.5 4 10 3 12 3s3.5 1 3.5 3l4 1.5L21 11v9H3v-9l1.5-3.5z", c: "M6.5 12v8M17.5 12v8M8.5 6c.5 1.75 1.9 2.5 3.5 2.5s3-.75 3.5-2.5M10.5 8.27V12M13.5 8.27V12" },
-  { name: "shirt", cat: "vetements", tags: ["chemise", "col", "boutons", "haut", "tenue"], e: "M9 3.5 4.5 5.5 3 9.5V20h18V9.5l-1.5-4L15 3.5z", c: "M9 3.5 10.5 7.5 12 5.75l1.5 1.75L15 3.5M12 9v.01M12 12.5v.01M12 16v.01M6.5 12v8M17.5 12v8" },
-  { name: "sunglasses", cat: "vetements", tags: ["lunettes de soleil", "solaires", "lunettes", "accessoire"], f: "M3.5 9h7v2.5a3.5 3.5 0 0 1-7 0zM13.5 9h7v2.5a3.5 3.5 0 0 1-7 0z", p: "M2.5 9h19" },
-  { name: "goggles", cat: "vetements", tags: ["masque", "masque de motocross", "lunettes de ski", "protection", "accessoire"], e: "M7.5 8h9a4 4 0 0 1 0 8h-1.5l-1.5-1.5h-3L9 16H7.5a4 4 0 0 1 0-8z", p: "M3.5 12H2M20.5 12H22", cut: false },
-  { name: "mask", cat: "vetements", tags: ["masque", "cagoule", "visage", "braquage", "tenue"], e: "M12 3a7.5 7.5 0 0 0-7.5 7.5V15c0 3.6 3.4 6 7.5 6s7.5-2.4 7.5-6v-4.5A7.5 7.5 0 0 0 12 3z", c: `${rr(7, 9, 10, 3.5, 1.75)}M10.5 16.5h3` },
-  { name: "backpack", cat: "vetements", tags: ["sac à dos", "sac", "bagage", "randonnée", "accessoire"], e: rr(5, 6.5, 14, 14.5, 3), c: `${rr(8, 14, 8, 4.5, 1)}M5 11h14`, p: "M9.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v1.5", cut: false },
-  { name: "beard", cat: "vetements", tags: ["barbe", "moustache", "pilosité", "visage", "personnage"], e: "M5 10.5v3a7 7 0 0 0 14 0v-3c-.8 1.8-2 3-3.5 3.5-1.3-.7-2.5-1-3.5-1s-2.2.3-3.5 1C7 13.5 5.8 12.3 5 10.5z", c: "M10.5 16.5h3", p: "M5 10.5a7 7 0 0 1 14 0M9.5 9.5v.01M14.5 9.5v.01", cut: false },
-  { name: "tattoo", cat: "vetements", tags: ["tatouage", "tattoo", "encre", "cœur", "personnage"], e: "M12 19.5C9 17.5 5.5 13.5 5.5 8.75A3.75 3.75 0 0 1 12 6.25a3.75 3.75 0 0 1 6.5 2.5c0 4.75-3.5 8.75-6.5 10.75zM7.2 14H2l1.25-2L2 10h3.65M18.35 10H22l-1.25 2L22 14h-5.2", c: "M5.65 10h12.7M7.2 14h9.6" },
-  { name: "dress", cat: "vetements", tags: ["robe", "jupe", "soirée", "tenue"], e: "M9.5 3.5c.8 1 1.6 1.5 2.5 1.5s1.7-.5 2.5-1.5L15 6.5 14.5 9 20 20.5H4L9.5 9 9 6.5z", c: "M9.5 9h5" },
-  { name: "pistol", cat: "armes", tags: ["pistolet", "arme de poing", "glock", "arme"], e: "M4 7.5h15.5V10H10l-1 7.5H6.5l1-7.5H4z", p: "M10.5 10v1.5a1.5 1.5 0 0 0 1.5 1.5h1.5V10", cut: false },
-  { name: "pistol.m1911", cat: "armes", tags: ["m1911", "colt 1911", "pistolet", "arme de poing", "arme"], e: "M3.5 7.5h17V10H10.5l-1 8H7l1-8H3.5z", p: "M11 10v1.5a1.5 1.5 0 0 0 1.5 1.5H14V10M3.5 7.5l-1-1", cut: false },
-  { name: "pistol.magnum", cat: "armes", tags: ["desert eagle", "magnum", "pistolet", "arme de poing", "arme"], e: "M3.5 6H20l1 1v3H11l-1 8H6.5l1-8h-4z", p: "M11 10v1.5a1.5 1.5 0 0 0 1.5 1.5h2v-3", cut: false },
-  { name: "revolver", cat: "armes", tags: ["revolver", "colt anaconda", "barillet", "arme de poing", "arme"], e: "M13.5 7.5H21v3h-7.5V12H8.5L7 18.5H3.5L5 8.5h4v-2h4.5zM9 8.5V12M13.5 7.5v3", p: "M9 12v1a1.75 1.75 0 0 0 1.75 1.75h1.75V12M5 8.5 3.75 6.75", cut: false },
-  { name: "rifle.ak47", cat: "armes", tags: ["ak47", "kalachnikov", "fusil d'assaut", "arme"], e: "M2.5 9.5 8 8.5h7v3H8L2.5 14zM11.25 11.5c.25 2.5 1 4.5 2.25 6.25l2.75-1.5c-1.1-1.5-1.6-3-1.75-4.75z", p: "M15 9.5h7M19.5 9.5v-2M8.75 11.5 8 15", cut: false },
-  { name: "rifle.m4a1", cat: "armes", tags: ["m4a1", "m4", "carabine", "fusil d'assaut", "arme"], e: "M2.5 9h3v4.5h-3zM8 8.5h7v3H8zM11.5 11.5h3L15 17h-3z", p: "M5.5 10H8M15 10h7M19 10V7.75M8.75 11.5 8 15", cut: false },
-  { name: "rifle.m16", cat: "armes", tags: ["m16", "fusil d'assaut", "poignée de transport", "arme"], e: "M2.5 9.5 8 9h7v3H8l-5.5 2zM11.5 12h3l.5 4.5h-3z", p: "M9 9l1-3h4v3M15 10.5h7M19 10.5V8.25M8.75 12 8 15.5", cut: false },
-  { name: "rifle.kar98k", cat: "armes", tags: ["kar98k", "mauser", "fusil à verrou", "arme"], e: "M2.5 10.5 8 9.5h10v3H9l-6.5 3z", p: "M18 10.5h4M12 12.5l1.25 2.25", f: circle(13.5, 15.25, 1.4), cut: false },
-  { name: "rifle.sniper", cat: "armes", tags: ["sniper", "remington 700", "r700", "fusil de précision", "arme"], e: "M2.5 10 7.5 9.5H15v3h-3.5L10 15H7.75L6.5 13.5l-4 1z", p: "M15 10.5h7M13.25 12.5l.5 1.75", f: circle(14, 14.75, 1), cut: false },
-  { name: "shotgun", cat: "armes", tags: ["fusil à pompe", "pompe", "shotgun", "arme"], e: "M2.5 10.5 8 9h5v3H8.5l-6 2.75zM15 9.5h5v3h-5z", p: "M13 9.5h9M10 12v2.25", cut: false },
-  { name: "smg", cat: "armes", tags: ["pistolet-mitrailleur", "smg", "uzi", "mp5", "arme"], e: "M6 8h11v3.5H6zM11.5 11.5h3l.5 6h-3z", p: "M17 9.75h4.5M6 9.5H2.5V13M8.5 11.5l-.75 4", cut: false },
-  { name: "smg.drum", cat: "armes", tags: ["thompson", "tommy gun", "chargeur camembert", "pistolet-mitrailleur", "arme"], e: `M2.5 9.5 8 8h8v3H8l-5.5 3z${circle(12.5, 14, 3)}`, p: "M16 9.5h6M19 9.5V13M8.25 11l-.75 3.75", cut: false },
-  { name: "launcher.rpg", cat: "armes", tags: ["rpg", "lance-roquettes", "bazooka", "roquette", "arme"], e: "M2.5 8l3 1.5h9v3h-9l-3 1.5zM14.5 11 17 8h2l3 3-3 3h-2z", p: "M8.5 12.5 8 16M12 12.5l-.5 3.5", cut: false },
-  { name: "knife", cat: "armes", tags: ["couteau", "lame", "poignard", "corps à corps", "arme"], e: "M10.5 9.75H17c2.25 0 3.75.75 5 2.25-2.5 1.75-6 2.5-9 2.5h-2.5zM10.5 10.25H4.25a1.75 1.75 0 0 0 0 3.5h6.25z", p: "M10.5 8v8.5", cut: false },
-  { name: "bat", cat: "armes", tags: ["batte", "baseball", "corps à corps", "arme"], e: `M17 4.6a2 2 0 0 1 2.4 2.4L8.5 17.5l-2-2z${circle(5.25, 18.75, 1.5)}` },
-  { name: "grenade", cat: "armes", tags: ["grenade", "explosif", "lancer", "arme"], e: `${circle(11.5, 14.5, 6)}M9.5 5h4v3.84a6 6 0 0 0-4 0z`, c: "M5.5 14.5h12", p: `M13.5 5H16l3 4.5${circle(7.25, 5.75, 2.25)}`, cut: false },
-  { name: "ammo", cat: "armes", tags: ["munitions", "balles", "cartouches", "chargeur", "arme"], e: "M5 10c0-1.8.5-3.3 1.5-4.5 1 1.2 1.5 2.7 1.5 4.5v9H5zM10.5 10c0-1.8.5-3.3 1.5-4.5 1 1.2 1.5 2.7 1.5 4.5v9h-3zM16 10c0-1.8.5-3.3 1.5-4.5 1 1.2 1.5 2.7 1.5 4.5v9h-3z", c: "M5 10h3M10.5 10h3M16 10h3M5 16h3M10.5 16h3M16 16h3" },
-  { name: "crosshair", cat: "armes", tags: ["viseur", "réticule", "cible", "visée", "arme"], p: `${circle(12, 12, 7)}M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5`, f: circle(12, 12, 1) },
-  { name: "skull", cat: "survie", tags: ["crâne", "mort", "danger", "poison", "game over"], e: "M12 3.5a7.5 7.5 0 0 0-7.5 7.5c0 2.5 1.2 4.6 3 5.9V19a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5v-2.1c1.8-1.3 3-3.4 3-5.9A7.5 7.5 0 0 0 12 3.5z", c: `${circle(9, 11.5, 1.75)}${circle(15, 11.5, 1.75)}M10.5 17.5v3M13.5 17.5v3` },
-  { name: "sword", cat: "survie", tags: ["épée", "lame", "corps à corps", "combat", "arme"], e: "M20.5 3.5v3L10.5 16.5l-3-3L17.5 3.5z", p: "M6 12l6 6M9 15l-3.5 3.5", f: circle(4.75, 19.25, 1.25), cut: false },
-  { name: "axe", cat: "survie", tags: ["hache", "bois", "couper", "outil", "arme"], e: "M13 4.5h3.5v6H13c-1.5 0-3 .8-4.5 2.5C7.5 11.5 7 9.8 7 8s.5-3.5 1.5-5C10 4.2 11.5 4.5 13 4.5z", p: "M15 10.5V21", cut: false },
-  { name: "pickaxe", cat: "survie", tags: ["pioche", "miner", "minerai", "creuser", "outil"], e: "M3 9.5c5-7 13-7 18 0-5-3-13-3-18 0z", p: "M12 7.25V20.5", cut: false },
-  { name: "tent", cat: "survie", tags: ["tente", "camp", "abri", "refuge", "bivouac"], e: "M12 5 3 20.5h18z", c: "M12 13l-3 7.5h6z", p: "M12 5 10.5 3M12 5l1.5-2", cut: false },
-  { name: "campfire", cat: "survie", tags: ["feu de camp", "bûches", "chaleur", "cuisson", "camp"], e: "M12 3.5c3 2.5 5 5 5 8a5 5 0 0 1-10 0c0-1.5.7-2.8 1.8-3.8.2 1.3.9 2.3 2 2.8C10.5 8 11 5.5 12 3.5z", p: "M5 20.5l14-3.5M19 20.5 5 17", cut: false },
-  { name: "flashlight", cat: "survie", tags: ["lampe torche", "lampe", "lumière", "éclairage", "nuit"], e: `M4 7.5l6 2v5l-6 2z${rr(10, 9.5, 10, 5, 1.5)}`, c: "M14 12h2" },
-  { name: "pill", cat: "survie", tags: ["pilule", "gélule", "médicament", "soin", "santé"], e: "M5.6 18.4a3.5 3.5 0 0 1 0-5l7.8-7.8a3.5 3.5 0 0 1 5 5l-7.8 7.8a3.5 3.5 0 0 1-5 0z", c: "M9.5 9.5l5 5" },
-  { name: "syringe", cat: "survie", tags: ["seringue", "piqûre", "adrénaline", "soin", "santé"], e: "M13.5 6.5l4 4-8 8h-4v-4z", c: "M9.5 10.5l2.5 2.5M7.5 12.5l2.5 2.5", p: "M5.5 18.5 3 21M17.5 6.5 19.75 4.25M18.5 3 21 5.5", cut: false },
-  { name: "bandage", cat: "survie", tags: ["pansement", "bandage", "blessure", "soin", "santé"], e: "M4.9 15.5a3 3 0 0 1 0-4.2l6.4-6.4a3 3 0 0 1 4.2 0l3.6 3.6a3 3 0 0 1 0 4.2l-6.4 6.4a3 3 0 0 1-4.2 0z", c: "M9.5 12 12 9.5l2.5 2.5-2.5 2.5zM7 11v.01M17 13v.01" },
-  { name: "bottle", cat: "survie", tags: ["bouteille", "eau", "soif", "boisson", "gourde"], e: "M10 3.5h4V6l1.5 2a3 3 0 0 1 .5 1.7V19a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 8 19V9.7a3 3 0 0 1 .5-1.7L10 6z", c: "M8 12h8M8 16h8" },
-  { name: "can", cat: "survie", tags: ["conserve", "boîte", "nourriture", "faim", "ration"], e: "M5 8c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v9c0 1.4-3.1 2.5-7 2.5S5 18.4 5 17z", c: "M5 12.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5M10.5 8h3", p: "M5 8c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5", cut: false },
-  { name: "jerrycan", cat: "survie", tags: ["jerrican", "essence", "carburant", "bidon", "véhicule"], e: "M6 6.5h8l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19V7.5a1 1 0 0 1 1-1z", c: "M8 11h7v6.5H8z", p: "M7.5 6.5v-3H12v3M16 8.5 18.5 6 20 7.5", cut: false },
-  { name: "binoculars", cat: "survie", tags: ["jumelles", "observer", "repérer", "explorer", "vue"], e: `${circle(7, 15, 4)}${circle(17, 15, 4)}M9.5 11.88V7.25A1.75 1.75 0 0 0 7.75 5.5h-.8A2.1 2.1 0 0 0 4.9 7.1L3.5 13.06M20.5 13.06 19.1 7.1A2.1 2.1 0 0 0 17.05 5.5h-.8a1.75 1.75 0 0 0-1.75 1.75v4.63`, p: "M9.5 9h5", cut: false },
-  { name: "bicycle", cat: "cartes", tags: ["vélo", "bicyclette", "cyclisme", "trajet", "transport"], p: `${circle(5.25, 15.5, 3.5)}${circle(18.75, 15.5, 3.5)}M5.25 15.5h6.5L16 7.75H9.25l2.5 7.75M18.75 15.5 15.5 5.5H18M9.25 7.75 8.5 5.5M6.5 5.5h4` },
-  { name: "motorcycle", cat: "cartes", tags: ["moto", "motocyclette", "deux-roues", "trajet", "transport"], e: "M5.5 9.25h6L13 7.75h3.2L12 14.75H9.75l-2.25-3.5z", p: `${circle(5.25, 15.25, 3.5)}${circle(18.75, 15.25, 3.5)}M5.25 15.25l2.25-4M18.75 15.25 15.6 5.75h2.75`, cut: false },
-  { name: "sailboat", cat: "cartes", tags: ["bateau", "voilier", "mer", "navigation", "transport"], e: "M3 16.5h18l-2.5 4h-13zM12 4.5V14H5zM12 7v7h6z", p: "M12 3v13.5", cut: false },
-  { name: "helicopter", cat: "cartes", tags: ["hélicoptère", "hélico", "vol", "secours", "transport"], e: "M9.75 8.25h6.5a4.5 4.5 0 0 1 4.5 4.5v1.5a1.5 1.5 0 0 1-1.5 1.5h-7.5a2 2 0 0 1-2-2z", c: "M16.25 8.25v3.5h4.39", p: "M9.75 10.75h-6l-.5-2M5.75 5.25h14M12.75 5.25v3M10.75 18.75h9M12.75 15.75v3M17.75 15.75v3", cut: false },
-  { name: "truck.box", cat: "cartes", tags: ["camion", "livraison", "fourgon", "transport", "logistique"], e: `${rr(2.5, 6, 12, 10, 1.5)}M14.5 9H18l3 3.5V16h-6.5zM14.5 12.5H21`, p: `${circle(7, 17.5, 2)}${circle(17, 17.5, 2)}`, cut: false, h: "M15.75 10.25h1.7l1.95 2.25h-3.65z" },
-  { name: "square.and.pencil", cat: "actions", tags: ["rédiger", "modifier", "nouveau message", "éditer", "composer"], p: "M11 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h12a1.5 1.5 0 0 0 1.5-1.5v-5M17.5 3.5l3 3L12 15l-3.5.5L9 12z" },
-  { name: "checklist", cat: "texte", tags: ["liste de tâches", "à faire", "todo", "cocher", "tâches"], rtl: true, p: "M11 6h9M11 12h9M11 18h9M3.5 6 5 7.5 7.5 5M3.5 12 5 13.5 7.5 11M3.5 18 5 19.5 7.5 17" },
-  { name: "clock.arrow.circlepath", cat: "temps", tags: ["historique", "récents", "restaurer", "versions", "annuler"], p: "M4 12a8 8 0 1 0 2.4-5.7L4 8.5M4 4v4.5h4.5M12 8v4l3 2" },
-  { name: "paintpalette", cat: "reglages", tags: ["palette", "couleurs", "thème", "peinture", "design"], e: "M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 2-2 0-1.5-1.5-2-1.5-3.5 0-1 .8-1.5 2-1.5h2.5a3.5 3.5 0 0 0 3.5-3.5c0-3.8-3.8-6.5-8.5-6.5z", c: `${dot(8, 10.5)}${dot(11, 7)}${dot(15.5, 7.5)}${dot(7.75, 15)}` },
+  { name: "l.joystick", cat: "manette", tags: ["stick gauche", "joystick", "analogique", "manette"], ...button("L", 9.9) },
+  { name: "r.joystick", cat: "manette", tags: ["stick droit", "joystick", "analogique", "manette"], ...button("R", 9.75) },
+  { name: "l1.rectangle.roundedbottom", cat: "manette", tags: ["L1", "gâchette", "bouton d'épaule", "manette"], ...bumper("L1") },
+  { name: "r1.rectangle.roundedbottom", cat: "manette", tags: ["R1", "gâchette", "bouton d'épaule", "manette"], ...bumper("R1") },
+  { name: "l2.rectangle.roundedtop", cat: "manette", tags: ["L2", "gâchette", "bouton d'épaule", "manette"], ...trigger("L2") },
+  { name: "r2.rectangle.roundedtop", cat: "manette", tags: ["R2", "gâchette", "bouton d'épaule", "manette"], ...trigger("R2") },
+  { name: "lb.rectangle.roundedbottom", cat: "manette", tags: ["LB", "bumper", "xbox", "manette"], ...bumper("LB") },
+  { name: "rb.rectangle.roundedbottom", cat: "manette", tags: ["RB", "bumper", "xbox", "manette"], ...bumper("RB") },
+  { name: "lt.rectangle.roundedtop", cat: "manette", tags: ["LT", "gâchette", "xbox", "manette"], ...trigger("LT") },
+  { name: "rt.rectangle.roundedtop", cat: "manette", tags: ["RT", "gâchette", "xbox", "manette"], ...trigger("RT") },
+  { name: "zl.rectangle.roundedtop", cat: "manette", tags: ["ZL", "gâchette", "switch", "manette"], ...trigger("ZL") },
+  { name: "zr.rectangle.roundedtop", cat: "manette", tags: ["ZR", "gâchette", "switch", "manette"], ...trigger("ZR") },
+  { name: "line.3.horizontal.circle", cat: "manette", tags: ["bouton menu", "options", "start", "manette"], e: CIRCLE, c: "M7.5 8.75H16.5M7.5 12H16.5M7.5 15.25H16.5" },
+  { name: "house.circle", cat: "manette", tags: ["bouton home", "accueil", "guide", "manette"], e: CIRCLE, c: "M8 16V11L12 7.5 16 11V16z" },
+  { name: "trophy", cat: "manette", tags: ["trophée", "victoire", "récompense", "classement", "succès", "achievement"], e: "M7.5 3.5H16.5V9A4.5 4.5 0 0 1 7.5 9zM8.5 20.5V17H15.5V20.5z", p: "M7.57 5.5H4.25V7A3.25 3.25 0 0 0 7.5 10.25H7.75M16.43 5.5H19.75V7A3.25 3.25 0 0 1 16.5 10.25H16.25M12 13.43V17.07M6.5 20.5H17.5", cut: false },
+  { name: "dice", cat: "manette", tags: ["dé", "hasard", "aléatoire", "jeu de société", "chance"], e: SQUARE, co: [[8, 8], [16, 8], [12, 12], [8, 16], [16, 16]].map(([x, y]) => disc(x, y, 0.35, 0.5)).join("") },
+  { name: "gamecontroller.split", cat: "manette", tags: ["manette", "switch", "nintendo", "joy-con", "console portable", "écran"], e: surface(2.5, 6.5, 21.5, 17.5), c: "M8 6.5V17.5M16 6.5V17.5", co: [[5.25, 10], [5.25, 14], [18.65, 10], [18.65, 14]].map(([x, y]) => disc(x, y, 0.1, 0.5)).join("") },
+  { name: "crown", cat: "objets", tags: ["couronne", "premium", "vip", "roi", "abonnement"], e: "M3.5 19V7.5L7.75 11 12 5 16.25 11 20.5 7.5V19z", c: "M3.5 15H20.5" },
+  { name: "rocket", cat: "objets", tags: ["fusée", "lancer", "démarrage", "déploiement", "startup", "publier"], e: "M12 3.25A12.8 12.8 0 0 1 16.5 13V17H7.5V13A12.8 12.8 0 0 1 12 3.25zM7.5 12.25L3.75 16V20.25L7.5 17zM16.5 12.25L20.25 16V20.25L16.5 17z", c: circle(12, 10, 1.75), po: out("M12 16.93V21", "end"), cut: false },
+  { name: "scope", cat: "objets", tags: ["cible", "objectif", "viser", "précision", "focus"], p: `${circle(12, 12, 8.5)}${circle(12, 12, 4)}M12 2V5M12 19V22M2 12H5M19 12H22` },
+  { name: "wand.and.stars", cat: "objets", tags: ["baguette", "magie", "IA", "retouche automatique", "améliorer", "auto"], p: "M3.5 20.5L12.5 11.5", f: spark(16, 7, 4.25, 1.2) + spark(19, 14.5, 2.5, 0.75) + spark(6.5, 6, 2.5, 0.75) },
+  { name: "cursorarrow", cat: "objets", tags: ["curseur", "pointeur", "souris", "cliquer", "sélectionner"], p: "M5 5L18.5 10.5 12.25 12.25 10.5 18.5z", pf: "=" },
+  { name: "leaf", cat: "objets", tags: ["feuille", "écologie", "nature", "durable", "bio", "vert"], e: "M19.5 4.5V11A8.5 8.5 0 0 1 11 19.5H4.5V13A8.5 8.5 0 0 1 13 4.5z", c: "M4.5 19.5L14.5 9.5" },
+  { name: "graduationcap", cat: "objets", tags: ["diplôme", "formation", "apprentissage", "école", "tutoriel", "cours"], e: "M3.75 9.5L12 5.25 20.25 9.5 12 13.75z", p: "M6.5 10.85V16A8.5 8.5 0 0 0 17.5 16V10.85", po: out("M20.25 9.43V16.5", "end"), cut: false, fade: "p" },
+  { name: "book", cat: "objets", tags: ["livre", "documentation", "lecture", "guide", "manuel", "docs"], e: "M12 7.5V19.5H3.5V4.5H9A3 3 0 0 1 12 7.5zM12 7.5V19.5H20.5V4.5H15A3 3 0 0 0 12 7.5z", h: "M[12 -.5] 4V20H[12 .5]V4z" },
+  { name: "ticket", cat: "objets", tags: ["billet", "ticket", "événement", "entrée", "coupon", "réservation"], e: "M3.5 6.5H17A3.5 3.5 0 0 1 20.5 10A2 2 0 0 0 20.5 14V17.5H3.5V14A2 2 0 0 0 3.5 10z", c: "M9.5 6.5V17.5" },
+  { name: "fork.knife", cat: "objets", tags: ["restaurant", "repas", "manger", "cuisine", "couverts"], p: "M4 3.5V8.5A3 3 0 0 0 10 8.5V3.5M7 3.5V20.5M19.5 20.5V3.5A4.5 4.5 0 0 0 15 8V13.5H19.5" },
+  { name: "mug", cat: "objets", tags: ["café", "tasse", "pause", "boisson", "thé"], e: "M15 4.5V16.5H8A4.5 4.5 0 0 1 3.5 12V4.5z", p: "M14.93 7H17.5A2.75 2.75 0 0 1 17.5 12.5H14.93M3.5 20H15", cut: false },
+  { name: "cross.case", cat: "objets", tags: ["santé", "médical", "premiers secours", "trousse", "pharmacie", "urgence"], e: surface(3, 7.5, 21, 20), c: "M12 11V16.5M9.25 13.75H14.75", p: "M8.5 7.57V4.5H13.5A2 2 0 0 1 15.5 6.5V7.57", cut: false },
+  { name: "pawprint", cat: "objets", tags: ["animal", "patte", "chien", "chat", "vétérinaire"], e: `M6.75 20.5V17.5A5.25 5.25 0 0 1 17.25 17.5V20.5z${circle(4.75, 10.75, 2)}${circle(19.25, 10.75, 2)}${circle(8.75, 5.25, 2)}${circle(15.25, 5.25, 2)}` },
+  { name: "moon.stars", cat: "objets", tags: ["nuit", "sommeil", "mode nuit", "étoiles", "coucher"], p: "M17 15.5A7 7 0 0 1 8.5 7A7 7 0 1 0 17 15.5z", pf: "=", f: spark(17.5, 6.25, 3.25, 0.95) + spark(20, 12.25, 2, 0.6) },
+  { name: "equal", cat: "objets", tags: ["égal", "identique", "équivalent", "mathématiques"], p: "M4.5 9H19.5M4.5 15H19.5" },
+  { name: "face.bubble", cat: "marques", tags: ["discord", "bot", "communauté", "chat vocal", "serveur", "assistant"], e: "M2.5 3.5H17A4.5 4.5 0 0 1 21.5 8V17.5H11.5L7 20.5V17.5H2.5z", co: disc(9, 10.5, 0.4, 0.5) + disc(15, 10.5, 0.4, 0.5) },
+  { name: "cat.circle", cat: "marques", tags: ["github", "chat", "dépôt", "open source", "code source"], e: CIRCLE, c: "M8 9L10 10.5H14L16 9V13.25A4 4 0 0 1 8 13.25z", co: disc(10.5, 13.25, 0, 0.45) + disc(13.5, 13.25, 0, 0.45) },
+  { name: "arrow.branch.diamond", cat: "marques", tags: ["git", "versionnage", "branche", "commit", "contrôle de version"], e: "M12 2.5L21.5 12 12 21.5 2.5 12z", c: "M10 8.5V15.5M14.5 11.75A2.5 2.5 0 0 1 12 14.25H10", co: disc(10, 8, 0.5, 0.5) + disc(10, 16, 0.5, 0.5) + disc(14.5, 11.25, 0.5, 0.5) },
+  { name: "fox", cat: "marques", tags: ["gitlab", "firefox", "renard", "navigateur", "animal"], e: "M4 4.5L8.5 8H15.5L20 4.5 19 14 12 21 5 14z", c: "M10.5 16L12 17.5 13.5 16", co: disc(9, 12.25, 0.1, 0.5) + disc(15, 12.25, 0.1, 0.5) },
+  { name: "bird", cat: "marques", tags: ["twitter", "oiseau", "tweet", "gazouillis", "animal"], e: "M3.5 19.5A9 9 0 0 1 10.5 10.73V8A3.5 3.5 0 0 1 17.29 6.8L20.25 8.5 17.5 10V12.5A7 7 0 0 1 10.5 19.5z", c: "M8 16A5.5 5.5 0 0 0 13.5 10.5", co: disc(14, 7.75, 0, 0.5) },
+  { name: "butterfly", cat: "marques", tags: ["bluesky", "papillon", "réseau social", "animal"], e: "M12 12H8.5A5 5 0 0 1 3.5 7V4.5H6.5A5.5 5.5 0 0 1 12 10zM12 12H15.5A5 5 0 0 0 20.5 7V4.5H17.5A5.5 5.5 0 0 0 12 10zM12 12V14.5A5 5 0 0 1 7 19.5H5V17A5 5 0 0 1 10 12zM12 12V14.5A5 5 0 0 0 17 19.5H19V17A5 5 0 0 0 14 12z", p: "M12 8V20M10.5 3L12 8 13.5 3", keep: true },
+  { name: "penguin", cat: "marques", tags: ["linux", "manchot", "pingouin", "animal", "système"], e: "M6.5 9A5.5 5.5 0 0 1 17.5 9V13L19.5 17V20.5H4.5V17L6.5 13z", c: "M8.5 20.5V17A3.5 3.5 0 0 1 15.5 17V20.5", h: "M8.5 21V17A3.5 3.5 0 0 1 15.5 17V21z", co: `${disc(10, 7.25, 0, 0.45)}${disc(14, 7.25, 0, 0.45)}M10.25 9.25H13.75L12 11.5z` },
+  { name: "robot", cat: "marques", tags: ["android", "bot", "IA", "automate", "assistant"], e: surface(4.5, 8.5, 19.5, 20.5), c: "M9.5 17H14.5", co: block(9, 13, 0.1, 0.5) + block(15, 13, 0.1, 0.5), p: `${circle(12, 4.25, 1.75)}M12 6V8.57M2 13V16M22 13V16`, cut: false },
+  { name: "apple", cat: "marques", tags: ["apple", "pomme", "fruit", "santé", "nutrition"], e: "M12 7.75A4.6 4.6 0 0 0 5 11.5A12 12 0 0 0 9.5 20.5L12 19.75 14.5 20.5A12 12 0 0 0 19 11.5A4.6 4.6 0 0 0 12 7.75z", f: "M12.25 6V5.5A3.5 3.5 0 0 1 15.75 2H16.5V2.5A3.5 3.5 0 0 1 13 6z" },
+  { name: "briefcase", cat: "marques", tags: ["linkedin", "mallette", "travail", "emploi", "professionnel", "portfolio"], e: surface(3, 7.5, 21, 19.5), c: "M3 11.5H21", co: out("M12 11.5V14.75", "end"), p: "M8.5 7.57V4.5H13.5A2 2 0 0 1 15.5 6.5V7.57", cut: false },
+  { name: "cube.stack", cat: "marques", tags: ["docker", "conteneurs", "pile", "empiler", "infrastructure"], e: "M9 9.5V4.5H13A2 2 0 0 1 15 6.5V9.5H18V14.5H21V19.5H3V14.5H6V9.5z", c: "M12 9.5V14.5M9 14.5V19.5M15 14.5V19.5", co: out("M5.93 9.5H18.07") + out("M2.93 14.5H21.07") },
+  { name: "phone.bubble.left", cat: "marques", tags: ["whatsapp", "appel", "messagerie", "téléphone", "contact"], e: "M3.5 20.5V12A8.5 8.5 0 1 1 12 20.5z", co: "M7.6 7.1H10.5L11.4 9.45 10.2 10.3A7.4 7.4 0 0 0 13.7 13.8L14.55 12.6 16.9 13.5V16.4A9.3 9.3 0 0 1 7.6 7.1z" },
+  { name: "dot.radiowaves.upright", cat: "marques", tags: ["rss", "flux", "abonnement", "podcast", "fil"], p: "M5.5 5.5A13 13 0 0 1 18.5 18.5M5.5 11.5A7 7 0 0 1 12.5 18.5", f: circle(7.25, 16.75, 1.75) },
+  { name: "pen.nib", cat: "marques", tags: ["figma", "plume", "stylo", "design vectoriel", "tracé", "dessin"], e: "M8 3.5H16L18.5 11 12 20.5 5.5 11z", c: `${circle(12, 10.5, 1.75)}M12 12.25V20.5` },
+  { name: "music.note.circle", cat: "marques", tags: ["spotify", "musique", "lecture", "playlist", "audio"], e: CIRCLE, c: "M10.5 15V7.75H13.5A2.5 2.5 0 0 1 16 10.25V15", co: disc(9.1, 15, 1.4, 0) + disc(14.6, 15, 1.4, 0) },
+  { name: "figure.stand", cat: "vetements", tags: ["corps", "silhouette", "debout", "personnage", "morphologie"], p: `${circle(12, 4.75, 2.25)}M12 9.5V15M6.5 13L12 9.5 17.5 13M8.75 21L12 15 15.25 21` },
+  { name: "hair", cat: "vetements", tags: ["cheveux", "coiffure", "mèche", "coupe", "personnage"], e: "M4.5 19.5V11A7.5 7.5 0 0 1 19.5 11V19.5H16.5V12A3 3 0 0 0 13.5 9L7.5 12V19.5z", p: "M7.5 13.5A4.5 4.5 0 0 0 16.5 13.5", cut: false },
+  { name: "helmet", cat: "vetements", tags: ["casque", "chapeau", "couvre-chef", "tête", "tenue"], e: "M4.5 17V14.5A7.5 7.5 0 0 1 19.5 14.5V17z", co: out("M12 7V12", "end"), p: "M2.5 17H21.5", cut: false },
+  { name: "tshirt", cat: "vetements", tags: ["t-shirt", "haut", "maillot", "vêtement", "tenue"], e: "M9 4L3.5 6.5V11.5H6.5V20.5H17.5V11.5H20.5V6.5L15 4A3 3 0 0 1 9 4z" },
+  { name: "jacket", cat: "vetements", tags: ["veste", "pull", "manteau", "torse", "par-dessus", "tenue"], e: "M8.5 3.5L3.5 6V20.5H20.5V6L15.5 3.5 12 8z", c: "M12 8V20.5M7 12.5V20.5M17 12.5V20.5" },
+  { name: "gloves", cat: "vetements", tags: ["gants", "manchettes", "mains", "bras", "tenue"], p: "M9.5 20.5V15.5L5 11.5 7 9.25 9.5 11.25V5.5H12.5V3.5H15.5V5.5H17A2 2 0 0 1 19 7.5V20.5zM12.5 5.5V10M15.5 5.5V10M9.5 16.5H19", pf: "M8.75 9.7V4.75H11.5V10.5H13V2.75H15.5V10.5H17V4.75H17.5A2.25 2.25 0 0 1 19.75 7V15.75H8.65L3.95 11.55 6.9 8.2zM8.75 17.25H19.75V21.25H8.75z" },
+  { name: "pants", cat: "vetements", tags: ["pantalon", "pantacourt", "jambes", "bas", "tenue"], e: "M6.5 3.5H17.5L19.5 20.5H14.5L12.75 10.5H11.25L9.5 20.5H4.5z", c: "M6.09 7H17.91" },
+  { name: "shoe", cat: "vetements", tags: ["chaussures", "basket", "pieds", "tenue"], e: "M3.5 6.5H8.5L11.5 10.5H16A4.5 4.5 0 0 1 20.5 15V18H3.5z", c: "M3.5 15H20.5", co: out("M9.1 7.3L7.3 8.65") + out("M10.9 9.7L9.1 11.05") },
+  { name: "underwear", cat: "vetements", tags: ["sous-vêtements", "slip", "culotte", "caleçon", "tenue"], e: "M3.5 5.5H20.5V9A9 9 0 0 0 14 18H10A9 9 0 0 0 3.5 9z", c: "M3.5 9H20.5" },
+  { name: "eyeglasses", cat: "vetements", tags: ["lunettes", "vue", "accessoire", "yeux"], e: circle(6.75, 12.25, 3.75) + circle(17.25, 12.25, 3.75), p: "M10.12 10.75H13.88M3.22 10.97L2.25 7.75M20.78 10.97L21.75 7.75", cut: false },
+  { name: "earring", cat: "vetements", tags: ["boucle d'oreille", "oreille", "créole", "bijou", "accessoire"], p: circle(12, 14.5, 5.5), po: out("M7.5 7.5V5.5A2.25 2.25 0 0 1 9.75 3.25A2.25 2.25 0 0 1 12 5.5V9", "start") },
+  { name: "necklace", cat: "vetements", tags: ["collier", "cou", "foulard", "pendentif", "bijou", "accessoire"], e: "M12 15L14.25 17.75 12 20.75 9.75 17.75z", p: "M4.5 3.5A13 13 0 0 0 12 15.07A13 13 0 0 0 19.5 3.5", cut: false },
+  { name: "bracelet", cat: "vetements", tags: ["bracelet", "poignet", "montre", "bijou", "accessoire"], e: Array.from({ length: 8 }, (_, i) => polar(7.75, i * 45).split(" ").map(Number)).map(([x, y]) => circle(x, y, 1.6)).join("") },
+  { name: "anklet", cat: "vetements", tags: ["chevillère", "cheville", "bracelet de cheville", "bijou", "accessoire"], p: "M11.25 3V13.5L5.5 16.5V20.5H18.25V3", f: "M11.25 9H18.25V11.5H11.25z" },
+  { name: "ring", cat: "vetements", tags: ["bague", "doigts", "alliance", "bijou", "accessoire"], e: "M9.5 3H14.5L16.75 6 12 9.5 7.25 6z", p: circle(12, 15, 5.5), cut: false },
+  { name: "vest", cat: "vetements", tags: ["gilet", "gilet pare-balles", "protection", "torse", "accessoire"], e: "M6.5 3.5H9.5L12 7.5 14.5 3.5H17.5V7.5L19.5 10V20.5H4.5V10L6.5 7.5z", c: "M12 7.5V20.5M4.5 14.5H19.5" },
+  { name: "parachute", cat: "vetements", tags: ["parachute", "saut", "chute", "accessoire"], e: "M3.38 12.5A8.75 8.75 0 1 1 20.62 12.5A3.75 3.75 0 0 0 16.31 12.5A3.75 3.75 0 0 0 12 12.5A3.75 3.75 0 0 0 7.69 12.5A3.75 3.75 0 0 0 3.38 12.5zM10 17.5H14V21H10z", p: "M3.38 12.5L10.07 17.57M20.62 12.5L13.93 17.57M12 12.43V17.57", cut: false },
+  { name: "hat", cat: "vetements", tags: ["chapeau", "feutre", "borsalino", "couvre-chef", "tenue"], e: `${surface(7.5, 6.5, 16.5, 15)}M2.5 15H21.5V17.75H2.5z`, c: "M7.5 12H16.5" },
+  { name: "cap", cat: "vetements", tags: ["casquette", "visière", "couvre-chef", "tenue"], e: "M3.5 17V14A7 7 0 0 1 17.5 14H21.5V17z" },
+  { name: "beanie", cat: "vetements", tags: ["bonnet", "pompon", "hiver", "couvre-chef", "tenue"], e: "M5 15.5V12A7 7 0 0 1 19 12V15.5zM4 15.5H20V20H4z", c: "M4 15.5H20M8 15.5V20M12 15.5V20M16 15.5V20", f: circle(12, 3.75, 1.75) },
+  { name: "helmet.motorcycle", cat: "vetements", tags: ["casque moto", "casque intégral", "visière", "motard", "tenue"], e: "M3.5 19.5V12A8.5 8.5 0 0 1 20.5 12V15.5L17.5 19.5z", c: "M20.12 9.5H10V11.5A2.5 2.5 0 0 0 12.5 14H20.5M12.5 16.75H16.25" },
+  { name: "helmet.motocross", cat: "vetements", tags: ["casque motocross", "cross", "enduro", "mentonnière", "tenue"], e: "M3 19.5V12A7.5 7.5 0 0 1 10.5 4.5H15.5V9.5H10.5V14H16L20.5 17V19.5zM15.5 4.5H21L19 7.5H15.5z", c: "M13 16.75H16.5" },
+  { name: "vest.armor", cat: "vetements", tags: ["gilet pare-balles", "kevlar", "porte-plaques", "protection", "accessoire"], e: "M6.5 3.5H9.5V7H14.5V3.5H17.5V7.5L19.5 9.5V20.5H4.5V9.5L6.5 7.5z", c: "M4.5 12H19.5M8 15H16M8 17.75H16" },
+  { name: "boot", cat: "vetements", tags: ["botte", "bottine", "rangers", "chaussures", "tenue"], e: "M5 3.5H12V12.5H14.5A4.5 4.5 0 0 1 19 17V20.5H5z", c: "M5 17H19M5 6.5H12" },
+  { name: "shoe.heel", cat: "vetements", tags: ["talon", "escarpin", "talons hauts", "chaussures", "tenue"], e: "M3.5 18.5A4.5 4.5 0 0 1 8 14A18 18 0 0 0 17 6.5H20.5V18.5H18V10.5L9.5 18.5z" },
+  { name: "shorts", cat: "vetements", tags: ["short", "bermuda", "bas", "jambes", "tenue"], e: "M5 6.5H19L20.5 17.5H14.25L12.75 12.5H11.25L9.75 17.5H3.5z", c: "M4.59 9.5H19.41" },
+  { name: "skirt", cat: "vetements", tags: ["jupe", "plissée", "bas", "tenue"], e: "M7.5 4.5H16.5L20.5 19.5H3.5z", c: "M6.7 7.5H17.3M10 7.5L8.75 19.5M14 7.5L15.25 19.5" },
+  { name: "hoodie", cat: "vetements", tags: ["sweat à capuche", "hoodie", "capuche", "pull", "tenue"], e: "M8 6A4.5 4.5 0 0 1 16 6L20.5 8.5V20.5H3.5V8.5z", c: "M7 12.5V20.5M17 12.5V20.5", co: out("M8 6A4.5 4.5 0 0 0 16 6") + out("M10.5 8.18V12.5", "end") + out("M13.5 8.18V12.5", "end") },
+  { name: "shirt", cat: "vetements", tags: ["chemise", "col", "boutons", "haut", "tenue"], e: "M8.5 3.5H15.5L20.5 6V20.5H3.5V6z", c: "M8.5 3.5L10 8 12 5.5 14 8 15.5 3.5M7 12.5V20.5M17 12.5V20.5", co: [10.5, 14, 17.5].map((y) => disc(12, y, 0, 0.5)).join("") },
+  { name: "sunglasses", cat: "vetements", tags: ["lunettes de soleil", "solaires", "lunettes", "accessoire"], f: "M3.5 8.5H10.5V12A3.5 3.5 0 0 1 3.5 12zM13.5 8.5H20.5V12A3.5 3.5 0 0 1 13.5 12z", p: "M2.5 8.5H21.5" },
+  { name: "goggles", cat: "vetements", tags: ["masque", "masque de motocross", "lunettes de ski", "protection", "accessoire"], e: "M3.5 16V11.5A3.5 3.5 0 0 1 7 8H17A3.5 3.5 0 0 1 20.5 11.5V16H15L13.5 14.5H10.5L9 16z", p: "M3.57 12H1.75M20.43 12H22.25", cut: false },
+  { name: "mask", cat: "vetements", tags: ["masque", "cagoule", "visage", "braquage", "tenue"], e: "M4.5 10.5A7.5 7.5 0 0 1 19.5 10.5V14.5L16.5 20.5H7.5L4.5 14.5z", c: "M8 8.75H16V12.25H8zM10 16.25H14" },
+  { name: "backpack", cat: "vetements", tags: ["sac à dos", "sac", "bagage", "randonnée", "accessoire"], e: surface(5, 6.5, 19, 21), c: "M5 11.5H19M8.5 14.5H15.5V18H8.5z", p: "M9.5 6.57V3.5H12.5A2 2 0 0 1 14.5 5.5V6.6", cut: false },
+  { name: "beard", cat: "vetements", tags: ["barbe", "moustache", "pilosité", "visage", "personnage"], e: "M5 10.5V13.5A7 7 0 0 0 19 13.5V10.5L15 13.5H9z", c: "M10.5 16.75H13.5", p: "M5 10.57V10.5A7 7 0 0 1 19 10.5V10.57", po: disc(9.5, 9.5, 0, 0.5) + disc(14.5, 9.5, 0, 0.5), cut: false },
+  { name: "tattoo", cat: "vetements", tags: ["tatouage", "tattoo", "encre", "cœur", "personnage"], e: "M5.17 10A4 4 0 0 1 12 7.17A4 4 0 0 1 18.83 10H21L19.5 12 21 14H16.49L12 18.49 7.51 14H3L4.5 12 3 10z", co: out("M3 10H21") + out("M3 14H21") },
+  { name: "dress", cat: "vetements", tags: ["robe", "jupe", "soirée", "tenue"], e: "M8 3.5H10L12 6 14 3.5H16L15 9 20 20.5H4L9 9z", c: "M9 9H15" },
+  { name: "pistol", cat: "armes", tags: ["pistolet", "arme de poing", "glock", "arme"], e: "M4 7H20V10.5H11L10 18H6L7 10.5H4z", p: "M10.6 13.5H14.5V10.43", cut: false },
+  { name: "pistol.m1911", cat: "armes", tags: ["m1911", "colt 1911", "pistolet", "arme de poing", "arme"], e: "M4 7H20.5V10H11L10 18H6.5L7.5 10H4z", p: "M10.65 13H14.5V9.93M4.05 7.05L2.5 5.5", cut: false },
+  { name: "pistol.magnum", cat: "armes", tags: ["desert eagle", "magnum", "pistolet", "arme de poing", "arme"], e: "M3.5 6H19L21 8V11H11.5L10.5 19H6.5L7.5 11H3.5z", p: "M11.12 14H15V10.93", cut: false },
+  { name: "revolver", cat: "armes", tags: ["revolver", "colt anaconda", "barillet", "arme de poing", "arme"], e: "M13.5 7.5H21.5V10.5H13.5zM8.5 6H13.5V12.5H8.5zM8.5 8H5L3 18.5H6.5L8.5 12.5z", p: "M8.5 9.25H13.5M5.07 8.07L3.5 5.75M7.58 15.25H12.5V12.43", cut: false },
+  { name: "rifle.ak47", cat: "armes", tags: ["ak47", "kalachnikov", "fusil d'assaut", "arme"], e: "M2.5 9.5L8 8.5H15V11.5H8L2.5 14zM11 11.5A12 12 0 0 0 13.25 17.75L16 16.25A9 9 0 0 1 14.5 11.5z", p: "M14.93 9.5H22", po: SIGHT + GRIP, cut: false },
+  { name: "rifle.m4a1", cat: "armes", tags: ["m4a1", "m4", "carabine", "fusil d'assaut", "arme"], e: "M2.5 8.5H5.5V13.5H2.5zM8 8.5H15V11.5H8zM11.5 11.5H14.5L15 17H12z", p: "M5.43 10H8.07M14.93 9.5H22", po: SIGHT + GRIP, cut: false },
+  { name: "rifle.m16", cat: "armes", tags: ["m16", "fusil d'assaut", "poignée de transport", "arme"], e: "M2.5 10L8 9.5H15V12.5H8L2.5 14.5zM11.5 12.5H14.5L15 17H12z", p: "M9 9.57V6.75H14V9.57M14.93 10.5H22", po: out("M19.5 10.5V7.75", "end") + out("M8.75 12.43L8 16", "end"), cut: false },
+  { name: "rifle.kar98k", cat: "armes", tags: ["kar98k", "mauser", "fusil à verrou", "arme"], e: "M2.5 10L8 9H18V12H9L2.5 15z", p: "M17.93 10H22M12.5 11.93L13.25 13.5", f: circle(13.75, 14.75, 1.4), cut: false },
+  { name: "rifle.sniper", cat: "armes", tags: ["sniper", "remington 700", "r700", "fusil de précision", "arme"], e: "M2.5 12L7.5 11H15.5V14H11.5L10.5 17.5H7.5L7 14.5 2.5 16.5zM7.5 5H14.5V7.75H7.5z", p: "M15.43 12.5H22M11 7.68V11.07", cut: false },
+  { name: "shotgun", cat: "armes", tags: ["fusil à pompe", "pompe", "shotgun", "arme"], e: "M2.5 10.5L8 9H13V12H8.5L2.5 14.75zM15 9.5H20V12.5H15z", p: "M12.93 9.5H22", po: out("M10 11.93V14.75", "end"), cut: false },
+  { name: "smg", cat: "armes", tags: ["pistolet-mitrailleur", "smg", "uzi", "mp5", "arme"], e: "M6 8H17V11.5H6zM11.5 11.5H14.5L15 17.5H12z", p: "M16.93 9.75H21.5M6.07 9.5H2.5V13", po: out("M8.5 11.43L7.75 15.5", "end"), cut: false },
+  { name: "smg.drum", cat: "armes", tags: ["thompson", "tommy gun", "chargeur camembert", "pistolet-mitrailleur", "arme"], e: `M2.5 9.5L8 8H16V11H8L2.5 14z${circle(12.5, 14, 3)}`, p: "M15.93 9.5H22", po: out("M19 9.5V13", "end") + out("M8.25 10.93L7.5 14.75", "end"), cut: false },
+  { name: "launcher.rpg", cat: "armes", tags: ["rpg", "lance-roquettes", "bazooka", "roquette", "arme"], e: "M2.5 8L5.5 9.5H14.5V12.5H5.5L2.5 14zM14.5 11L17 7.5H18.5L21.5 11 18.5 14.5H17z", po: out("M8.5 12.43L8 16.25", "end") + out("M12 12.43L11.5 16.25", "end"), cut: false },
+  { name: "knife", cat: "armes", tags: ["couteau", "lame", "poignard", "corps à corps", "arme"], e: "M10 9.5H17.5A4.5 4.5 0 0 1 22 14H10zM2.5 10H10V13.5H2.5z", p: "M10 7.5V16.5", cut: false },
+  { name: "bat", cat: "armes", tags: ["batte", "baseball", "corps à corps", "arme"], e: "M16.5 4A3.5 3.5 0 0 1 20 7.5L8.25 17.5 6.5 15.75z", p: "M7.4 16.6L5 19M3.25 17.25L6.75 20.75", cut: false },
+  { name: "grenade", cat: "armes", tags: ["grenade", "explosif", "lancer", "arme"], e: `${circle(11.5, 14.5, 6)}M9.5 5H13.5V8.84A6 6 0 0 0 9.5 8.84z`, c: "M5.5 14.5H17.5", p: circle(7.25, 5.75, 2.25), po: out("M13.43 5H16.5L19.5 9.5", "end"), cut: false },
+  { name: "ammo", cat: "armes", tags: ["munitions", "balles", "cartouches", "chargeur", "arme"], e: BULLETS.map((x) => `M${x} 19.5V9.5A7 7 0 0 1 ${x + 1.75} 5A7 7 0 0 1 ${x + 3.5} 9.5V19.5z`).join(""), c: BULLETS.map((x) => `M${x} 9.5H${x + 3.5}M${x} 16.5H${x + 3.5}`).join("") },
+  { name: "crosshair", cat: "armes", tags: ["viseur", "réticule", "cible", "visée", "arme"], p: `${circle(12, 12, 7)}M12 2.5V7.5M12 16.5V21.5M2.5 12H7.5M16.5 12H21.5`, po: disc(12, 12, 0.25, 0.5) },
+  { name: "skull", cat: "survie", tags: ["crâne", "mort", "danger", "poison", "game over"], e: "M4.5 11A7.5 7.5 0 0 1 19.5 11V16H16.5V20.5H7.5V16H4.5z", c: "M10.5 17.5V20.5M13.5 17.5V20.5", co: disc(9, 11.25, 1.1, 0.5) + disc(15, 11.25, 1.1, 0.5) },
+  { name: "sword", cat: "survie", tags: ["épée", "lame", "corps à corps", "combat", "arme"], e: "M20.5 3.5V6.5L10.5 16.5 7.5 13.5 17.5 3.5z", p: "M6 12L12 18M9 15L5.5 18.5", f: circle(4.75, 19.25, 1.4), cut: false },
+  { name: "axe", cat: "survie", tags: ["hache", "bois", "couper", "outil", "arme"], e: "M16.5 5H12.5L8 2.75A12 12 0 0 0 8 13.25L12.5 11H16.5z", po: out("M14.5 10.93V21.5", "end"), cut: false },
+  { name: "pickaxe", cat: "survie", tags: ["pioche", "miner", "minerai", "creuser", "outil"], e: "M3 10.5V9A11 11 0 0 1 21 9V10.5A15 15 0 0 0 3 10.5z", po: out("M12 7.43V21", "end"), cut: false },
+  { name: "tent", cat: "survie", tags: ["tente", "camp", "abri", "refuge", "bivouac"], e: "M12 5L3.5 20.5H20.5z", c: "M9 20.5L12 13 15 20.5", h: "M12 13L15.2 21H8.8z", p: "M12 5L10.77 2.75M12 5L13.23 2.75", cut: false },
+  { name: "campfire", cat: "survie", tags: ["feu de camp", "bûches", "chaleur", "cuisson", "camp"], e: "M7.32 11.35A7.96 7.96 0 0 1 9.12 6.31L10.74 8.11 12.9 3.25A10.57 10.57 0 0 1 16.68 11.35A4.68 4.68 0 0 1 12 16.03A4.68 4.68 0 0 1 7.32 11.35z", p: "M4.5 21L19.5 18M19.5 21L4.5 18", cut: false },
+  { name: "flashlight", cat: "survie", tags: ["lampe torche", "lampe", "lumière", "éclairage", "nuit"], e: `M3.5 7H6.5L10 9.5V14.5L6.5 17H3.5z${surface(10, 9.5, 20.5, 14.5)}`, c: "M13.5 12H16.5" },
+  { name: "pill", cat: "survie", tags: ["pilule", "gélule", "médicament", "soin", "santé"], e: "M5.6 18.4A3.54 3.54 0 0 1 5.6 13.4L13.4 5.6A3.54 3.54 0 0 1 18.4 10.6L10.6 18.4A3.54 3.54 0 0 1 5.6 18.4z", c: "M9.5 9.5L14.5 14.5" },
+  { name: "syringe", cat: "survie", tags: ["seringue", "piqûre", "adrénaline", "soin", "santé"], e: "M13.5 6.5L17.5 10.5 9.5 18.5H5.5V14.5z", c: "M11 9L13.25 11.25M8.25 11.75L10.5 14", p: "M5.55 18.45L2.75 21.25M15.45 8.55L19.5 4.5M17.5 2.5L21.5 6.5", cut: false },
+  { name: "bandage", cat: "survie", tags: ["pansement", "bandage", "blessure", "soin", "santé"], e: "M13.08 5.32A3 3 0 0 1 17.32 5.32L20.8 8.8 8.8 20.8 3.2 15.2z", c: "M11.5 6.9L17.1 12.5M6.9 11.5L12.5 17.1", co: disc(10.75, 10.75, 0.1, 0.5) + disc(13.25, 13.25, 0.1, 0.5) },
+  { name: "bottle", cat: "survie", tags: ["bouteille", "eau", "soif", "boisson", "gourde"], e: "M10 3.5H14V7L16.5 10V20.5H7.5V10L10 7z", c: "M7.5 12.5H16.5M7.5 16.5H16.5" },
+  { name: "can", cat: "survie", tags: ["conserve", "boîte", "nourriture", "faim", "ration"], e: "M5 6.5A9.67 9.67 0 0 1 19 6.5V17.5A9.67 9.67 0 0 1 5 17.5z", c: "M5 6.5A9.67 9.67 0 0 0 19 6.5M5 12A9.67 9.67 0 0 0 19 12M10.5 6.5H13.5" },
+  { name: "jerrycan", cat: "survie", tags: ["jerrican", "essence", "carburant", "bidon", "véhicule"], e: "M5 6.5H14L18 10.5V20.5H5z", c: "M8.5 11.5L14.5 17.5M14.5 11.5L8.5 17.5", p: "M7.5 6.57V3.5H12V6.57M15.95 8.55L18.5 6 20.25 7.75", cut: false },
+  { name: "binoculars", cat: "survie", tags: ["jumelles", "observer", "repérer", "explorer", "vue"], e: `${circle(7, 15.5, 4)}${circle(17, 15.5, 4)}M9.5 12.38V5.5H5L3.2 14.25M20.8 14.25L19 5.5H14.5V12.38`, p: "M9.43 9H14.57", cut: false },
+  { name: "bicycle", cat: "cartes", tags: ["vélo", "bicyclette", "cyclisme", "trajet", "transport"], p: `${circle(5.25, 15.5, 3.5)}${circle(18.75, 15.5, 3.5)}M5.25 15.5H11.75L16 7.75H9.25L11.75 15.5M18.75 15.5L15.5 5.5H18.25M9.25 7.75L8.5 5.5M6.5 5.5H10.5` },
+  { name: "motorcycle", cat: "cartes", tags: ["moto", "motocyclette", "deux-roues", "trajet", "transport"], e: "M5.5 9.25H11.5L13 7.75H16.2L12 14.75H9.75L7.5 11.25z", p: `${circle(5.25, 15.25, 3.5)}${circle(18.75, 15.25, 3.5)}M5.25 15.25L7.54 11.18M18.75 15.25L15.6 5.75H18.35`, cut: false },
+  { name: "sailboat", cat: "cartes", tags: ["bateau", "voilier", "mer", "navigation", "transport"], e: "M3 16.5H21L18.5 20.5H5.5zM12 5.5V14H5zM12 7A7 7 0 0 1 19 14H12z", po: out("M12 16.57V2.75", "end"), cut: false },
+  { name: "helicopter", cat: "cartes", tags: ["hélicoptère", "hélico", "vol", "secours", "transport"], e: surface(9.75, 8.25, 20.75, 15.75, 4.5), c: "M16.25 8.25V12.75H20.75", p: "M6 4.75H20M13 4.75V8.32M10 19H20.5M12.5 15.68V19M18 15.68V19", po: out("M9.82 10.75H3.5V7.5", "end"), cut: false },
+  { name: "truck.box", cat: "cartes", tags: ["camion", "livraison", "fourgon", "transport", "logistique"], e: `${surface(2.5, 5, 14.5, 15)}${surface(14.5, 8.5, 21, 15, 3.5)}`, c: "M14.5 8.5V15M14.5 12H21", p: circle(7, 17, 2) + circle(17, 17, 2), cut: false },
+  { name: "square.and.pencil", cat: "actions", tags: ["rédiger", "modifier", "nouveau message", "éditer", "composer"], p: "M11 4.5H4V20H19.5V13M17.25 3.5L20.25 6.5 12 14.75 8.5 15.25 9 11.75z" },
+  { name: "checklist", cat: "texte", tags: ["liste de tâches", "à faire", "todo", "cocher", "tâches"], rtl: true, p: "M10.5 6H21M10.5 12H21", po: [6, 12, 18].map((y) => out(`M3.5 ${y}L5 ${y + 1.5}L7.5 ${y - 1}`, "start")).join("") + out("M10.5 18H18", "end") },
+  { name: "clock.arrow.circlepath", cat: "temps", tags: ["historique", "récents", "restaurer", "versions", "annuler"], po: out("M4.22 11.2V12A7.78 7.78 0 1 0 6.5 6.5", "start") + out("M6.5 2.25V6.5H10.5") + out("M12 8.25V12.5L15 14.4", "start") },
+  { name: "paintpalette", cat: "reglages", tags: ["palette", "couleurs", "thème", "peinture", "design"], e: "M12 3.5A8.5 8.5 0 0 0 12 20.5H13.5V17A3 3 0 0 1 16.5 14H20.26A8.5 8.5 0 0 0 12 3.5z", co: [[7.67, 14.5], [7.67, 9.5], [12, 7], [16.33, 9.5]].map(([x, y]) => disc(x, y, 0.35, 0.5)).join("") },
   { name: "m.shard", cat: "marques", tags: ["miralabs", "miralabs.tech", "mira", "logo", "lettre m", "éclat"], f: "M4 15.5V6h4.5A4.5 4.5 0 0 1 12 7.67a4.5 4.5 0 0 1 8 2.83v5h-2v-5a2.5 2.5 0 0 0-5 0v5h-2v-5a2.5 2.5 0 0 0-2.5-2.5H6v6.22zM4 16.8l2-1.28v2.3l-2 1.28z" },
-  { name: "phone.down", cat: "communication", tags: ["raccrocher", "fin d'appel", "refuser", "téléphone"], p: "M12 8.5c3.6 0 6.8 1.2 9 3.4a1.5 1.5 0 0 1 .4 1.3l-.4 2a1.5 1.5 0 0 1-1.9 1.1l-2.9-.9a1.5 1.5 0 0 1-1-1.2l-.3-1.9a10 10 0 0 0-5.8 0l-.3 1.9a1.5 1.5 0 0 1-1 1.2l-2.9.9a1.5 1.5 0 0 1-1.9-1.1l-.4-2a1.5 1.5 0 0 1 .4-1.3c2.2-2.2 5.4-3.4 9-3.4z", pf: "=" },
-  { name: "phone.arrow.down.left", cat: "communication", tags: ["appel entrant", "appel reçu", "téléphone"], e: PHONE, p: "M20.5 3.5 15 9M15 5v4h4", cut: false },
-  { name: "phone.arrow.up.right", cat: "communication", tags: ["appel sortant", "appel émis", "téléphone"], e: PHONE, p: "M15 9l5.5-5.5M16.5 3.5h4v4", cut: false },
-  { name: "video.slash", cat: "communication", tags: ["caméra coupée", "sans vidéo", "visio"], e: VIDEO, p: "M4 4l16 16", keep: true },
-  { name: "cloud.sun", cat: "meteo", tags: ["éclaircies", "partiellement nuageux", "nuage et soleil", "météo"], e: CLOUD_LOW, p: "M12.49 7.28a3.25 3.25 0 1 1 5.18 3.63M15.5 2.75v-.5M21.25 8.5h.5M19.57 4.43l.35-.35M11.43 4.43l-.35-.35", cut: false, fade: "p" },
-  { name: "cloud.moon", cat: "meteo", tags: ["nuit nuageuse", "nuage et lune", "météo"], e: CLOUD_LOW, p: "M13.39 7.43A4 4 0 0 1 15.73 2.92A4 4 0 0 0 20.98 8.17A4 4 0 0 1 17.3 10.6", cut: false, fade: "p" },
-  { name: "cloud.fog", cat: "meteo", tags: ["brouillard", "brume", "météo"], e: CLOUD_HI, p: "M5.5 18.75h13M8.5 21.75h7", cut: false, fade: "p" },
-  { name: "cloud.snow", cat: "meteo", tags: ["neige", "flocons", "hiver", "météo"], e: CLOUD_HI, p: "M7.5 18.75h.01M12 18.75h.01M16.5 18.75h.01M9.75 21.75h.01M14.25 21.75h.01", cut: false, fade: "p" },
-  { name: "doc.badge.plus", cat: "fichiers", tags: ["nouveau fichier", "ajouter un document", "créer"], e: DOC, c: `${FOLD}M12 11.5v6M9 14.5h6` },
-  { name: "arrow.up.doc", cat: "fichiers", tags: ["envoyer un fichier", "importer un document", "téléverser", "upload"], e: DOC, c: `${FOLD}M12 17.5V11M9.5 13.5 12 11l2.5 2.5` },
-  { name: "folder.badge.minus", cat: "fichiers", tags: ["retirer un dossier", "supprimer un dossier"], e: FOLDER, c: "M9 14h6" },
-  { name: "person.badge.minus", cat: "personnes", tags: ["retirer un contact", "exclure", "supprimer un utilisateur"], e: PERSON_SIDE, p: "M17 13.5h5", cut: false },
-  { name: "plusminus", cat: "dev", tags: ["modifications", "différences", "diff", "plus ou moins"], p: "M12 4.5v10M7 9.5h10M7 19h10" },
-  { name: "rectangle.split.3x1", cat: "formes", tags: ["tableau", "kanban", "trois colonnes", "vue divisée"], e: rr(3, 5, 18, 14, 2.5), c: "M9 5v14M15 5v14" },
-  { name: "rectangle.split.1x2", cat: "formes", tags: ["deux rangées", "séparer", "haut et bas", "vue divisée"], e: rr(3, 5, 18, 14, 2.5), c: "M3 12h18" },
-  { name: "chevron.down.chevron.up", cat: "navigation", tags: ["tout replier", "refermer", "réduire"], p: "M8 5.5l4 4 4-4M8 18.5l4-4 4 4" },
-  { name: "piggybank", cat: "commerce", tags: ["tirelire", "épargne", "économies", "livret"], e: "M10 6.5h4.5l3.5-2v3.7c.9.7 1.6 1.6 2 2.6h1.5v4h-1.9c-.5.9-1.2 1.7-2.1 2.3V20H14v-1.5h-4V20H6.5v-2.6A6 6 0 0 1 10 6.5z", c: "M10.5 9.5H14M16.5 11.5h.01", p: "M4.5 10a2 2 0 0 1-2-2", cut: false },
-  { name: "powerplug", cat: "appareils", tags: ["prise", "brancher", "connexion", "secteur", "alimentation"], e: "M6.5 7.5h11V11a5.5 5.5 0 0 1-11 0z", p: "M9 3v4.5M15 3v4.5M12 16.5V21", cut: false },
-  { name: "progress.indicator", cat: "statut", tags: ["chargement", "en cours", "patienter", "spinner", "loader"], p: "M12 3a9 9 0 1 0 9 9" },
-  { name: "circle.dashed", cat: "formes", tags: ["vide", "inconnu", "emplacement", "pointillés"], p: DASHES }
+  { name: "phone.down", cat: "communication", tags: ["raccrocher", "fin d'appel", "refuser", "téléphone"], p: "M2.5 12.25A11.53 11.53 0 0 1 21.5 12.25V16.75L16.25 15.25V12.35A7.7 7.7 0 0 0 7.75 12.35V15.25L2.5 16.75z", pf: "=" },
+  { name: "phone.arrow.down.left", cat: "communication", tags: ["appel entrant", "appel reçu", "téléphone"], e: PHONE, po: out("M20.5 3.5L15 9") + out("M15 4.5V9H19.5"), cut: false },
+  { name: "phone.arrow.up.right", cat: "communication", tags: ["appel sortant", "appel émis", "téléphone"], e: PHONE, po: out("M15 9L20.5 3.5") + out("M16 3.5H20.5V8"), cut: false },
+  { name: "video.slash", cat: "communication", tags: ["caméra coupée", "sans vidéo", "visio"], e: VIDEO, p: SLASH, keep: true },
+  { name: "cloud.sun", cat: "meteo", tags: ["éclaircies", "partiellement nuageux", "nuage et soleil", "météo"], e: CLOUD_LOW, p: "M12.48 7.59A3 3 0 1 1 17.38 10.86M15.25 3.7V1.75M20.3 8.75H22.25M18.82 5.18L20.2 3.8M11.68 5.18L10.3 3.8", cut: false, fade: "p" },
+  { name: "cloud.moon", cat: "meteo", tags: ["nuit nuageuse", "nuage et lune", "météo"], e: CLOUD_LOW, p: "M13.39 7.43A4 4 0 0 1 16.16 2.77A4 4 0 0 0 21.13 7.74A4 4 0 0 1 17.3 10.6", cut: false, fade: "p" },
+  { name: "cloud.fog", cat: "meteo", tags: ["brouillard", "brume", "météo"], e: CLOUD_HIGH, p: "M4.5 18.75H19.5", po: out("M7.5 21.75H16.5", "end"), cut: false, fade: "p" },
+  { name: "cloud.snow", cat: "meteo", tags: ["neige", "flocons", "hiver", "météo"], e: CLOUD_HIGH, po: [[7.5, 18.75], [12, 18.75], [16.5, 18.75], [9.75, 21.75], [14.25, 21.75]].map(([x, y]) => disc(x, y, 0.1, 0.5)).join(""), cut: false, fade: "p" },
+  { name: "doc.badge.plus", cat: "fichiers", tags: ["nouveau fichier", "ajouter un document", "créer"], e: DOC, c: `${FOLD}M12 10.75V17.75M8.5 14.25H15.5` },
+  { name: "arrow.up.doc", cat: "fichiers", tags: ["envoyer un fichier", "importer un document", "téléverser", "upload"], e: DOC, c: FOLD, co: out("M12 17.5V10.5", "start") + out("M9 13.5L12 10.5L15 13.5") },
+  { name: "folder.badge.minus", cat: "fichiers", tags: ["retirer un dossier", "supprimer un dossier"], e: FOLDER, c: "M8.75 13.75H15.25" },
+  { name: "person.badge.minus", cat: "personnes", tags: ["retirer un contact", "exclure", "supprimer un utilisateur"], e: PERSON_LEFT, p: "M16.5 13H22", cut: false },
+  { name: "plusminus", cat: "dev", tags: ["modifications", "différences", "diff", "plus ou moins"], p: "M12 4V14.5M6.75 9.25H17.25M6.75 19H17.25" },
+  { name: "rectangle.split.3x1", cat: "formes", tags: ["tableau", "kanban", "trois colonnes", "vue divisée"], e: RECTANGLE, c: "M9 5V19M15 5V19" },
+  { name: "rectangle.split.1x2", cat: "formes", tags: ["deux rangées", "séparer", "haut et bas", "vue divisée"], e: RECTANGLE, c: "M3 12H21" },
+  { name: "chevron.down.chevron.up", cat: "navigation", tags: ["tout replier", "refermer", "réduire"], p: "M7.5 5L12 9.5 16.5 5M7.5 19L12 14.5 16.5 19" },
+  { name: "piggybank", cat: "commerce", tags: ["tirelire", "épargne", "économies", "livret"], e: "M10 6.5H14.5L18 4.25V8.25L20 10.75H21.5V15H19.6L17.5 17.25V20H14V18.5H10V20H6.5V17.4A6 6 0 0 1 10 6.5z", c: "M9.5 9.5H12.5", co: disc(16.5, 11.75, 0.2, 0.5), p: "M4.5 10A2 2 0 0 1 2.5 8", cut: false },
+  { name: "powerplug", cat: "appareils", tags: ["prise", "brancher", "connexion", "secteur", "alimentation"], e: "M6.5 7.5H17.5V11A5.5 5.5 0 0 1 6.5 11z", po: out("M9 3V7.57", "start") + out("M15 3V7.57", "start") + out("M12 16.43V21", "end"), cut: false },
+  { name: "progress.indicator", cat: "statut", tags: ["chargement", "en cours", "patienter", "spinner", "loader"], po: out("M12 3A9 9 0 0 0 3 12A9 9 0 0 0 12 21A9 9 0 0 0 21 12V11.5", "end") },
+  { name: "circle.dashed", cat: "formes", tags: ["vide", "inconnu", "emplacement", "pointillés"], p: Array.from({ length: 8 }, (_, i) => `M${polar(9, i * 45 - 14)}A9 9 0 0 1 ${polar(9, i * 45 + 14)}`).join("") }
 ];
+export const SYMBOLS = DRAWINGS.map((s) => ({ ...s, sq: true }));
 export const ICONS = SYMBOLS;
 export const byName = Object.fromEntries(SYMBOLS.map((s) => [s.name, s]));

@@ -1,1 +1,1 @@
-export default {"name":"gift","tags":["cadeau","offrir","récompense","bonus"],"e":"M3.5 11h17v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z","p":"M3 7.5h18V11H3zM12 7.5V11M12 7.5C10.5 4.3 6.9 3.8 6.9 5.9s3.6 1.6 5.1 1.6S17.1 8 17.1 5.9s-3.6-1.6-5.1 1.6","cut":false,"fade":"e","c":"M12 11v9.5"};
+export default {"name":"gift","tags":["cadeau","offrir","récompense","bonus"],"e":"M4.5 11H19.5V20.5H4.5z","c":"M12 11V20.5","p":"M3 7.5H21V11H3zM12 7.5V11M12 7.5A4.5 4.5 0 0 0 7.5 3V7.5M12 7.5A4.5 4.5 0 0 1 16.5 3V7.5","cut":false,"fade":"e","sq":true};

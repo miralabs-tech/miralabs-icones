@@ -1,1 +1,1 @@
-export default {"name":"bat","tags":["batte","baseball","corps à corps","arme"],"e":"M17 4.6a2 2 0 0 1 2.4 2.4L8.5 17.5l-2-2zM3.75 18.75a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z"};
+export default {"name":"bat","tags":["batte","baseball","corps à corps","arme"],"e":"M16.5 4A3.5 3.5 0 0 1 20 7.5L8.25 17.5 6.5 15.75z","p":"M7.4 16.6L5 19M3.25 17.25L6.75 20.75","cut":false,"sq":true};

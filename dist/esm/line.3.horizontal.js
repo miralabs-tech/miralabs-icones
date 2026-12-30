@@ -1,1 +1,1 @@
-export default {"name":"line.3.horizontal","tags":["menu","hamburger","liste","options"],"p":"M4 7h16M4 12h16M4 17h16"};
+export default {"name":"line.3.horizontal","tags":["menu","hamburger","liste","options"],"p":"M3.5 7H20.5M3.5 12H20.5M3.5 17H20.5","sq":true};

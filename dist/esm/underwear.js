@@ -1,1 +1,1 @@
-export default {"name":"underwear","tags":["sous-vêtements","slip","culotte","caleçon","tenue"],"e":"M3.5 5.5h17v3c-4 1-6.5 4.5-7 9.5h-3c-.5-5-3-8.5-7-9.5z","c":"M3.5 8.5h17"};
+export default {"name":"underwear","tags":["sous-vêtements","slip","culotte","caleçon","tenue"],"e":"M3.5 5.5H20.5V9A9 9 0 0 0 14 18H10A9 9 0 0 0 3.5 9z","c":"M3.5 9H20.5","sq":true};

@@ -1,1 +1,1 @@
-export default {"name":"m.shard","tags":["miralabs","miralabs.tech","mira","logo","lettre m","éclat"],"f":"M4 15.5V6h4.5A4.5 4.5 0 0 1 12 7.67a4.5 4.5 0 0 1 8 2.83v5h-2v-5a2.5 2.5 0 0 0-5 0v5h-2v-5a2.5 2.5 0 0 0-2.5-2.5H6v6.22zM4 16.8l2-1.28v2.3l-2 1.28z"};
+export default {"name":"m.shard","tags":["miralabs","miralabs.tech","mira","logo","lettre m","éclat"],"f":"M4 15.5V6h4.5A4.5 4.5 0 0 1 12 7.67a4.5 4.5 0 0 1 8 2.83v5h-2v-5a2.5 2.5 0 0 0-5 0v5h-2v-5a2.5 2.5 0 0 0-2.5-2.5H6v6.22zM4 16.8l2-1.28v2.3l-2 1.28z","sq":true};

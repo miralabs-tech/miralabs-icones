@@ -1,1 +1,1 @@
-export default {"name":"arrow.down.to.line","tags":["télécharger","enregistrer","download","importer","bas"],"p":"M12 3.5v12M6.5 10l5.5 5.5 5.5-5.5M5 20.5h14"};
+export default {"name":"arrow.down.to.line","tags":["télécharger","enregistrer","download","importer","bas"],"p":"M5 20.5H19","po":"M[12 -.5] [3.5 .32]L[12 -.5] 15.5L[12 .5] 15.5L[12 .5] [3.5 -.32]zM[6 -.354] [9.5 .354]L12 [15.5 .707]L[18 .354] [9.5 .354]L[18 -.354] [9.5 -.354]L12 [15.5 -.707]L[6 .354] [9.5 -.354]z","sq":true};

@@ -25,6 +25,8 @@ Une icône est décrite une seule fois, en couches. Les variantes sont calculée
 - **Deux tons**, `mono` et `hier`. Le second atténue une des couches à 42 %.
 - **La couleur du texte**, toujours (`currentColor`).
 
+Les dessins prennent les formes de la police [Mira Sans](https://github.com/miralabs-tech/miralabs-font) : des bouts et des coins francs, un seul arrondi en haut à droite, des bouts coupés selon une même pente. Les dessins ronds, ceux du jeu jusqu'à la 0.7, sont toujours là, sous les mêmes noms, dans `@miralabs-tech/icones/round`.
+
 Les noms suivent la convention SF, `objet.modificateur` : `square.and.arrow.up`. Les collections vont de la navigation et des fichiers à la météo, aux vêtements et aux manettes. Aucun tracé ne vient d'un autre jeu d'icônes.
 
 ## Les utiliser
@@ -33,13 +35,19 @@ Les noms suivent la convention SF, `objet.modificateur` : `square.and.arrow.up`.
 bun add @miralabs-tech/icones
 ```
 
-**En JavaScript.** Seules les icônes importées finissent dans votre bundle, avec un moteur de 1,9 ko compressé.
+**En JavaScript.** Seules les icônes importées finissent dans votre bundle, avec un moteur de 2,1 ko compressé.
 
 ```js
 import { trash } from "@miralabs-tech/icones";
 import { symbolToString } from "@miralabs-tech/icones/render";
 
 button.innerHTML = symbolToString(trash, { weight: "semibold", shape: "fill", size: "24px", label: "Supprimer" });
+```
+
+**Avec les dessins ronds**, changez l'import et rien d'autre.
+
+```js
+import { trash } from "@miralabs-tech/icones/round";
 ```
 
 **En React.** Vue, Svelte et Angular ont leur propre composant dans [`adapters/`](./adapters).
@@ -80,6 +88,7 @@ import { magnifyingglass } from "@miralabs-tech/icones";
 | Import | Contenu |
 | --- | --- |
 | `@miralabs-tech/icones` | les icônes, un export chacune |
+| `…/round` | les mêmes icônes dans leur dessin rond ; la balise avec toutes les icônes, les sprites, les fichiers JSON et le moteur C portent les dessins par défaut |
 | `…/render` | le moteur web : `symbolToString`, `symbolToElement`, `symbolTree` |
 | `…/mira-symbol` | la balise seule ; `MiraSymbol.register(trash)` ajoute les icônes utilisées |
 | `…/mira-symbol.all` | la balise avec toutes les icônes |

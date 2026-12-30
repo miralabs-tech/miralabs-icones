@@ -1,1 +1,1 @@
-export default {"name":"shield","tags":["protection","sécurité","bouclier","confidentialité"],"e":"M12 3 4.5 6v6c0 4.5 3 7.5 7.5 9 4.5-1.5 7.5-4.5 7.5-9V6z"};
+export default {"name":"shield","tags":["protection","sécurité","bouclier","confidentialité"],"e":"M12 3L19.5 6V9A13.35 13.35 0 0 1 12 21A13.35 13.35 0 0 1 4.5 9V6z","sq":true};

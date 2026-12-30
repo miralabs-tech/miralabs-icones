@@ -1,1 +1,1 @@
-export default {"name":"text.alignright","tags":["aligner à droite","paragraphe","alignement"],"rtl":true,"p":"M4 6h16M10 10h10M4 14h16M10 18h10"};
+export default {"name":"text.alignright","tags":["aligner à droite","paragraphe","alignement"],"rtl":true,"p":"M3.5 6H20.5M9.5 10H20.5M3.5 14H20.5","po":"M[11 -.781] [18 .5]L20.5 [18 .5]L20.5 [18 -.5]L[11 .781] [18 -.5]z","sq":true};

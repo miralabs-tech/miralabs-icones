@@ -1,1 +1,1 @@
-export default {"name":"headphones","tags":["casque","écouter","support","audio"],"e":"M5.5 13h1a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1 -1.5 1.5h-1a1.5 1.5 0 0 1 -1.5 -1.5v-4a1.5 1.5 0 0 1 1.5 -1.5zM17.5 13h1a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1 -1.5 1.5h-1a1.5 1.5 0 0 1 -1.5 -1.5v-4a1.5 1.5 0 0 1 1.5 -1.5z","p":"M4 15v-3a8 8 0 0 1 16 0v3","cut":false,"fade":"p"};
+export default {"name":"headphones","tags":["casque","écouter","support","audio"],"e":"M4 13H8V20H4zM16 13H20V20H16z","p":"M4 13.07V12A8 8 0 0 1 20 12V13.07","cut":false,"fade":"p","sq":true};

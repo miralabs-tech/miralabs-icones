@@ -1,1 +1,1 @@
-export default {"name":"flag","tags":["drapeau","signaler","marquer","jalon"],"e":"M5 4.5c2-1.5 5-1.5 7 0s5 1.5 7 0V14c-2 1.5-5 1.5-7 0s-5-1.5-7 0z","p":"M5 21V4.5","cut":false};
+export default {"name":"flag","tags":["drapeau","signaler","marquer","jalon"],"e":"M4.25 14.5V5H16.25A3.5 3.5 0 0 1 19.75 8.5V14.5z","po":"M[4.25 .5] 21L[4.25 .5] [2.75 -.32]L[4.25 -.5] [2.75 .32]L[4.25 -.5] 21z","cut":false,"sq":true};

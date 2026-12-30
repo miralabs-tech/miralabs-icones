@@ -1,0 +1,1 @@
+export default {"name":"sparkles","tags":["magie","IA","suggestion","nouveau","générer","chatgpt","openai"],"p":"M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6zM17.5 13.5l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1z","pf":"="};

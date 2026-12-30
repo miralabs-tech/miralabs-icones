@@ -1,1 +1,1 @@
-export default {"name":"sdcard","tags":["carte SD","stockage","mémoire"],"e":"M7 3.5h8l3 3V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V4.5a1 1 0 0 1 1-1z","c":"M9 7v2.5M12 7v2.5M15 7v2.5"};
+export default {"name":"sdcard","tags":["carte SD","stockage","mémoire"],"e":"M6 20.5V3.5H14A4 4 0 0 1 18 7.5V20.5z","co":"M[9 -.5] 7L[9 -.5] [10 .32]L[9 .5] [10 -.32]L[9 .5] 7zM[12 -.5] 7L[12 -.5] [10 .32]L[12 .5] [10 -.32]L[12 .5] 7zM[15 -.5] 7L[15 -.5] [10 .32]L[15 .5] [10 -.32]L[15 .5] 7z","sq":true};

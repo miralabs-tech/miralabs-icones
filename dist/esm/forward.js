@@ -1,1 +1,1 @@
-export default {"name":"forward","tags":["avancer","suivant","avance rapide","piste suivante"],"p":"M4 6l7.5 6L4 18zM12.5 6l7.5 6-7.5 6z","pf":"="};
+export default {"name":"forward","tags":["avancer","suivant","avance rapide","piste suivante"],"p":"M12.5 5.75L20 12 12.5 18.25zM3.75 5.75L11.25 12 3.75 18.25z","pf":"=","sq":true};

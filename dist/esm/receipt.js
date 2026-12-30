@@ -1,1 +1,1 @@
-export default {"name":"receipt","tags":["reçu","ticket","facture","note"],"e":"M5.5 3.5h13V20.5l-2.17-1.5-2.16 1.5L12 19l-2.17 1.5-2.16-1.5L5.5 20.5z","c":"M9 8.5h6M9 12h6M9 15.5h3"};
+export default {"name":"receipt","tags":["reçu","ticket","facture","note"],"e":"M5.5 20.5V3.5H14A4.5 4.5 0 0 1 18.5 8V20.5L16.33 19 14.17 20.5 12 19 9.83 20.5 7.67 19z","c":"M9 8.5H14M9 12H15","co":"M9 [15.5 .5]L[12 -.781] [15.5 .5]L[12 .781] [15.5 -.5]L9 [15.5 -.5]z","sq":true};

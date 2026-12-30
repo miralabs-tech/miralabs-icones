@@ -1,1 +1,1 @@
-export default {"name":"boot","tags":["botte","bottine","rangers","chaussures","tenue"],"e":"M5 3.5h7.5V13l5.5 1.8a2.5 2.5 0 0 1 1.5 2.3V20H5z","c":"M5 17h14.5M5 6.5h7.5"};
+export default {"name":"boot","tags":["botte","bottine","rangers","chaussures","tenue"],"e":"M5 3.5H12V12.5H14.5A4.5 4.5 0 0 1 19 17V20.5H5z","c":"M5 17H19M5 6.5H12","sq":true};

@@ -1,8 +1,7 @@
-// The square drawings: what the paint contract gained for them, and the audits every drawing passes.
+// Square ends in the paint contract, and the parts the drawings are made of.
 import { describe, expect, it } from "bun:test";
-import { audit } from "../scripts/audit.js";
-import { byName, SYMBOLS, WEIGHTS } from "../src/data.js";
-import { disc, out, shard, surface, SYMBOLS_MIRA } from "../src/data.mira.js";
+import { disc, out, shard, surface, WEIGHTS } from "../src/data.js";
+import { SYMBOLS as ROUND } from "../src/data.round.js";
 import { symbolOps } from "../src/ir.js";
 import { symbolToString } from "../src/render.js";
 import type { SymbolData } from "../src/types.js";
@@ -45,7 +44,7 @@ describe("ends and joins", () => {
     expect(symbolToString(symbol, { shape: "fill" }).match(/stroke-linecap="square"/g)).toHaveLength(1);
   });
   it("round drawings carry none of it", () => {
-    for (const s of SYMBOLS) for (const shape of SHAPES) for (const op of symbolOps(s, shape).flatMap((o) => [o, ...(o.cut ?? [])])) {
+    for (const s of ROUND) for (const shape of SHAPES) for (const op of symbolOps(s, shape).flatMap((o) => [o, ...(o.cut ?? [])])) {
       expect(op.d).not.toContain("[");
       expect(op.cap).toBeUndefined();
     }
@@ -94,27 +93,4 @@ describe("the parts of the drawings", () => {
     expect(ink(shard(12, 12, "foot"), 2.4).y1).toBeLessThan(ink(shard(12, 12), 2.4).y1);
     for (const weight of [1, 2.4]) expect([ink(disc(12, 12, 1, 0.5), weight).cx, ink(disc(12, 12, 1, 0.5), weight).cy].map((v) => Math.abs(v) < 0.1)).toEqual([true, true]);
   });
-});
-
-describe("the drawings", () => {
-  it("have the name, tags, collection and direction of the round ones", () => {
-    for (const { name, cat, tags, rtl } of SYMBOLS_MIRA) {
-      const round = byName[name];
-      expect([cat, tags, rtl]).toEqual([round.cat, round.tags, round.rtl]);
-    }
-    expect(new Set(SYMBOLS_MIRA.map((s) => s.name)).size).toBe(SYMBOLS_MIRA.length);
-  });
-  for (const symbol of SYMBOLS_MIRA) {
-    it(symbol.name, () => {
-      for (const { id: weight } of WEIGHTS) for (const shape of SHAPES) {
-        const m = rasterize(symbolToString(symbol, { weight, shape }));
-        expect(m.n, `${weight} ${shape} empty`).toBeGreaterThan(0);
-        expect(m.x0 > 0 && m.y0 > 0 && m.x1 < 95 && m.y1 < 95, `${weight} ${shape} clipped`).toBe(true);
-      }
-      const { cx, cy } = rasterize(symbolToString(symbol));
-      expect(Math.abs(cx), "off centre in x").toBeLessThanOrEqual(0.6);
-      expect(Math.abs(cy), "off centre in y").toBeLessThanOrEqual(0.8);
-      expect(audit(symbol)).toEqual([]);
-    });
-  }
 });

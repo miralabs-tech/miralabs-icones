@@ -1,1 +1,1 @@
-export default {"name":"paragraphsign","tags":["pied-de-mouche","paragraphe","caractères invisibles"],"p":"M17.5 4H10a3.5 3.5 0 0 0 0 7h.5M10.5 4v16M14.5 4v16"};
+export default {"name":"paragraphsign","tags":["pied-de-mouche","paragraphe","caractères invisibles"],"p":"M18 4H10A3.75 3.75 0 0 0 10 11.5H11","po":"M[11 -.5] 4L[11 -.5] [20 .32]L[11 .5] [20 -.32]L[11 .5] 4zM[15 -.5] 4L[15 -.5] [20 .32]L[15 .5] [20 -.32]L[15 .5] 4z","sq":true};

@@ -1,1 +1,1 @@
-export default {"name":"paperclip","tags":["pièce jointe","trombone","joindre"],"p":"M16.5 6.5 9 14a2.12 2.12 0 0 0 3 3l7.5-7.5a4.24 4.24 0 0 0-6-6L6 11a6.36 6.36 0 0 0 9 9l6-6"};
+export default {"name":"paperclip","tags":["pièce jointe","trombone","joindre"],"p":"M16.5 6.5L9 14A2.12 2.12 0 0 0 12 17L19.5 9.5A4.24 4.24 0 0 0 13.5 3.5L6 11A6.36 6.36 0 0 0 15 20L21 14","sq":true};

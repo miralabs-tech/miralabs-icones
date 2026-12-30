@@ -25,6 +25,8 @@ An icon is described once, in layers. The variants are computed when it is displ
 - **Two tones**, `mono` and `hier`. The second one fades one of the layers to 42%.
 - **The colour of the text**, always (`currentColor`).
 
+The drawings take the shapes of the [Mira Sans](https://github.com/miralabs-tech/miralabs-font) typeface: square ends and corners, one arch at the top right, ends cut along one slope. The round drawings the set had until 0.7 are still there, under the same names, in `@miralabs-tech/icones/round`.
+
 The names follow the SF convention, `object.modifier`: `square.and.arrow.up`. The collections go from navigation and files to weather, clothes and game controllers. No path comes from another set.
 
 ## Use it
@@ -33,13 +35,19 @@ The names follow the SF convention, `object.modifier`: `square.and.arrow.up`. Th
 bun add @miralabs-tech/icones
 ```
 
-**In JavaScript.** Only the icons you import end up in your bundle, with an engine of 1.9 kB gzipped.
+**In JavaScript.** Only the icons you import end up in your bundle, with an engine of 2.1 kB gzipped.
 
 ```js
 import { trash } from "@miralabs-tech/icones";
 import { symbolToString } from "@miralabs-tech/icones/render";
 
 button.innerHTML = symbolToString(trash, { weight: "semibold", shape: "fill", size: "24px", label: "Delete" });
+```
+
+**With the round drawings**, change the import and nothing else.
+
+```js
+import { trash } from "@miralabs-tech/icones/round";
 ```
 
 **In React.** Vue, Svelte and Angular have their own component in [`adapters/`](./adapters).
@@ -80,6 +88,7 @@ import { magnifyingglass } from "@miralabs-tech/icones";
 | Import | Content |
 | --- | --- |
 | `@miralabs-tech/icones` | the icons, one export each |
+| `…/round` | the same icons in their round drawings; the tags with every icon, the sprites, the JSON files and the C engine hold the default drawings |
 | `…/render` | the web engine: `symbolToString`, `symbolToElement`, `symbolTree` |
 | `…/mira-symbol` | the tag alone; `MiraSymbol.register(trash)` adds the icons you use |
 | `…/mira-symbol.all` | the tag with every icon |

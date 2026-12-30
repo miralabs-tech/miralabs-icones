@@ -1,1 +1,1 @@
-export default {"name":"syringe","tags":["seringue","piqûre","adrénaline","soin","santé"],"e":"M13.5 6.5l4 4-8 8h-4v-4z","c":"M9.5 10.5l2.5 2.5M7.5 12.5l2.5 2.5","p":"M5.5 18.5 3 21M17.5 6.5 19.75 4.25M18.5 3 21 5.5","cut":false};
+export default {"name":"syringe","tags":["seringue","piqûre","adrénaline","soin","santé"],"e":"M13.5 6.5L17.5 10.5 9.5 18.5H5.5V14.5z","c":"M11 9L13.25 11.25M8.25 11.75L10.5 14","p":"M5.55 18.45L2.75 21.25M15.45 8.55L19.5 4.5M17.5 2.5L21.5 6.5","cut":false,"sq":true};

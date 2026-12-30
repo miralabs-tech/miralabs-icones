@@ -1,1 +1,1 @@
-export default {"name":"arrow.up.left","tags":["coin","haut gauche"],"rtl":true,"p":"M19 19 5 5M5 17V5h12"};
+export default {"name":"arrow.up.left","tags":["coin","haut gauche"],"rtl":true,"po":"M[19 .431] [19 -.276]L[5 .354] [5 -.354]L[5 -.354] [5 .354]L[19 -.431] [19 .276]zM[5 .5] 16.5L[5 .5] [5 .5]L16.5 [5 .5]L16.5 [5 -.5]L[5 -.5] [5 -.5]L[5 -.5] 16.5z","sq":true};

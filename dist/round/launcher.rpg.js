@@ -1,0 +1,1 @@
+export default {"name":"launcher.rpg","tags":["rpg","lance-roquettes","bazooka","roquette","arme"],"e":"M2.5 8l3 1.5h9v3h-9l-3 1.5zM14.5 11 17 8h2l3 3-3 3h-2z","p":"M8.5 12.5 8 16M12 12.5l-.5 3.5","cut":false};

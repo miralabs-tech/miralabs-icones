@@ -1,1 +1,1 @@
-export default {"name":"terminal","tags":["terminal","console","ligne de commande","shell"],"e":"M5 4h14a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1 -2.5 2.5h-14a2.5 2.5 0 0 1 -2.5 -2.5v-11a2.5 2.5 0 0 1 2.5 -2.5z","c":"M6.5 9l3 3-3 3M12 15h5"};
+export default {"name":"terminal","tags":["terminal","console","ligne de commande","shell"],"e":"M2.5 20V4H16A5.5 5.5 0 0 1 21.5 9.5V20z","co":"M[6.5 -.354] [9 .354]L[9.5 -.707] 12L[6.5 -.354] [15 -.354]L[6.5 .354] [15 .354]L[9.5 .707] 12L[6.5 .354] [9 -.354]zM12 [15 .5]L[17 -.781] [15 .5]L[17 .781] [15 -.5]L12 [15 -.5]z","sq":true};

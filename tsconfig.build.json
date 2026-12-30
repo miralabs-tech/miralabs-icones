@@ -11,5 +11,5 @@
     "types": []
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["src/data.mira.ts"]
+  "exclude": ["src/data.round.ts"]
 }

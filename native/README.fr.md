@@ -109,10 +109,11 @@ Les nombres `2` et `0` sont `MIRA_REGULAR` et `MIRA_OUTLINE`.
 
 ## Sans C
 
-`dist/ir.json`, écrit par `bun run build`, décrit chaque icône dans chaque forme comme une liste d'opérations `{ kind, d, w: [k, c], cut }`. Tout moteur de rendu de tracés peut la dessiner, par exemple Skia, Cairo, tiny-skia ou `<canvas>`.
+`dist/ir.json`, écrit par `bun run build`, décrit chaque icône dans chaque forme comme une liste d'opérations `{ kind, d, w: [k, c], cut, cap }`. Tout moteur de rendu de tracés peut la dessiner, par exemple Skia, Cairo, tiny-skia ou `<canvas>`.
 
 - `kind` vaut `fill` ou `stroke`, et `d` est un chemin SVG sur la grille de 24.
 - Un trait mesure `k·sw + c` de large, où `sw` est la largeur de la graisse. Quand le résultat vaut 0 ou moins, ne dessinez rien.
 - Chaque forme de `cut` multiplie la couverture de son opération par `1 − couverture(cut)`.
 - Les opérations s'unissent dans l'ordre : `a + b − a·b`.
-- Les extrémités et les jointures sont rondes, et le remplissage est nonzero.
+- Sans `cap`, les extrémités et les jointures d'un trait sont rondes. Avec `cap`, elles sont franches : extrémités `butt` ou `square`, comme en SVG, et jointures à onglet avec une limite de 4.
+- Dans `d`, un nombre écrit `[a k]` vaut `a + k·sw` : il suit la graisse. Le remplissage est nonzero.

@@ -1,0 +1,1 @@
+export default {"name":"cloud.fog","tags":["brouillard","brume","météo"],"e":"M7 16h10.5a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.6 7.4 4.4 4.4 0 0 0 7 16z","p":"M5.5 18.75h13M8.5 21.75h7","cut":false,"fade":"p"};
