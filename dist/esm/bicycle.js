@@ -1,1 +1,1 @@
-export default {"name":"bicycle","tags":["vélo","bicyclette","cyclisme","trajet","transport"],"p":"M2.25 15a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0zM14.25 15a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0zM6 15h6l4-6.5H9.5L12 15M18 15 15.25 6h2.25M9.5 8.5l-.77-2M7.25 6.5h3"};
+export default {"name":"bicycle","tags":["vélo","bicyclette","cyclisme","trajet","transport"],"p":"M1.75 15.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM15.25 15.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM5.25 15.5h6.5L16 7.75H9.25l2.5 7.75M18.75 15.5 15.5 5.5H18M9.25 7.75 8.5 5.5M6.5 5.5h4"};
