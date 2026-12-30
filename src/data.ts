@@ -212,7 +212,7 @@ export const SYMBOLS: readonly SymbolSource[] = [
   { name: "text.alignright", cat: "texte", tags: ["aligner à droite", "paragraphe", "alignement"], rtl: true, p: "M4 6h16M10 10h10M4 14h16M10 18h10" },
   { name: "text.justify", cat: "texte", tags: ["justifier", "paragraphe", "alignement"], p: "M4 6h16M4 10h16M4 14h16M4 18h16" },
   { name: "list.bullet", cat: "texte", tags: ["liste à puces", "puces", "énumération"], rtl: true, p: "M9 6h11M9 12h11M9 18h11", f: `${circle(5, 6, 1.3)}${circle(5, 12, 1.3)}${circle(5, 18, 1.3)}` },
-  { name: "list.number", cat: "texte", tags: ["liste numérotée", "numéros", "ordonnée"], rtl: true, p: "M10 5.5h10M10 12h10M10 18.5h10M3.5 4.4 5 3.65v3.7M3.1 11.2a1.2 1.2 0 1 1 2.1.8L3 13.9h2.75M3 16.6h2.6L4.2 18.25a1.1 1.1 0 1 1-1.2 1.8" },
+  { name: "list.number", cat: "texte", tags: ["liste numérotée", "numéros", "ordonnée"], rtl: true, p: "M11 4.1h10M11 12h10M11 19.9h10M3 2.75 5 1.75v4.7M2.65 11.35a1.7 1.7 0 1 1 2.9 1.2L2.5 14.35h4M2.5 17.55h4L4.75 19.4a1.42 1.42 0 0 1 0 2.85A3.2 3.2 0 0 1 2.5 21.35" },
   { name: "increase.indent", cat: "texte", tags: ["augmenter le retrait", "indenter", "décaler"], rtl: true, p: "M4 6h16M11 10h9M11 14h9M4 18h16M4 9.5 6.5 12 4 14.5" },
   { name: "decrease.indent", cat: "texte", tags: ["diminuer le retrait", "désindenter"], rtl: true, p: "M4 6h16M11 10h9M11 14h9M4 18h16M6.5 9.5 4 12l2.5 2.5" },
   { name: "textformat", cat: "texte", tags: ["police", "style de texte", "Aa", "typographie"], p: `M3 17 7.5 6l4.5 11M4.6 13h5.8${circle(17.5, 14.25, 2.75)}M20.25 11.5V17` },
@@ -604,8 +604,8 @@ export const SYMBOLS: readonly SymbolSource[] = [
   { name: "binoculars", cat: "survie", tags: ["jumelles", "observer", "repérer", "explorer", "vue"], e: `${circle(7, 15, 4)}${circle(17, 15, 4)}M9.5 11.88V7.25A1.75 1.75 0 0 0 7.75 5.5h-.8A2.1 2.1 0 0 0 4.9 7.1L3.5 13.06M20.5 13.06 19.1 7.1A2.1 2.1 0 0 0 17.05 5.5h-.8a1.75 1.75 0 0 0-1.75 1.75v4.63`, p: "M9.5 9h5", cut: false },
 
   // ——— Véhicules et interface, ajoutés en fin de liste pour garder les codepoints
-  { name: "bicycle", cat: "cartes", tags: ["vélo", "bicyclette", "cyclisme", "trajet", "transport"], p: `${circle(6, 15, 3.75)}${circle(18, 15, 3.75)}M6 15h6l4-6.5H9.5L12 15M18 15 15.25 6h2.25M9.5 8.5l-.77-2M7.25 6.5h3` },
-  { name: "motorcycle", cat: "cartes", tags: ["moto", "motocyclette", "deux-roues", "trajet", "transport"], e: "M6 9.5h5.5L13 8h3.35l-2.85 7h-4l-2-3.5z", p: `${circle(5.5, 15.25, 3.5)}${circle(18.5, 15.25, 3.5)}M5.5 15.25l2.57-2.75M18.5 15.25 15.75 6H18.5`, cut: false },
+  { name: "bicycle", cat: "cartes", tags: ["vélo", "bicyclette", "cyclisme", "trajet", "transport"], p: `${circle(5.25, 15.5, 3.5)}${circle(18.75, 15.5, 3.5)}M5.25 15.5h6.5L16 7.75H9.25l2.5 7.75M18.75 15.5 15.5 5.5H18M9.25 7.75 8.5 5.5M6.5 5.5h4` },
+  { name: "motorcycle", cat: "cartes", tags: ["moto", "motocyclette", "deux-roues", "trajet", "transport"], e: "M5.5 9.25h6L13 7.75h3.2L12 14.75H9.75l-2.25-3.5z", p: `${circle(5.25, 15.25, 3.5)}${circle(18.75, 15.25, 3.5)}M5.25 15.25l2.25-4M18.75 15.25 15.6 5.75h2.75`, cut: false },
   { name: "sailboat", cat: "cartes", tags: ["bateau", "voilier", "mer", "navigation", "transport"], e: "M3 16.5h18l-2.5 4h-13zM12 4.5V14H5zM12 7v7h6z", p: "M12 3v13.5", cut: false },
   { name: "helicopter", cat: "cartes", tags: ["hélicoptère", "hélico", "vol", "secours", "transport"], e: "M9.75 8.25h6.5a4.5 4.5 0 0 1 4.5 4.5v1.5a1.5 1.5 0 0 1-1.5 1.5h-7.5a2 2 0 0 1-2-2z", c: "M16.25 8.25v3.5h4.39", p: "M9.75 10.75h-6l-.5-2M5.75 5.25h14M12.75 5.25v3M10.75 18.75h9M12.75 15.75v3M17.75 15.75v3", cut: false },
   { name: "truck.box", cat: "cartes", tags: ["camion", "livraison", "fourgon", "transport", "logistique"], e: `${rr(2.5, 6, 12, 10, 1.5)}M14.5 9H18l3 3.5V16h-6.5zM14.5 12.5H21`, p: `${circle(7, 17.5, 2)}${circle(17, 17.5, 2)}`, cut: false, h: "M15.75 10.25h1.7l1.95 2.25h-3.65z" },

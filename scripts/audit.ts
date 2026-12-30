@@ -80,14 +80,17 @@ function nearest(points: readonly Point[], p: Point): { gap: number; at: Point }
   return best;
 }
 
-/** Follows a line from its tip for as long as it comes closer to the other one: where they meet, and after which length. */
-function meeting(points: readonly Point[], other: readonly Point[], gap: number): { after: number; at: Point } | undefined {
+/**
+ * Follows a line from its tip for as long as it comes closer to the other one: where they meet, and after which length.
+ * `leaves` is where a line leaves its own tip: it always goes through there, so that is no meeting.
+ */
+function meeting(points: readonly Point[], other: readonly Point[], gap: number, leaves?: Point): { after: number; at: Point } | undefined {
   let gone = 0;
   for (let i = 1; i < points.length; i++) {
     const size = far(points[i - 1]!, points[i]!), n = Math.ceil(size / 0.05);
     for (let k = 1; k <= n; k++) {
       const near = nearest(other, between(points[i - 1]!, points[i]!, k / n));
-      if (near.gap < 0.04) return { after: gone + (size * k) / n, at: near.at };
+      if (near.gap < 0.04 && !(leaves && far(near.at, leaves) < 0.25)) return { after: gone + (size * k) / n, at: near.at };
       if (near.gap > gap + 0.25) return undefined;
     }
     gone += size;
@@ -113,10 +116,11 @@ function ends(symbol: string, lines: readonly Line[]): Defect[] {
     for (const side of ["start", "end"] as const) {
       const points = side === "start" ? line.points : [...line.points].reverse();
       const tip = points[0]!, left = points.findIndex((p) => far(p, tip) >= CLEAR);
-      const others = [...long.filter((l) => l !== line).map((l) => l.points), left < 0 ? [] : points.slice(left)];
+      const own = left < 0 ? [] : points.slice(left), others = [...long.filter((l) => l !== line).map((l) => l.points), own];
       const near = others.map((other) => ({ other, gap: nearest(other, tip).gap }));
       if (near.some(({ gap }) => gap <= LANDED)) continue;
-      const bad = near.filter(({ gap }) => gap < CLEAR).map(({ other, gap }) => ({ other, gap, met: meeting(points, other, gap) })).filter(({ met }) => !met || met.after < CROSSED);
+      const meets = (other: readonly Point[], gap: number) => (other === own ? meeting(points.slice(0, left + 1), own, gap, own[0]) : meeting(points, other, gap));
+      const bad = near.filter(({ gap }) => gap < CLEAR).map(({ other, gap }) => ({ other, gap, met: meets(other, gap) })).filter(({ met }) => !met || met.after < CROSSED);
       const worst = bad.sort((a, b) => a.gap - b.gap)[0];
       if (!worst) continue;
       const { other, gap, met } = worst, at = tip.map(round).join(" ");
@@ -162,11 +166,13 @@ function middle(area: readonly number[]): string {
   return `${mean((i) => i % SIZE)} ${mean((i) => Math.floor(i / SIZE))}`;
 }
 
-/** Law 2: a white closed in Thin is still there in Bold, and none is a pinhole in Regular. */
+/** Law 2: a white closed in Thin or in Regular is still there in Bold, and none is a pinhole in Regular. */
 function clogs(symbol: SymbolSource): Defect[] {
   const bold = ink(symbol, "bold", "outline");
   const defect = (variant: string, area: readonly number[]): Defect => ({ symbol: symbol.name, kind: "clogs", at: `${middle(area)} ${variant}`, size: round(area.length / SCALE ** 2) });
-  const lost = whites(ink(symbol, "thin", "outline")).filter((area) => area.filter((i) => !bold[i]).length < MIN_LEFT * SCALE ** 2).map((area) => defect("bold outline", area));
+  const thin = whites(ink(symbol, "thin", "outline")), known = new Set(thin.flat());
+  const late = whites(ink(symbol, "regular", "outline")).filter((area) => !area.some((i) => known.has(i)));
+  const lost = [...thin, ...late].filter((area) => area.filter((i) => !bold[i]).length < MIN_LEFT * SCALE ** 2).map((area) => defect("bold outline", area));
   const pinholes = (["outline", "fill"] as const).flatMap((shape) =>
     whites(ink(symbol, "regular", shape)).filter((area) => area.length < MIN_WHITE * SCALE ** 2).map((area) => defect(`regular ${shape}`, area)));
   return [...lost, ...pinholes];

@@ -938,13 +938,13 @@ exports[`geometrie list.bullet 1`] = `
 
 exports[`geometrie list.number 1`] = `
 {
-  "cx": -0.5,
+  "cx": -0.25,
   "cy": 0,
-  "n": 1521,
-  "x0": 9,
-  "x1": 82,
-  "y0": 11,
-  "y1": 84,
+  "n": 1867,
+  "x0": 7,
+  "x1": 86,
+  "y0": 4,
+  "y1": 91,
 }
 `;
 
@@ -5127,23 +5127,23 @@ exports[`geometrie binoculars 1`] = `
 exports[`geometrie bicycle 1`] = `
 {
   "cx": 0,
-  "cy": 0.38,
-  "n": 2209,
-  "x0": 6,
-  "x1": 89,
-  "y0": 21,
-  "y1": 77,
+  "cy": 0.25,
+  "n": 2298,
+  "x0": 4,
+  "x1": 91,
+  "y0": 19,
+  "y1": 78,
 }
 `;
 
 exports[`geometrie motorcycle 1`] = `
 {
   "cx": 0,
-  "cy": 0.38,
-  "n": 2096,
-  "x0": 5,
-  "x1": 90,
-  "y0": 21,
+  "cy": 0.25,
+  "n": 2159,
+  "x0": 4,
+  "x1": 91,
+  "y0": 20,
   "y1": 77,
 }
 `;
