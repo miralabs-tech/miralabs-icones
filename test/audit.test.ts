@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { ACCEPTED, audit } from "../scripts/audit.js";
-import { SYMBOLS } from "../src/data.js";
+import { circle, SYMBOLS } from "../src/data.js";
 
 const shown = (symbol: (typeof SYMBOLS)[number]) => audit(symbol).map((d) => `${d.kind} at ${d.at} (${d.size})`);
 
@@ -19,7 +19,9 @@ describe("the three laws of the drawings", () => {
     expect(kinds("M4 12h16M12 4v8.5")).toEqual(["sticks out"]);
     expect(kinds("M4 12h16M12 4v7")).toEqual(["falls short"]);
     expect(kinds("M4 12h16M12 4v6.25")).toEqual(["nearly touches"]);
+    expect(kinds("M12 12V6h4v5.4h-2.4")).toEqual(["nearly touches", "nearly touches"]);
     expect(kinds("M8 8h2v2h-2z")).toContain("clogs");
+    expect(kinds(`${circle(18, 15, 3.75)}M12 15l4-6.5M18 15 15.25 6`)).toEqual(["clogs"]);
     expect(kinds("M1 12h16")).toEqual(["margin"]);
   });
 });
