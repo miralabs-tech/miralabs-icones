@@ -31,7 +31,7 @@ export const ACCEPTED: Readonly<Record<string, string>> = {};
 
 const STROKE = WEIGHT_STROKE.regular;
 const LANDED = 0.08, CLEAR = STROKE + 0.5, CROSSED = 1.25;
-const MIN_WHITE = 0.4, MIN_LEFT = 0.05;
+const WHITE = 1.33, MIN_FILL_WHITE = 0.4;
 const [LOW, HIGH] = [1.75, 22.25];
 
 const round = (n: number) => Math.round(n * 100) / 100;
@@ -80,14 +80,17 @@ function nearest(points: readonly Point[], p: Point): { gap: number; at: Point }
   return best;
 }
 
-/** Follows a line from its tip for as long as it comes closer to the other one: where they meet, and after which length. */
-function meeting(points: readonly Point[], other: readonly Point[], gap: number): { after: number; at: Point } | undefined {
+/**
+ * Follows a line from its tip for as long as it comes closer to the other one: where they meet, and after which length.
+ * `leaves` is where a line leaves its own tip: it always goes through there, so that is no meeting.
+ */
+function meeting(points: readonly Point[], other: readonly Point[], gap: number, leaves?: Point): { after: number; at: Point } | undefined {
   let gone = 0;
   for (let i = 1; i < points.length; i++) {
     const size = far(points[i - 1]!, points[i]!), n = Math.ceil(size / 0.05);
     for (let k = 1; k <= n; k++) {
       const near = nearest(other, between(points[i - 1]!, points[i]!, k / n));
-      if (near.gap < 0.04) return { after: gone + (size * k) / n, at: near.at };
+      if (near.gap < 0.04 && !(leaves && far(near.at, leaves) < 0.25)) return { after: gone + (size * k) / n, at: near.at };
       if (near.gap > gap + 0.25) return undefined;
     }
     gone += size;
@@ -113,10 +116,11 @@ function ends(symbol: string, lines: readonly Line[]): Defect[] {
     for (const side of ["start", "end"] as const) {
       const points = side === "start" ? line.points : [...line.points].reverse();
       const tip = points[0]!, left = points.findIndex((p) => far(p, tip) >= CLEAR);
-      const others = [...long.filter((l) => l !== line).map((l) => l.points), left < 0 ? [] : points.slice(left)];
+      const own = left < 0 ? [] : points.slice(left), others = [...long.filter((l) => l !== line).map((l) => l.points), own];
       const near = others.map((other) => ({ other, gap: nearest(other, tip).gap }));
       if (near.some(({ gap }) => gap <= LANDED)) continue;
-      const bad = near.filter(({ gap }) => gap < CLEAR).map(({ other, gap }) => ({ other, gap, met: meeting(points, other, gap) })).filter(({ met }) => !met || met.after < CROSSED);
+      const meets = (other: readonly Point[], gap: number) => (other === own ? meeting(points.slice(0, left + 1), own, gap, own[0]) : meeting(points, other, gap));
+      const bad = near.filter(({ gap }) => gap < CLEAR).map(({ other, gap }) => ({ other, gap, met: meets(other, gap) })).filter(({ met }) => !met || met.after < CROSSED);
       const worst = bad.sort((a, b) => a.gap - b.gap)[0];
       if (!worst) continue;
       const { other, gap, met } = worst, at = tip.map(round).join(" ");
@@ -140,7 +144,7 @@ function ink(symbol: SymbolSource, weight: SymbolWeight, shape: SymbolShape): Ui
 
 const AROUND = [-SIZE - 1, -SIZE, -SIZE + 1, -1, 1, SIZE - 1, SIZE, SIZE + 1];
 /** The white areas closed in by the ink, each as the list of its pixels; two pixels that touch by a corner are one area. */
-function whites(image: Uint8Array): number[][] {
+function closedAreas(image: Uint8Array): number[][] {
   const seen = image.slice(), closed: number[][] = [];
   for (let start = 0; start < seen.length; start++) {
     if (seen[start]) continue;
@@ -162,14 +166,43 @@ function middle(area: readonly number[]): string {
   return `${mean((i) => i % SIZE)} ${mean((i) => Math.floor(i / SIZE))}`;
 }
 
-/** Law 2: a white closed in Thin is still there in Bold, and none is a pinhole in Regular. */
+/** A disc in a white: its centre, and the distance from there to the nearest line. */
+interface White {
+  readonly at: Point;
+  readonly gap: number;
+}
+
+/** A disc of an area that is large enough, or else the largest one. Moving by `h` changes the distance by `h` at most, so a pixel too far below the best is dropped. */
+function largestDisc(area: readonly number[], lines: readonly Line[]): White {
+  const disc = (at: Point): White => ({ at, gap: Math.min(...lines.map((l) => nearest(l.points, at).gap)) });
+  const pixel = (i: number) => disc([((i % SIZE) + 0.5) / SCALE, (Math.floor(i / SIZE) + 0.5) / SCALE]);
+  const larger = (x: White, y: White) => (y.gap > x.gap ? y : x);
+  const every = Math.ceil(area.length / 300);
+  let best = area.filter((_, k) => k % every === 0).map(pixel).reduce(larger);
+  if (best.gap >= WHITE + 0.01) return best;
+  let cells = area.map(pixel);
+  for (let half = 0.5 / SCALE; half > 0.0005; half /= 2) {
+    best = cells.reduce(larger, best);
+    cells = cells.filter(({ gap }) => gap + half * Math.SQRT2 > best.gap)
+      .flatMap(({ at: [x, y] }) => [-half / 2, half / 2].flatMap((dx) => [-half / 2, half / 2].map((dy) => disc([x + dx, y + dy]))));
+  }
+  return cells.reduce(larger, best);
+}
+
+/** The whites closed in Thin, then the ones that close on the way to Regular. */
+export function whites(symbol: SymbolSource): White[] {
+  const lines = strokes(symbol);
+  const thin = closedAreas(ink(symbol, "thin", "outline")), known = new Set(thin.flat());
+  const late = closedAreas(ink(symbol, "regular", "outline")).filter((area) => !area.some((i) => known.has(i)));
+  return [...thin, ...late].map((area) => largestDisc(area, lines));
+}
+
+/** Law 2: the largest disc of a closed white has its centre at WHITE from every line, or more; none is a pinhole in the fill. */
 function clogs(symbol: SymbolSource): Defect[] {
-  const bold = ink(symbol, "bold", "outline");
-  const defect = (variant: string, area: readonly number[]): Defect => ({ symbol: symbol.name, kind: "clogs", at: `${middle(area)} ${variant}`, size: round(area.length / SCALE ** 2) });
-  const lost = whites(ink(symbol, "thin", "outline")).filter((area) => area.filter((i) => !bold[i]).length < MIN_LEFT * SCALE ** 2).map((area) => defect("bold outline", area));
-  const pinholes = (["outline", "fill"] as const).flatMap((shape) =>
-    whites(ink(symbol, "regular", shape)).filter((area) => area.length < MIN_WHITE * SCALE ** 2).map((area) => defect(`regular ${shape}`, area)));
-  return [...lost, ...pinholes];
+  const defect = (at: string, size: number): Defect => ({ symbol: symbol.name, kind: "clogs", at, size: round(size) });
+  const tight = whites(symbol).filter(({ gap }) => gap < WHITE).map(({ at, gap }) => defect(`${at.map((v) => v.toFixed(1)).join(" ")} outline`, gap));
+  const pinholes = closedAreas(ink(symbol, "regular", "fill")).filter((area) => area.length < MIN_FILL_WHITE * SCALE ** 2).map((area) => defect(`${middle(area)} regular fill`, area.length / SCALE ** 2));
+  return [...tight, ...pinholes];
 }
 
 /** Law 3: the centre lines keep the margins. */
