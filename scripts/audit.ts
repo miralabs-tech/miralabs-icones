@@ -27,8 +27,11 @@ export interface Defect {
   readonly end?: End;
 }
 
-/** Symbols that cannot hold a law without losing their drawing: name → reason. */
-export const ACCEPTED: Readonly<Record<string, string>> = {};
+/** The one law that a symbol cannot hold without losing its drawing: name and kind of defect → reason. */
+export const ACCEPTED: Readonly<Record<string, string>> = {
+  "exclamationmark.triangle off centre": "a triangle is wide at its base, where the sign stands",
+};
+export const accepted = (d: Defect): string | undefined => ACCEPTED[`${d.symbol} ${d.kind}`];
 
 const STROKE = WEIGHT_STROKE.regular, BOLD = WEIGHT_STROKE.bold;
 const LANDED = 0.08, CLEAR = STROKE + 0.5, CROSSED = 1.25;
@@ -386,8 +389,8 @@ if (import.meta.main) {
   if (process.argv.includes("--fix")) fix(chosen(SYMBOLS));
   else {
     const round = chosen(ROUND).flatMap(audit).map((d) => ({ ...d, symbol: `${d.symbol} (round)` }));
-    const all = [...chosen(SYMBOLS).flatMap(audit), ...round], open = all.filter((d) => !ACCEPTED[d.symbol]);
-    for (const d of all) console.log(`${d.symbol.padEnd(34)} ${d.kind.padEnd(15)} ${d.at.padEnd(26)} ${`${d.size}`.padEnd(6)} ${ACCEPTED[d.symbol] ? `accepted: ${ACCEPTED[d.symbol]}` : ""}`.trimEnd());
+    const all = [...chosen(SYMBOLS).flatMap(audit), ...round], open = all.filter((d) => !accepted(d));
+    for (const d of all) console.log(`${d.symbol.padEnd(34)} ${d.kind.padEnd(15)} ${d.at.padEnd(26)} ${`${d.size}`.padEnd(6)} ${accepted(d) ? `accepted: ${accepted(d)}` : ""}`.trimEnd());
     console.log(`${open.length} defects in ${new Set(open.map((d) => d.symbol)).size} symbols, ${all.length - open.length} accepted`);
     process.exit(open.length ? 1 : 0);
   }

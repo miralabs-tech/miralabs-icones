@@ -1,18 +1,16 @@
 import { describe, expect, it } from "bun:test";
-import { ACCEPTED, audit } from "../scripts/audit.js";
+import { ACCEPTED, accepted, audit } from "../scripts/audit.js";
 import { circle, out, shard, SYMBOLS, WORDS } from "../src/data.js";
 import { SYMBOLS as ROUND } from "../src/data.round.js";
 
-const shown = (symbol: (typeof SYMBOLS)[number]) => audit(symbol).map((d) => `${d.kind} at ${d.at} (${d.size})`);
+const shown = (symbol: (typeof SYMBOLS)[number]) => audit(symbol).filter((d) => !accepted(d)).map((d) => `${d.kind} at ${d.at} (${d.size})`);
 
 describe("the laws of the drawings", () => {
-  for (const symbol of SYMBOLS.filter((s) => !ACCEPTED[s.name])) {
+  for (const symbol of SYMBOLS) {
     it(symbol.name, () => expect(shown(symbol)).toEqual([]));
   }
   for (const symbol of ROUND) it(`${symbol.name} (round)`, () => expect(shown(symbol)).toEqual([]));
-  for (const name of Object.keys(ACCEPTED)) {
-    it(`${name} is accepted and still needs it`, () => expect(shown(SYMBOLS.find((s) => s.name === name)!)).not.toEqual([]));
-  }
+  it("every accepted defect is still there", () => expect([...new Set(SYMBOLS.flatMap(audit).filter(accepted).map((d) => `${d.symbol} ${d.kind}`))]).toEqual(Object.keys(ACCEPTED)), 30_000);
   it("sees each kind of defect", () => {
     const kinds = (p: string) => audit({ name: "plus", cat: "formes", tags: [], p }).map((d) => d.kind);
     expect(kinds("M4 12h16M12 4v8")).toEqual([]);
