@@ -220,32 +220,41 @@ function moved(text: string, side: End["side"], to: Point): string | undefined {
   }, text);
 }
 
-/** Replaces a subpath on the line of its symbol, else in the one constant that holds it. */
-function replaced(source: string, name: string, from: string, to: string): string | undefined {
+/** Replaces a subpath in the entry of its symbol, else in the one constant that holds it. */
+function replaced(source: string, name: string, from: string, to: string): { source: string; shared: boolean } | undefined {
   const whole = new RegExp(`${from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=[M"\`$])`, "g");
   const start = source.indexOf(`{ name: "${name}"`), end = source.indexOf("\n", start), own = source.slice(start, end);
-  if (own.match(whole)) return source.slice(0, start) + own.replace(whole, () => to) + source.slice(end);
-  return source.match(whole)?.length === 1 ? source.replace(whole, () => to) : undefined;
+  if (own.match(whole)) return { source: source.slice(0, start) + own.replace(whole, () => to) + source.slice(end), shared: false };
+  const list = source.indexOf("export const SYMBOLS"), constants = source.slice(0, list);
+  return constants.match(whole)?.length === 1 ? { source: constants.replace(whole, () => to) + source.slice(list), shared: true } : undefined;
 }
 
 const LAYERS = ["p", "e", "c", "pf"] as const;
 const patched = (symbol: SymbolSource, from: string, to: string): SymbolSource =>
   LAYERS.reduce((s, layer) => (s[layer]?.includes(from) ? { ...s, [layer]: s[layer]!.replaceAll(from, to) } : s), symbol);
 
+/** Moves the ends that can be moved safely: the symbol gains, and its line keeps most of its length. */
 function fix(symbols: readonly SymbolSource[]): void {
+  const judge = (s: SymbolSource) => ends(s.name, strokes(s));
+  const size = (text: string) => length(linesOf(text)[0]!.points);
+  const shared: [string, string][] = [];
   let source = readFileSync(DATA, "utf8");
-  const edits: [string, string][] = [];
   for (const drawn of symbols) {
-    let symbol = edits.reduce((s, [from, to]) => patched(s, from, to), drawn);
-    const judge = (s: SymbolSource) => ends(s.name, strokes(s));
-    for (const defect of judge(symbol)) {
-      const { text } = defect.end?.line ?? {}, to = defect.end?.target;
-      const now = text && edits.reduce((t, [from, into]) => (t === from ? into : t), text);
-      const better = now && to && moved(now, defect.end!.side, to);
-      const next = better && replaced(source, symbol.name, now, better), after = better && patched(symbol, now, better);
-      const done = next && after && judge(after).length < judge(symbol).length;
-      if (done) (source = next), (symbol = after), edits.push([now, better]);
-      console.log(`${defect.symbol.padEnd(34)} ${defect.kind.padEnd(15)} ${defect.at.padEnd(14)} ${done ? `${now} → ${better}` : "by hand"}`);
+    let symbol = shared.reduce((s, [from, to]) => patched(s, from, to), drawn);
+    for (const { at } of judge(symbol)) {
+      const defect = judge(symbol).find((d) => d.at === at);
+      if (!defect) continue;
+      const { line, side, target } = defect.end ?? {};
+      const better = target && moved(line!.text, side!, target);
+      const next = better && size(better) > 0.6 * size(line!.text) ? replaced(source, symbol.name, line!.text, better) : undefined;
+      const after = better ? patched(symbol, line!.text, better) : symbol;
+      const done = next && judge(after).length < judge(symbol).length;
+      if (done) {
+        ({ source } = next);
+        symbol = after;
+        if (next.shared) shared.push([line!.text, better!]);
+      }
+      console.log(`${symbol.name.padEnd(34)} ${defect.kind.padEnd(15)} ${at.padEnd(14)} ${done ? `${line!.text} → ${better}` : "by hand"}`);
     }
   }
   writeFileSync(DATA, source);
