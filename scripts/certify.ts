@@ -6,10 +6,9 @@
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { Resvg } from "@resvg/resvg-js";
 import svgpath from "svgpath";
-import { symbolToString } from "../src/render.js";
-import type { SymbolSource, SymbolWeight } from "../src/types.js";
+import type { SymbolSource } from "../src/types.js";
+import { whites } from "./audit.js";
 
 /** In ten-thousandths of a unit, whole numbers only. */
 type Point = readonly [number, number];
@@ -122,61 +121,9 @@ function endProof(line: Line, others: readonly Line[]): string {
   return `3 ${leaves ? `1 ${leaves.join(" ")}` : "0"} ${answers.join(" ")}`;
 }
 
-const SCALE = 16, SIZE = 24 * SCALE;
-const pixelOf = ([x, y]: Point) => Math.floor((y * SCALE) / UNIT) * SIZE + Math.floor((x * SCALE) / UNIT);
-
-/** The white areas closed in by the ink, each as the set of its pixels; two pixels that touch by a corner are one area. */
-function closedAreas(symbol: SymbolSource, weight: SymbolWeight): Set<number>[] {
-  const svg = symbolToString(symbol, { weight, size: `${SIZE}px` }).replaceAll("currentColor", "#000");
-  const { pixels } = new Resvg(svg, { font: { loadSystemFonts: false }, fitTo: { mode: "width", value: SIZE } }).render();
-  const seen = Uint8Array.from({ length: SIZE * SIZE }, (_, i) => (pixels[i * 4 + 3]! > 127 ? 1 : 0));
-  const closed: Set<number>[] = [];
-  for (let start = 0; start < seen.length; start++) {
-    if (seen[start]) continue;
-    const area = [start];
-    let open = false;
-    seen[start] = 1;
-    for (let k = 0; k < area.length; k++) {
-      const i = area[k]!, x = i % SIZE;
-      if (!x || x === SIZE - 1 || i < SIZE || i >= seen.length - SIZE) open = true;
-      for (const j of [i - SIZE - 1, i - SIZE, i - SIZE + 1, i - 1, i + 1, i + SIZE - 1, i + SIZE, i + SIZE + 1]) if (seen[j] === 0) area.push(j), (seen[j] = 1);
-    }
-    if (!open) closed.push(new Set(area));
-  }
-  return closed;
-}
-
-/** The point of an area farthest from every line. */
-function middle(area: ReadonlySet<number>, lines: readonly Line[]): Point {
-  const samples = lines.flatMap((line) => line.flatMap((_, piece) => Array.from({ length: 17 }, (_, i) => pointAt(line, [piece, i * 4 * COARSE]))));
-  const rough = (p: Point) => samples.reduce((least, s) => Math.min(least, far(p, s)), Infinity);
-  const exact = (p: Point) => Math.min(...lines.map((line) => nearest(line, p).gap));
-  const every = Math.ceil(area.size / 500);
-  const start = [...area].filter((_, k) => k % every === 0).map((i) => grid(((i % SIZE) + 0.5) / SCALE, (Math.floor(i / SIZE) + 0.5) / SCALE))
-    .map((at) => ({ at, gap: rough(at) })).reduce((a, b) => (b.gap > a.gap ? b : a));
-  let best = { at: start.at, gap: exact(start.at) };
-  for (let by = UNIT / SCALE; by >= 1; by = Math.floor(by / 2))
-    for (let moved = true; moved; ) {
-      const { at: [x, y], gap: before } = best;
-      for (const dx of [-by, 0, by]) for (const dy of [-by, 0, by]) {
-        const at: Point = [x + dx, y + dy], gap = area.has(pixelOf(at)) ? exact(at) : -1;
-        if (gap > best.gap) best = { at, gap };
-      }
-      moved = best.gap > before;
-    }
-  return best.at;
-}
-
-/** A point in each white closed in Thin, then in each one that closes on the way to Regular. */
-function whites(symbol: SymbolSource, lines: readonly Line[]): Point[] {
-  const found = closedAreas(symbol, "thin").map((area) => middle(area, lines));
-  const late = closedAreas(symbol, "regular").filter((area) => !found.some((p) => area.has(pixelOf(p))));
-  return [...found, ...late.map((area) => middle(area, lines))];
-}
-
 function certify(symbol: SymbolSource): string {
   const lines = [symbol.e, symbol.c, symbol.p].flatMap((d) => (d ? linesOf(d) : []));
-  const spots = whites(symbol, lines);
+  const spots = whites(symbol).map(({ at }) => grid(...at));
   const proofs = lines.flatMap((line, i) => {
     const others = lines.filter((_, k) => k !== i);
     return far(line[0]![0], line.at(-1)![3]) ? [endProof(line, others), endProof(flip(line), others)] : [MISSING, MISSING];

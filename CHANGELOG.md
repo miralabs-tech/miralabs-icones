@@ -11,7 +11,7 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ### Fixed
 
-- 118 symbols redrawn or corrected. Some line ends stuck out of the line they meet or stopped just short of it, some details filled up in Bold or left a pinhole in Regular, and a few drawings ran over the margin. The smallest and densest ones (weapons, controllers, d-pads, bicycle, motorcycle) are simpler; `calendar.badge.clock` carries its clock in the corner, and the digits of `list.number` are taller and read in Bold. Names, tags and codepoints are unchanged.
+- 124 symbols redrawn or corrected. Some line ends stuck out of the line they meet or stopped just short of it, some details filled up in Bold or left a pinhole in Regular, and a few drawings ran over the margin. The smallest and densest ones (weapons, controllers, d-pads, bicycle, motorcycle) are simpler; `calendar.badge.clock` carries its clock in the corner, and the digits of `list.number` are taller and read in Bold. Names, tags and codepoints are unchanged. The whites of `gift`, `dollarsign.circle`, `underwear`, `hat`, `shirt`, `ammo` and `jerrycan` are a little larger, so that they show in Bold.
 
 ## [0.7.0] - 2026-12-30
 

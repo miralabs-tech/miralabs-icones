@@ -43,7 +43,7 @@ def crossed : Rat := 125 / 100
 /-- Between its tip and the crossing, an end never goes farther from the line than its tip by more than this. -/
 def stray : Rat := 1 / 4
 /-- The middle of a white is this far from every line, or farther. -/
-def white : Rat := 124 / 100
+def white : Rat := 133 / 100
 /-- The lines keep this margin on the four sides. -/
 def margin : Rat := 174 / 100
 /-- A line that stays this close to its start is a dot. It has no ends. -/
