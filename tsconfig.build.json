@@ -10,5 +10,6 @@
     "stripInternal": true,
     "types": []
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/data.mira.ts"]
 }
