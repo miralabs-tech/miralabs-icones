@@ -4,6 +4,12 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Fixed
+
+- The letters and figures are the ones of Mira Sans, with its heights and its proportions: in a label they share one head and one foot at every weight, and the label sits in the middle of its frame. It concerns the buttons and triggers of the controllers, `2g` to `5g`, `lte`, `edge`, `list.number`, `bold`, `underline`, `strikethrough`, `character`, `textformat`, `textformat.size`, `dollarsign.circle` and `bitcoinsign.circle`.
+- The cut end of a horizontal line no longer makes a spike: it goes back by 0.64 × the thickness, as on an upright, where it went back by 1.56. It concerns arrow tails, the last line of texts and lists, `cart`, `headset`, `shuffle`, `terminal`, `wind` and `cloud.fog`.
+- `bun run audit` measures the edges of the ink as well: cuts, heads and feet of the letters, middle of the labels.
+
 ## [0.8.0] - 2026-12-30
 
 ### Added

@@ -1,8 +1,8 @@
-/** Measures the three laws of the drawings (CONTRIBUTING.md): bun scripts/audit.ts [name…]; with --fix, moves the line ends it safely can. */
+/** Measures the five laws of the drawings (CONTRIBUTING.md): bun scripts/audit.ts [name…]; with --fix, moves the line ends it safely can. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import svgpath from "svgpath";
-import { SYMBOLS } from "../src/data.js";
+import { SYMBOLS, WORDS } from "../src/data.js";
 import { SYMBOLS as ROUND } from "../src/data.round.js";
 import { symbolToString, WEIGHT_STROKE } from "../src/render.js";
 import type { SymbolShape, SymbolSource, SymbolWeight } from "../src/types.js";
@@ -21,7 +21,7 @@ interface End {
 }
 export interface Defect {
   readonly symbol: string;
-  readonly kind: "sticks out" | "falls short" | "nearly touches" | "clogs" | "margin";
+  readonly kind: "sticks out" | "falls short" | "nearly touches" | "clogs" | "margin" | "wrong cut" | "uneven letters" | "off centre";
   readonly at: string;
   readonly size: number;
   readonly end?: End;
@@ -34,6 +34,7 @@ const STROKE = WEIGHT_STROKE.regular, BOLD = WEIGHT_STROKE.bold;
 const LANDED = 0.08, CLEAR = STROKE + 0.5, CROSSED = 1.25;
 const WHITE = 1.33, MIN_FILL_WHITE = 0.4;
 const [LOW, HIGH] = [1.75, 22.25];
+const CUT = 0.64, SAME = 0.03, BESIDE = 0.2;
 
 const round = (n: number) => Math.round(n * 100) / 100;
 const far = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -233,12 +234,74 @@ function margins(symbol: string, lines: readonly Line[]): Defect[] {
   });
 }
 
+/** A corner of an outline: where it is at no stroke width, and what it moves by for each unit of it. */
+interface Corner {
+  readonly at: Point;
+  readonly by: Point;
+  readonly arc: boolean;
+}
+
+function corners(outline: string): Corner[] {
+  const found: Corner[] = [];
+  for (const [, command, args] of outline.matchAll(/([MLHVA])([^MLHVAz]*)/g)) {
+    const n = (args!.match(/\[[^\]]+\]|-?(?:\d*\.)?\d+/g) ?? []).map((t) => (t[0] === "[" ? (t.slice(1, -1).split(" ").map(Number) as [number, number]) : ([Number(t), 0] as const)));
+    for (let i = command === "A" ? 5 : 0; i < n.length; i += command === "H" || command === "V" ? 1 : 2) {
+      const last = found.at(-1), x = command === "V" ? ([last!.at[0], last!.by[0]] as const) : n[i]!, y = command === "H" ? ([last!.at[1], last!.by[1]] as const) : n[command === "V" ? i : i + 1]!;
+      found.push({ at: [x[0], y[0]], by: [x[1], y[1]], arc: command === "A" });
+    }
+  }
+  return found;
+}
+
+/** Law 4: the end of an upright or of a bar is square, or its cut goes back by CUT × the thickness. */
+function cuts(symbol: SymbolSource): Defect[] {
+  return [symbol.co, symbol.po].flatMap((d) => subpaths(d ?? "")).flatMap((outline) => {
+    const all = corners(outline), next = (i: number) => all[(i + all.length) % all.length]!;
+    return all.flatMap((p, i) => {
+      const q = next(i + 1), from = next(i - 1), to = next(i + 2);
+      if (far(p.at, q.at) > 0.001 || p.arc || to.arc) return [];
+      const along: Point = [p.at[0] - from.at[0], p.at[1] - from.at[1]], back: Point = [q.at[0] - to.at[0], q.at[1] - to.at[1]];
+      const upright = Math.abs(along[0]) < 0.001 && Math.abs(back[0]) < 0.001 && along[1] * back[1] > 0, level = Math.abs(along[1]) < 0.001 && Math.abs(back[1]) < 0.001 && along[0] * back[0] > 0;
+      if (!upright && !level) return [];
+      const edge = [Math.abs(q.by[0] - p.by[0]), Math.abs(q.by[1] - p.by[1])] as const, size = upright ? edge[1] / edge[0] : edge[0] / edge[1];
+      return size < 0.01 || Math.abs(size - CUT) < 0.01 ? [] : [{ symbol: symbol.name, kind: "wrong cut" as const, at: p.at.map(round).join(" "), size: round(size) }];
+    });
+  });
+}
+
+const spread = (n: readonly number[]) => Math.max(...n) - Math.min(...n);
+/** What the ink of an outline covers along x or y. */
+function reach(outline: string, sw: number, axis: 0 | 1): readonly [number, number] {
+  const n = linesOf(atWidth(outline, sw)).flatMap((l) => l.points.map((p) => p[axis]));
+  return [Math.min(...n), Math.max(...n)];
+}
+
+/**
+ * Law 5: the letters of a label have one head and one foot, and a label alone in its frame has its ink in the middle.
+ * It reads the edges of the ink: a stem and a bar that end on one centre line look level there, and are half a stroke apart.
+ */
+function labels(symbol: SymbolSource): Defect[] {
+  const layer = symbol.co ?? symbol.po ?? "", words = [...WORDS].filter(([outline]) => layer.includes(outline));
+  const alone = words.length === 1 && words[0]![0] === layer && !symbol.p && !symbol.c;
+  const worst = (kind: Defect["kind"], at: string, limit: number, sizes: readonly number[]): Defect[] => (Math.max(0, ...sizes) > limit ? [{ symbol: symbol.name, kind, at, size: round(Math.max(...sizes)) }] : []);
+  const ends = [WEIGHT_STROKE.thin, BOLD].map((sw) => words.map(([, letters]) => letters.map((letter) => reach(letter, sw, 1))));
+  const middle = (axis: 0 | 1) => (symbol.e ? reach(symbol.e, 0, axis).reduce((a, b) => a + b) / 2 : 12);
+  const aside = (axis: 0 | 1) => (alone ? [WEIGHT_STROKE.thin, BOLD].map((sw) => Math.abs(reach(layer, sw, axis).reduce((a, b) => a + b) / 2 - middle(axis))) : []);
+  return [
+    ...worst("uneven letters", "head", SAME, ends.flatMap((all) => all.map((word) => spread(word.map(([top]) => top))))),
+    ...worst("uneven letters", "foot", SAME, ends.flatMap((all) => all.map((word) => spread(word.map(([, low]) => low))))),
+    ...worst("uneven letters", "height", SAME, words.length ? ends.map((all) => spread(all.flat().map(([top, low]) => low - top))) : []),
+    ...worst("off centre", "x", BESIDE, aside(0)),
+    ...worst("off centre", "y", SAME, aside(1)),
+  ];
+}
+
 const centres = (symbol: SymbolSource) => [symbol.e, symbol.c, symbol.p].flatMap((d) => (d ? linesOf(atWidth(d, STROKE)) : []));
 const strokes = (symbol: SymbolSource) => [...centres(symbol), ...[symbol.co, symbol.po].flatMap((d) => (d ? linesOf(atWidth(d, 0)).map(folded) : []))];
 
 export function audit(symbol: SymbolSource): Defect[] {
   const lines = strokes(symbol);
-  return [...ends(symbol.name, lines), ...clogs(symbol), ...margins(symbol.name, lines)];
+  return [...ends(symbol.name, lines), ...clogs(symbol), ...margins(symbol.name, lines), ...cuts(symbol), ...labels(symbol)];
 }
 
 const DATA = new URL("../src/data.ts", import.meta.url);
