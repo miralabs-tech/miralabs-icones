@@ -282,8 +282,8 @@ static const char *const mira_tags_84[] = { "citation", "guillemets", "bloc de c
 static const MiraOp mira_ops_o_84[] = { { 1, 1.0f, 0.0f, "M9.5 8A4 4 0 0 0 5.5 12V16H9.5V12H5.5M18.5 8A4 4 0 0 0 14.5 12V16H18.5V12H14.5", 0, 0, 1 } };
 static const MiraOp mira_ops_f_84[] = { { 1, 1.0f, 0.0f, "M9.5 8A4 4 0 0 0 5.5 12V16H9.5V12H5.5M18.5 8A4 4 0 0 0 14.5 12V16H18.5V12H14.5", 0, 0, 1 } };
 static const char *const mira_tags_85[] = { "pied-de-mouche", "paragraphe", "caract\303\250res invisibles" };
-static const MiraOp mira_ops_o_85[] = { { 0, 0.0f, 0.0f, "M12.5 [4.5 -.5]H11.25A[3.345 .5] [3.345 .5] 0 0 0 [7.905 -.5] 7.845A[3.345 .5] [3.345 .5] 0 0 0 11.25 [11.19 .5]H12.5z", 0, 0 }, { 0, 0.0f, 0.0f, "M[12.5 .5] [19.5 .5]L[12.5 .5] [4.5 .5]L[16.25 -.5] [4.5 .5]L[16.25 -.5] [19.5 .5]L[16.25 .5] [19.5 .5]L[16.25 .5] [4.5 -.5]L[12.5 -.5] [4.5 -.5]L[12.5 -.5] [19.5 .5]z", 0, 0 } };
-static const MiraOp mira_ops_f_85[] = { { 0, 0.0f, 0.0f, "M12.5 [4.5 -.5]H11.25A[3.345 .5] [3.345 .5] 0 0 0 [7.905 -.5] 7.845A[3.345 .5] [3.345 .5] 0 0 0 11.25 [11.19 .5]H12.5z", 0, 0 }, { 0, 0.0f, 0.0f, "M[12.5 .5] [19.5 .5]L[12.5 .5] [4.5 .5]L[16.25 -.5] [4.5 .5]L[16.25 -.5] [19.5 .5]L[16.25 .5] [19.5 .5]L[16.25 .5] [4.5 -.5]L[12.5 -.5] [4.5 -.5]L[12.5 -.5] [19.5 .5]z", 0, 0 } };
+static const MiraOp mira_ops_o_85[] = { { 0, 0.0f, 0.0f, "M[11.596 -.21] [4.502 -.5]H12.423V[12.115 .08]H[11.596 -.21]A[3.806 .29] [3.806 .29] 0 0 1 [7.79 -.5] [8.308 -.21]A[3.806 .29] [3.806 .29] 0 0 1 [11.596 -.21] [4.502 -.5]zM[12.423 .5] [19.498 .5]H[12.423 -.5]V[4.502 -.5]H[12.423 .5]zM[16.211 .5] [19.498 .5]H[16.211 -.5]V[4.502 -.5]H[16.211 .5]zM16.211 [4.502 .663]H12.423V[4.502 -.5]H16.211z", 0, 0 } };
+static const MiraOp mira_ops_f_85[] = { { 0, 0.0f, 0.0f, "M[11.596 -.21] [4.502 -.5]H12.423V[12.115 .08]H[11.596 -.21]A[3.806 .29] [3.806 .29] 0 0 1 [7.79 -.5] [8.308 -.21]A[3.806 .29] [3.806 .29] 0 0 1 [11.596 -.21] [4.502 -.5]zM[12.423 .5] [19.498 .5]H[12.423 -.5]V[4.502 -.5]H[12.423 .5]zM[16.211 .5] [19.498 .5]H[16.211 -.5]V[4.502 -.5]H[16.211 .5]zM16.211 [4.502 .663]H12.423V[4.502 -.5]H16.211z", 0, 0 } };
 static const char *const mira_tags_86[] = { "document", "fichier", "page", "vierge" };
 static const MiraOp mira_ops_o_86[] = { { 1, 1.0f, 0.0f, "M5 21V3H14A5 5 0 0 1 19 8V21z", 0, 0, 1 }, { 1, 1.0f, 0.0f, "M14 3V8H19", 0, 0, 1 } };
 static const MiraOp mira_cut_86_f0[] = { { 1, 1.0f, 0.0f, "M14 3V8H19", 0, 0, 2 } };
@@ -1691,7 +1691,7 @@ static const MiraSymbolRec MIRA_SYMBOLS[MIRA_SYMBOL_COUNT] = {
   { { "textformat.size", "texte", mira_tags_82, 4, 0 }, mira_ops_o_82, 1, mira_ops_f_82, 1 },
   { { "character", "texte", mira_tags_83, 4, 0 }, mira_ops_o_83, 1, mira_ops_f_83, 1 },
   { { "text.quote", "texte", mira_tags_84, 3, 0 }, mira_ops_o_84, 1, mira_ops_f_84, 1 },
-  { { "paragraphsign", "texte", mira_tags_85, 3, 0 }, mira_ops_o_85, 2, mira_ops_f_85, 2 },
+  { { "paragraphsign", "texte", mira_tags_85, 3, 0 }, mira_ops_o_85, 1, mira_ops_f_85, 1 },
   { { "doc", "fichiers", mira_tags_86, 4, 0 }, mira_ops_o_86, 2, mira_ops_f_86, 1 },
   { { "doc.text", "fichiers", mira_tags_87, 5, 0 }, mira_ops_o_87, 3, mira_ops_f_87, 1 },
   { { "doc.zipper", "fichiers", mira_tags_88, 3, 0 }, mira_ops_o_88, 2, mira_ops_f_88, 1 },
