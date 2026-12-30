@@ -138,6 +138,7 @@ function ink(symbol: SymbolSource, weight: SymbolWeight, shape: SymbolShape): Ui
   return image;
 }
 
+const AROUND = [-SIZE - 1, -SIZE, -SIZE + 1, -1, 1, SIZE - 1, SIZE, SIZE + 1];
 /** The white areas closed in by the ink, each as the list of its pixels. */
 function whites(image: Uint8Array): number[][] {
   const seen = image.slice(), closed: number[][] = [];
@@ -149,7 +150,7 @@ function whites(image: Uint8Array): number[][] {
     for (let k = 0; k < area.length; k++) {
       const i = area[k]!, x = i % SIZE;
       if (!x || x === SIZE - 1 || i < SIZE || i >= seen.length - SIZE) open = true;
-      for (const j of [i - 1, i + 1, i - SIZE, i + SIZE]) if (seen[j] === 0) area.push(j), (seen[j] = 1);
+      for (const j of AROUND.map((by) => i + by)) if (seen[j] === 0) area.push(j), (seen[j] = 1);
     }
     if (!open) closed.push(area);
   }
@@ -180,6 +181,7 @@ function margins(symbol: string, lines: readonly Line[]): Defect[] {
   });
 }
 
+/** The centre lines of a symbol. */
 const strokes = (symbol: SymbolSource) => [symbol.e, symbol.c, symbol.p].flatMap((d) => (d ? linesOf(d) : []));
 
 export function audit(symbol: SymbolSource): Defect[] {
@@ -233,7 +235,7 @@ const LAYERS = ["p", "e", "c", "pf"] as const;
 const patched = (symbol: SymbolSource, from: string, to: string): SymbolSource =>
   LAYERS.reduce((s, layer) => (s[layer]?.includes(from) ? { ...s, [layer]: s[layer]!.replaceAll(from, to) } : s), symbol);
 
-/** Moves the ends that can be moved safely: the symbol gains, and its line keeps most of its length. */
+/** Moves the ends that can be moved safely: every symbol that holds the line gains, and the line keeps most of its length. */
 function fix(symbols: readonly SymbolSource[]): void {
   const judge = (s: SymbolSource) => ends(s.name, strokes(s));
   const size = (text: string) => length(linesOf(text)[0]!.points);
@@ -248,7 +250,9 @@ function fix(symbols: readonly SymbolSource[]): void {
       const better = target && moved(line!.text, side!, target);
       const next = better && size(better) > 0.6 * size(line!.text) ? replaced(source, symbol.name, line!.text, better) : undefined;
       const after = better ? patched(symbol, line!.text, better) : symbol;
-      const done = next && judge(after).length < judge(symbol).length;
+      const holders = next?.shared ? SYMBOLS.filter((s) => LAYERS.some((layer) => s[layer]?.includes(line!.text))) : [];
+      const gains = (from: SymbolSource, into: SymbolSource) => judge(into).length < judge(from).length;
+      const done = next && gains(symbol, after) && holders.every((s) => gains(s, patched(s, line!.text, better!)));
       if (done) {
         ({ source } = next);
         symbol = after;
@@ -263,7 +267,7 @@ function fix(symbols: readonly SymbolSource[]): void {
 if (import.meta.main) {
   const names = process.argv.slice(2).filter((a) => a !== "--fix");
   const symbols = SYMBOLS.filter((s) => (names.length ? names.includes(s.name) : true));
-  if (process.argv.includes("--fix")) fix(symbols.filter((s) => !ACCEPTED[s.name]));
+  if (process.argv.includes("--fix")) fix(symbols);
   else {
     const all = symbols.flatMap(audit), open = all.filter((d) => !ACCEPTED[d.symbol]);
     for (const d of all) console.log(`${d.symbol.padEnd(34)} ${d.kind.padEnd(15)} ${d.at.padEnd(26)} ${`${d.size}`.padEnd(6)} ${ACCEPTED[d.symbol] ? `accepted: ${ACCEPTED[d.symbol]}` : ""}`.trimEnd());
