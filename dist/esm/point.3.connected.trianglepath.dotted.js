@@ -1,1 +1,0 @@
-export default {"name":"point.3.connected.trianglepath.dotted","tags":["graphe","nœuds","réseau","commits","relations"],"e":"M9.5 5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM2.5 18.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM16.5 18.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z","p":"M10.88 7.16L6.12 16.34M13.12 7.16L17.88 16.34M7.43 18.5H16.57","cut":false,"sq":true};

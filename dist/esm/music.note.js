@@ -1,1 +1,0 @@
-export default {"name":"music.note","tags":["musique","note","audio","chanson"],"p":"M9 17.75V4.5H15A4 4 0 0 1 19 8.5V17.75","f":"M4 17.75a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM14 17.75a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z","sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"dpad.left","tags":["d-pad gauche","direction gauche","appuyé"],"e":"M9 3H15V9H21V15H15V21H9V15H3V9H9z","f":"M3 9H[9 .5]V15H3z","h":"M[5.1 -.2] 12L[6.6 .2] [11.1 -.25]L[6.6 .2] [12.9 .25]z","sq":true};

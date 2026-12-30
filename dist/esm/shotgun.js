@@ -1,1 +1,0 @@
-export default {"name":"shotgun","tags":["fusil à pompe","pompe","shotgun","arme"],"e":"M2.5 10.5L8 9H13V12H8.5L2.5 14.75zM15 9.5H20V12.5H15z","p":"M12.93 9.5H22","po":"M[10 -.5] 11.93L[10 -.5] [14.75 .32]L[10 .5] [14.75 -.32]L[10 .5] 11.93z","cut":false,"sq":true};

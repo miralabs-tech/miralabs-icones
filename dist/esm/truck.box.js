@@ -1,1 +1,0 @@
-export default {"name":"truck.box","tags":["camion","livraison","fourgon","transport","logistique"],"e":"M2.5 15V5H11A3.5 3.5 0 0 1 14.5 8.5V15zM14.5 15V8.5H17.5A3.5 3.5 0 0 1 21 12V15z","c":"M14.5 8.5V15M14.5 12H21","p":"M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z","cut":false,"sq":true};

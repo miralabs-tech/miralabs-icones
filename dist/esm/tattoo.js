@@ -1,1 +1,0 @@
-export default {"name":"tattoo","tags":["tatouage","tattoo","encre","cœur","personnage"],"e":"M5.17 10A4 4 0 0 1 12 7.17A4 4 0 0 1 18.83 10H21L19.5 12 21 14H16.49L12 18.49 7.51 14H3L4.5 12 3 10z","co":"M3 [10 .5]L21 [10 .5]L21 [10 -.5]L3 [10 -.5]zM3 [14 .5]L21 [14 .5]L21 [14 -.5]L3 [14 -.5]z","sq":true};

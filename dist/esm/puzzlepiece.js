@@ -1,1 +1,0 @@
-export default {"name":"puzzlepiece","tags":["extension","module","plugin","intégration"],"p":"M6 18V14A2 2 0 1 1 6 10V6H10A2 2 0 1 1 14 6H16A2 2 0 0 1 18 8V10A2 2 0 1 1 18 14V18H14A2 2 0 1 1 10 18z","pf":"=","sq":true};

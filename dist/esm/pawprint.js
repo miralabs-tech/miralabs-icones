@@ -1,1 +1,0 @@
-export default {"name":"pawprint","tags":["animal","patte","chien","chat","vétérinaire"],"e":"M6.75 20.5V17.5A5.25 5.25 0 0 1 17.25 17.5V20.5zM2.75 10.75a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM17.25 10.75a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM6.75 5.25a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM13.25 5.25a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z","sq":true};

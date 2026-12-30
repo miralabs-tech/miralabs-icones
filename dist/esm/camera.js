@@ -1,1 +1,0 @@
-export default {"name":"camera","tags":["appareil photo","capturer","prendre une photo"],"e":"M3.5 19V7H7.5L9 4.5H15L16.5 7A4 4 0 0 1 20.5 11V19z","p":"M8.75 12.75a3.25 3.25 0 1 0 6.5 0a3.25 3.25 0 1 0 -6.5 0z","sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"cpu","tags":["processeur","puce","calcul","performances"],"e":"M6 18V6H14A4 4 0 0 1 18 10V18z","c":"M9.5 14.5V9.5H12.5A2 2 0 0 1 14.5 11.5V14.5z","p":"M9 6.07V3M12 6.07V3M15 6.2V3M9 21V17.93M12 21V17.93M15 21V17.93M6.07 9H3M6.07 12H3M6.07 15H3M21 9H17.8M21 12H17.93M21 15H17.93","cut":false,"sq":true};

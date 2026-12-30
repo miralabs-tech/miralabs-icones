@@ -1,1 +1,0 @@
-export default {"name":"smg","tags":["pistolet-mitrailleur","smg","uzi","mp5","arme"],"e":"M6 8H17V11.5H6zM11.5 11.5H14.5L15 17.5H12z","p":"M16.93 9.75H21.5M6.07 9.5H2.5V13","po":"M[8.5 -.492] [11.43 -.091]L[7.75 -.576] [15.5 .369]L[7.75 .576] [15.5 -.369]L[8.5 .492] [11.43 .091]z","cut":false,"sq":true};

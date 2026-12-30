@@ -1,1 +1,0 @@
-export default {"name":"binoculars","tags":["jumelles","observer","repérer","explorer","vue"],"e":"M3 15.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM13 15.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM9.5 12.38V5.5H5L3.2 14.25M20.8 14.25L19 5.5H14.5V12.38","p":"M9.43 9H14.57","cut":false,"sq":true};

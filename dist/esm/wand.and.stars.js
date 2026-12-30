@@ -1,1 +1,0 @@
-export default {"name":"wand.and.stars","tags":["baguette","magie","IA","retouche automatique","améliorer","auto"],"p":"M3.5 20.5L12.5 11.5","f":"M16 2.75L17.2 5.8L20.25 7L17.2 8.2L16 11.25L14.8 8.2L11.75 7L14.8 5.8zM19 12L19.75 13.75L21.5 14.5L19.75 15.25L19 17L18.25 15.25L16.5 14.5L18.25 13.75zM6.5 3.5L7.25 5.25L9 6L7.25 6.75L6.5 8.5L5.75 6.75L4 6L5.75 5.25z","sq":true};

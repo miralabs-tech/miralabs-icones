@@ -1,1 +1,0 @@
-export default {"name":"bolt","tags":["éclair","énergie","flash","rapide","charge"],"p":"M10 3.5H16.5L14 9.5H18.5L8.5 19 10 13.5H6z","pf":"M9.49 2.75L17.63 2.75L15.13 8.75L20.38 8.75L7.07 21.39L9.02 14.25L4.89 14.25z","sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"necklace","tags":["collier","cou","foulard","pendentif","bijou","accessoire"],"e":"M12 15L14.25 17.75 12 20.75 9.75 17.75z","p":"M4.5 3.5A13 13 0 0 0 12 15.07A13 13 0 0 0 19.5 3.5","cut":false,"sq":true};

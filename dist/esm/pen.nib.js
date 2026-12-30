@@ -1,1 +1,0 @@
-export default {"name":"pen.nib","tags":["figma","plume","stylo","design vectoriel","tracé","dessin"],"e":"M8 3.5H16L18.5 11 12 20.5 5.5 11z","c":"M10.25 10.5a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0zM12 12.25V20.5","sq":true};

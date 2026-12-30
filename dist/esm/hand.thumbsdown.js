@@ -1,1 +1,0 @@
-export default {"name":"hand.thumbsdown","tags":["pouce baissé","je n'aime pas","désapprouver","dislike"],"e":"M3.5 4H17.5A3 3 0 0 1 20.5 7V14.5H13.5V18A2.5 2.5 0 0 1 11 20.5H10.75L8.25 13.5H3.5z","c":"M7.5 4V13.5","sq":true};

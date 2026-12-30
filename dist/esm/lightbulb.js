@@ -1,1 +1,0 @@
-export default {"name":"lightbulb","tags":["idée","astuce","conseil","inspiration"],"e":"M9.5 16.5V14.45A6 6 0 1 1 14.5 14.45V16.5z","p":"M9.5 19H14.5M10.75 21.5H13.25","cut":false,"fade":"p","sq":true};

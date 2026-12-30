@@ -1,1 +1,0 @@
-export default {"name":"trash","tags":["supprimer","corbeille","effacer","jeter"],"e":"M18 7L17 20.5H7L6 7","p":"M3.5 7H20.5M9 7V3.75H13A2 2 0 0 1 15 5.75V7","co":"M[10 -.5] 10.5L[10 -.5] [17 .32]L[10 .5] [17 -.32]L[10 .5] 10.5zM[14 -.5] 10.5L[14 -.5] [17 .32]L[14 .5] [17 -.32]L[14 .5] 10.5z","keep":true,"fade":"p","sq":true};

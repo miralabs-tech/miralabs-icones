@@ -1,1 +1,0 @@
-export default {"name":"arrow.triangle.branch","tags":["git","branche","fork","version"],"e":"M3.5 4.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM3.5 19.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM15.5 8a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z","p":"M6 6.93V17.07M18 10.43A6 6 0 0 1 12 16.5H6","cut":false,"sq":true};

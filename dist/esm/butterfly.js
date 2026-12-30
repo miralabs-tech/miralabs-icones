@@ -1,1 +1,0 @@
-export default {"name":"butterfly","tags":["bluesky","papillon","réseau social","animal"],"e":"M12 12H8.5A5 5 0 0 1 3.5 7V4.5H6.5A5.5 5.5 0 0 1 12 10zM12 12H15.5A5 5 0 0 0 20.5 7V4.5H17.5A5.5 5.5 0 0 0 12 10zM12 12V14.5A5 5 0 0 1 7 19.5H5V17A5 5 0 0 1 10 12zM12 12V14.5A5 5 0 0 0 17 19.5H19V17A5 5 0 0 0 14 12z","p":"M12 8V20M10.5 3L12 8 13.5 3","keep":true,"sq":true};

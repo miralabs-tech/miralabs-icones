@@ -1,1 +1,0 @@
-export default {"name":"hair","tags":["cheveux","coiffure","mèche","coupe","personnage"],"e":"M4.5 19.5V11A7.5 7.5 0 0 1 19.5 11V19.5H16.5V12A3 3 0 0 0 13.5 9L7.5 12V19.5z","p":"M7.5 13.5A4.5 4.5 0 0 0 16.5 13.5","cut":false,"sq":true};

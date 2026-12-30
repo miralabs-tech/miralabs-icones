@@ -1,1 +1,0 @@
-export default {"name":"square.grid.2x2","tags":["grille","galerie","vue","applications","tous","windows","microsoft"],"e":"M3.5 10.5V3.5H8A2.5 2.5 0 0 1 10.5 6V10.5zM13.5 10.5V3.5H18A2.5 2.5 0 0 1 20.5 6V10.5zM3.5 20.5V13.5H8A2.5 2.5 0 0 1 10.5 16V20.5zM13.5 20.5V13.5H18A2.5 2.5 0 0 1 20.5 16V20.5z","sq":true};

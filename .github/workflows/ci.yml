@@ -19,13 +19,13 @@ jobs:
           bun-version: "1.4.0"
       - run: bun install --frozen-lockfile
 
-      # dist/ est committé et publié tel quel (paquet npm, dépendance github:, GitHub Pages) : sans
-      # ces deux étapes, rien n'empêche un dist/ périmé d'être taggé puis installé par les consommateurs.
-      - name: dist/ correspond aux sources
+      - name: Les fichiers générés que git suit correspondent aux sources
         run: |
           bun run codegen:check
           bun run build:check
 
+      # Les types et les tests lisent dist/, que git ne suit pas.
+      - run: bun run build
       - run: bun run typecheck
       - run: bun run typecheck:dist
       - run: bun test

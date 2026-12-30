@@ -1,1 +1,0 @@
-export default {"name":"switch.2","tags":["interrupteurs","options","activer","bascules"],"e":"M6.5 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM12.5 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z","p":"M3.5 7H6.57M11.43 7H20.5M3.5 17H12.57M17.43 17H20.5","cut":false,"sq":true};

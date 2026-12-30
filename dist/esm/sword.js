@@ -1,1 +1,0 @@
-export default {"name":"sword","tags":["épée","lame","corps à corps","combat","arme"],"e":"M20.5 3.5V6.5L10.5 16.5 7.5 13.5 17.5 3.5z","p":"M6 12L12 18M9 15L5.5 18.5","f":"M3.35 19.25a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z","cut":false,"sq":true};

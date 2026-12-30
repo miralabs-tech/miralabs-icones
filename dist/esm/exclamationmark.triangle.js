@@ -1,1 +1,0 @@
-export default {"name":"exclamationmark.triangle","tags":["attention","avertissement","erreur","danger","warning"],"e":"M12 4.5L20.66 19.5H3.34z","po":"M[12 .5] [16.35 -.015]L[12 -.5] [16.35 .625]V[16.198 -.375]L[12 .5] [16.198 -1.015]zM[12 .5] [10.85 -.625]V[15.796 -1.265]L[12 -.5] [15.796 -.625]V[10.85 -.625]z","sq":true};

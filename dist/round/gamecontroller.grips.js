@@ -1,1 +1,0 @@
-export default {"name":"gamecontroller.grips","tags":["manette","xbox","poignées","sticks décalés","gamepad"],"e":"M8.5 5h7a5 5 0 0 1 4.9 4l1.1 6.3a3 3 0 0 1-5.3 2.2L14.8 15.5H9.2l-1.4 2a3 3 0 0 1-5.3-2.2L3.6 9A5 5 0 0 1 8.5 5z","c":"M6.25 9.75a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0zM13.25 12a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0zM13.75 12h.01M15 8.25h.01M17.25 10.25h.01"};

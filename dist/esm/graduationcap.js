@@ -1,1 +1,0 @@
-export default {"name":"graduationcap","tags":["diplôme","formation","apprentissage","école","tutoriel","cours"],"e":"M3.75 9.5L12 5.25 20.25 9.5 12 13.75z","p":"M6.5 10.85V16A8.5 8.5 0 0 0 17.5 16V10.85","po":"M[20.25 -.5] 9.43L[20.25 -.5] [16.5 .32]L[20.25 .5] [16.5 -.32]L[20.25 .5] 9.43z","cut":false,"fade":"p","sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"helmet.motorcycle","tags":["casque moto","casque intégral","visière","motard","tenue"],"e":"M3.5 19.5V12A8.5 8.5 0 0 1 20.5 12V15.5L17.5 19.5z","c":"M20.12 9.5H10V11.5A2.5 2.5 0 0 0 12.5 14H20.5M12.5 16.75H16.25","sq":true};

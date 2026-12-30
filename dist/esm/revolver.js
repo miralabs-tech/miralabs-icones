@@ -1,1 +1,0 @@
-export default {"name":"revolver","tags":["revolver","colt anaconda","barillet","arme de poing","arme"],"e":"M13.5 7.5H21.5V10.5H13.5zM8.5 6H13.5V12.5H8.5zM8.5 8H5L3 18.5H6.5L8.5 12.5z","p":"M8.5 9.25H13.5M5.07 8.07L3.5 5.75M7.58 15.25H12.5V12.43","cut":false,"sq":true};

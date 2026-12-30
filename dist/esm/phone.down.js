@@ -1,1 +1,0 @@
-export default {"name":"phone.down","tags":["raccrocher","fin d'appel","refuser","téléphone"],"p":"M2.5 12.25A11.53 11.53 0 0 1 21.5 12.25V16.75L16.25 15.25V12.35A7.7 7.7 0 0 0 7.75 12.35V15.25L2.5 16.75z","pf":"=","sq":true};

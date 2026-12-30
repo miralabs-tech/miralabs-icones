@@ -1,1 +1,0 @@
-export default {"name":"eyeglasses","tags":["lunettes","vue","accessoire","yeux"],"e":"M3 12.25a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0zM13.5 12.25a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0z","p":"M10.12 10.75H13.88M3.22 10.97L2.25 7.75M20.78 10.97L21.75 7.75","cut":false,"sq":true};

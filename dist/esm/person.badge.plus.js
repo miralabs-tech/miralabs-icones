@@ -1,1 +1,0 @@
-export default {"name":"person.badge.plus","tags":["ajouter un contact","inviter","nouvel utilisateur"],"e":"M6 7.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM2.5 20.5A7.5 7.5 0 0 1 17.5 20.5z","p":"M19.25 10.25V15.75M16.5 13H22","cut":false,"sq":true};

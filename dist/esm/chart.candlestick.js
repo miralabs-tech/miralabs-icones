@@ -1,1 +1,0 @@
-export default {"name":"chart.candlestick","tags":["bourse","trading","chandeliers","cours","marché"],"e":"M5 8H8V14H5zM10.5 5H13.5V12H10.5zM16 10H19V17H16z","p":"M6.5 4.5V8.07M6.5 13.93V18M12 2V5.07M12 11.93V15.5M17.5 6.5V10.07M17.5 16.93V21","cut":false,"sq":true};

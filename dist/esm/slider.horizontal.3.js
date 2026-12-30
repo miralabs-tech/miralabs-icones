@@ -1,1 +1,0 @@
-export default {"name":"slider.horizontal.3","tags":["réglages","filtres","ajuster","curseurs"],"e":"M6.75 7a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0zM12.75 12a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0zM5.75 17a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0z","p":"M3.5 7H6.82M11.18 7H20.5M3.5 12H12.82M17.18 12H20.5M3.5 17H5.82M10.18 17H20.5","cut":false,"sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"briefcase","tags":["linkedin","mallette","travail","emploi","professionnel","portfolio"],"e":"M3 19.5V7.5H17A4 4 0 0 1 21 11.5V19.5z","c":"M3 11.5H21","co":"M[12 -.5] 11.5L[12 -.5] [14.75 .32]L[12 .5] [14.75 -.32]L[12 .5] 11.5z","p":"M8.5 7.57V4.5H13.5A2 2 0 0 1 15.5 6.5V7.57","cut":false,"sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"figure.stand","tags":["corps","silhouette","debout","personnage","morphologie"],"p":"M9.75 4.75a2.25 2.25 0 1 0 4.5 0a2.25 2.25 0 1 0 -4.5 0zM12 9.5V15M6.5 13L12 9.5 17.5 13M8.75 21L12 15 15.25 21","sq":true};

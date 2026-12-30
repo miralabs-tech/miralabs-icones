@@ -1,1 +1,0 @@
-export default {"name":"ticket","tags":["billet","ticket","événement","entrée","coupon","réservation"],"e":"M3.5 6.5H17A3.5 3.5 0 0 1 20.5 10A2 2 0 0 0 20.5 14V17.5H3.5V14A2 2 0 0 0 3.5 10z","c":"M9.5 6.5V17.5","sq":true};

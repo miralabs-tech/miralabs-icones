@@ -1,1 +1,0 @@
-export default {"name":"tray.and.arrow.down","tags":["boîte de réception","recevoir","inbox"],"e":"M4 13H8.5L10 15.5H14L15.5 13H20V20H4z","po":"M[12 -.5] [3.5 .32]L[12 -.5] 12.5L[12 .5] 12.5L[12 .5] [3.5 -.32]zM[8 -.354] [8.5 .354]L12 [12.5 .707]L[16 .354] [8.5 .354]L[16 -.354] [8.5 -.354]L12 [12.5 -.707]L[8 .354] [8.5 -.354]z","cut":false,"sq":true};

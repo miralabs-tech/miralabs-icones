@@ -1,1 +1,0 @@
-export default {"name":"ammo","tags":["munitions","balles","cartouches","chargeur","arme"],"e":"M3.5 19.5V9.5A7 7 0 0 1 5.25 5A7 7 0 0 1 7 9.5V19.5zM10.25 19.5V9.5A7 7 0 0 1 12 5A7 7 0 0 1 13.75 9.5V19.5zM17 19.5V9.5A7 7 0 0 1 18.75 5A7 7 0 0 1 20.5 9.5V19.5z","c":"M3.5 9.5H7M3.5 16.5H7M10.25 9.5H13.75M10.25 16.5H13.75M17 9.5H20.5M17 16.5H20.5","sq":true};

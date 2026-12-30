@@ -1,1 +1,0 @@
-export default {"name":"axe","tags":["hache","bois","couper","outil","arme"],"e":"M16.5 5H12.5L8 2.75A12 12 0 0 0 8 13.25L12.5 11H16.5z","po":"M[14.5 -.5] 10.93L[14.5 -.5] [21.5 .32]L[14.5 .5] [21.5 -.32]L[14.5 .5] 10.93z","cut":false,"sq":true};

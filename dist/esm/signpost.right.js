@@ -1,1 +1,0 @@
-export default {"name":"signpost.right","tags":["panneau","direction","guide","orientation"],"rtl":true,"e":"M5 5.5H16L19.5 9 16 12.5H5z","p":"M10.5 12.43V21M7 21H14","po":"M[10.5 .5] 5.57L[10.5 .5] [2.75 -.32]L[10.5 -.5] [2.75 .32]L[10.5 -.5] 5.57z","cut":false,"sq":true};

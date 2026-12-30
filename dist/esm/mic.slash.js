@@ -1,1 +1,0 @@
-export default {"name":"mic.slash","tags":["micro coupé","muet","silence"],"e":"M9 5.5A3 3 0 0 1 15 5.5V11.75A3 3 0 0 1 9 11.75z","p":"M6 10.5V11.5A6 6 0 0 0 18 11.5V10.5M12 17.5V21M8.5 21H15.5M3.5 3.5L20.5 20.5","keep":true,"fade":"e","sq":true};

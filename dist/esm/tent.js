@@ -1,1 +1,0 @@
-export default {"name":"tent","tags":["tente","camp","abri","refuge","bivouac"],"e":"M12 5L3.5 20.5H20.5z","c":"M9 20.5L12 13 15 20.5","h":"M12 13L15.2 21H8.8z","p":"M12 5L10.77 2.75M12 5L13.23 2.75","cut":false,"sq":true};

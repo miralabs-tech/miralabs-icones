@@ -1,1 +1,0 @@
-export default {"name":"arrow.triangle.pull","tags":["git","pull request","demande de fusion","revue"],"e":"M3.5 4.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM3.5 19.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM15.5 19.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z","p":"M6 6.93V17.07M13 4.5H15.5A2.5 2.5 0 0 1 18 7V17.07M15.5 2L13 4.5 15.5 7","cut":false,"sq":true};

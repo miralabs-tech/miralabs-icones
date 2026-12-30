@@ -1,1 +1,0 @@
-export default {"name":"battery.100.bolt","tags":["en charge","batterie","éclair","secteur"],"e":"M2.5 16.5V7.5H16.5A3 3 0 0 1 19.5 10.5V16.5z","p":"M21.75 10.5V13.5","cut":false,"f":"M5 14.25V9.75H15.5A1.5 1.5 0 0 1 17 11.25V14.25z","h":"M12.5 8.25L8.25 12.75H10.75L9.5 15.75L13.75 11.25H11.25z","sq":true};

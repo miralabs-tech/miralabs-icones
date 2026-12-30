@@ -1,1 +1,0 @@
-export default {"name":"chart.line.uptrend.xyaxis","tags":["graphique","courbe","hausse","tendance","croissance"],"p":"M7.5 15.5L11 10.5 14 13.5 19 6.5M14.75 6.5H19V10.75","po":"M[4 -.5] [4 .32]L[4 -.5] [20 .5]L20 [20 .5]L20 [20 -.5]L[4 .5] [20 -.5]L[4 .5] [4 -.32]z","sq":true};

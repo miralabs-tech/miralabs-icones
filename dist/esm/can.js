@@ -1,1 +1,0 @@
-export default {"name":"can","tags":["conserve","boîte","nourriture","faim","ration"],"e":"M5 6.5A9.67 9.67 0 0 1 19 6.5V17.5A9.67 9.67 0 0 1 5 17.5z","c":"M5 6.5A9.67 9.67 0 0 0 19 6.5M5 12A9.67 9.67 0 0 0 19 12M10.5 6.5H13.5","sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"battery.25","tags":["batterie faible","énergie","alerte"],"e":"M2.5 16.5V7.5H16.5A3 3 0 0 1 19.5 10.5V16.5z","p":"M21.75 10.5V13.5","cut":false,"f":"M5 9.75H8V14.25H5z","h":"M9 9.75H17V14.25H9z","sq":true};

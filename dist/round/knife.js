@@ -1,1 +1,0 @@
-export default {"name":"knife","tags":["couteau","lame","poignard","corps à corps","arme"],"e":"M10.5 9.75H17c2.25 0 3.75.75 5 2.25-2.5 1.75-6 2.5-9 2.5h-2.5zM10.5 10.25H4.25a1.75 1.75 0 0 0 0 3.5h6.25z","p":"M10.5 8v8.5","cut":false};

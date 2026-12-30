@@ -1,1 +1,0 @@
-export default {"name":"house","tags":["accueil","maison","home"],"e":"M4.5 20.5V10.5L12 4.25 19.5 10.5V20.5z","p":"M9.75 20.5V14H12.25A2 2 0 0 1 14.25 16V20.5","h":"M9.75 21V14H12.25A2 2 0 0 1 14.25 16V21z","fade":"p","sq":true};

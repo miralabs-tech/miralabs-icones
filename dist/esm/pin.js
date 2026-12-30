@@ -1,1 +1,0 @@
-export default {"name":"pin","tags":["épingler","fixer","punaise","garder en haut"],"e":"M7 3.5H17L15 6.5V10.5L17.5 14.5H6.5L9 10.5V6.5z","po":"M[12 -.5] 14.43L[12 -.5] [21 .32]L[12 .5] [21 -.32]L[12 .5] 14.43z","cut":false,"sq":true};

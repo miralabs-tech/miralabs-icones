@@ -1,1 +1,0 @@
-export default {"name":"cloud.sun","tags":["éclaircies","partiellement nuageux","nuage et soleil","météo"],"e":"M2.7 20.5V16.7A3.8 3.8 0 0 1 6.1 12.92A5.25 5.25 0 0 1 16.1 13.55A3.5 3.5 0 0 1 15.5 20.5z","p":"M12.48 7.59A3 3 0 1 1 17.38 10.86M15.25 3.7V1.75M20.3 8.75H22.25M18.82 5.18L20.2 3.8M11.68 5.18L10.3 3.8","cut":false,"fade":"p","sq":true};

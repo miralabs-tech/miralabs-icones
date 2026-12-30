@@ -1,1 +1,0 @@
-export default {"name":"hand.raised","tags":["main levée","stop","bonjour","attendre","question"],"p":"M8 13.75V5.5H11V3.5H14V5.5H17V8H18A2 2 0 0 1 20 10V16L18 21H10.5L3.75 13.5 5.75 11.5zM11 5.5V11.5M14 5.5V11.5M17 8V11.5","pf":"M7.25 12V4.75H9.5V12H11V2.75H13.25V12H14.75V4.75H17V12H18.5V7.25A2.25 2.25 0 0 1 20.75 9.5V16.25L18.5 21.75H10.25L2.75 13.5 5.75 10.5z","sq":true};

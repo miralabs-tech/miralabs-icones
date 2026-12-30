@@ -1,1 +1,0 @@
-export default {"name":"pistol.magnum","tags":["desert eagle","magnum","pistolet","arme de poing","arme"],"e":"M3.5 6H19L21 8V11H11.5L10.5 19H6.5L7.5 11H3.5z","p":"M11.12 14H15V10.93","cut":false,"sq":true};

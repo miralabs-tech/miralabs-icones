@@ -1,1 +1,0 @@
-export default {"name":"helmet.motocross","tags":["casque motocross","cross","enduro","mentonnière","tenue"],"e":"M3 19.5V12A7.5 7.5 0 0 1 10.5 4.5H15.5V9.5H10.5V14H16L20.5 17V19.5zM15.5 4.5H21L19 7.5H15.5z","c":"M13 16.75H16.5","sq":true};

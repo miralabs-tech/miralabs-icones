@@ -1,1 +1,0 @@
-export default {"name":"backward.end","tags":["début","piste précédente","revenir au début"],"p":"M5.5 5.5V18.5M19 5.5L9.5 12 19 18.5z","pf":"M4.75 5.5H6.25V18.5H4.75zM19 5.5L9.5 12 19 18.5z","sq":true};

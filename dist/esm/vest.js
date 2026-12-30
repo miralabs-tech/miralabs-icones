@@ -1,1 +1,0 @@
-export default {"name":"vest","tags":["gilet","gilet pare-balles","protection","torse","accessoire"],"e":"M6.5 3.5H9.5L12 7.5 14.5 3.5H17.5V7.5L19.5 10V20.5H4.5V10L6.5 7.5z","c":"M12 7.5V20.5M4.5 14.5H19.5","sq":true};

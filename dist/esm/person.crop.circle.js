@@ -1,1 +1,0 @@
-export default {"name":"person.crop.circle","tags":["profil","compte","utilisateur","avatar","personne"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","p":"M9.25 9a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0zM6.28 18.95A6 6 0 0 1 17.72 18.95","sq":true};

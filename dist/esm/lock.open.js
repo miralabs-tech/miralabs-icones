@@ -1,1 +1,0 @@
-export default {"name":"lock.open","tags":["déverrouillé","ouvert","accès","cadenas ouvert"],"e":"M5 20.5V10.5H15.5A3.5 3.5 0 0 1 19 14V20.5z","p":"M8 10.57V7.5A4 4 0 0 1 15.37 5.35","cut":false,"fade":"p","sq":true};

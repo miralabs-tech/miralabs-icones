@@ -1,1 +1,0 @@
-export default {"name":"mask","tags":["masque","cagoule","visage","braquage","tenue"],"e":"M4.5 10.5A7.5 7.5 0 0 1 19.5 10.5V14.5L16.5 20.5H7.5L4.5 14.5z","c":"M8 8.75H16V12.25H8zM10 16.25H14","sq":true};
