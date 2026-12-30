@@ -4,7 +4,7 @@
 
 `bun run audit` measures the drawings: it samples the curves and counts pixels. The checker works on exact fractions, on the curves themselves. When it accepts a drawing, the laws hold on every point of every curve and in every weight at once, not on samples.
 
-You do not need any of this to draw an icon.
+You do not need any of this to draw an icon. It reads the round drawings only (`src/data.round.ts`): the proof takes round ends, and square ones need their own law.
 
 ## What is proved
 

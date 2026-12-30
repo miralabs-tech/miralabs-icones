@@ -1,1 +1,1 @@
-export default {"name":"speaker.slash","tags":["muet","son coupé","silence","mute"],"e":"M4 9.5h3l5-4v13l-5-4H4z","p":"M15.5 9.5l5 5M20.5 9.5l-5 5","cut":false};
+export default {"name":"speaker.slash","tags":["muet","son coupé","silence","mute"],"e":"M3.5 9H7L12 5V19L7 15H3.5z","p":"M15.5 9.25L21 14.75M21 9.25L15.5 14.75","cut":false,"sq":true};

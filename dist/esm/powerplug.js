@@ -1,1 +1,1 @@
-export default {"name":"powerplug","tags":["prise","brancher","connexion","secteur","alimentation"],"e":"M6.5 7.5h11V11a5.5 5.5 0 0 1-11 0z","p":"M9 3v4.5M15 3v4.5M12 16.5V21","cut":false};
+export default {"name":"powerplug","tags":["prise","brancher","connexion","secteur","alimentation"],"e":"M6.5 7.5H17.5V11A5.5 5.5 0 0 1 6.5 11z","po":"M[9 -.5] [3 .32]L[9 -.5] 7.57L[9 .5] 7.57L[9 .5] [3 -.32]zM[15 -.5] [3 .32]L[15 -.5] 7.57L[15 .5] 7.57L[15 .5] [3 -.32]zM[12 -.5] 16.43L[12 -.5] [21 .32]L[12 .5] [21 -.32]L[12 .5] 16.43z","cut":false,"sq":true};

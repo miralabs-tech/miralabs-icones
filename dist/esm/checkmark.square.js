@@ -1,1 +1,1 @@
-export default {"name":"checkmark.square","tags":["case à cocher","coché","sélectionné","checkbox"],"e":"M6.5 3.5h11a3 3 0 0 1 3 3v11a3 3 0 0 1 -3 3h-11a3 3 0 0 1 -3 -3v-11a3 3 0 0 1 3 -3z","p":"M8 12.5l2.8 2.8 5.5-5.8"};
+export default {"name":"checkmark.square","tags":["case à cocher","coché","sélectionné","checkbox"],"e":"M3.5 20.5V3.5H14.5A6 6 0 0 1 20.5 9.5V20.5z","po":"M[8 -.431] [12.25 .276]L[10.75 .016] [15 .724]L[16 .369] [9.25 .337]L[16 -.369] [9.25 -.337]L[10.75 -.016] [15 -.724]L[8 .431] [12.25 -.276]z","sq":true};

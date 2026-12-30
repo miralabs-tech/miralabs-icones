@@ -10,6 +10,8 @@ export const SIZE_TOKENS: Record<"sm" | "md" | "lg", string> = { sm: "var(--sui-
 
 const R2 = (n: number) => Math.round(n * 100) / 100;
 const N = (tag: string, attrs: Record<string, string | number>, children: SvgNode[] = []): SvgNode => ({ tag, attrs, children });
+/** Numbers written [a k] in a path follow the stroke width: a + k·sw. */
+const path = (d: string, sw: number) => d.replace(/\[(\S+) ([^\]]+)\]/g, (_, a, k) => String(R2(+a + k * sw)));
 const side = (layer: SymbolOp["layer"]) => (layer === "e" || layer === "c" ? "e" : "p");
 
 /** o : { weight: 'regular' | nombre (largeur de trait), shape: 'outline'|'fill', tone: 'mono'|'hier', id: préfixe des masques } ; arbre SVG sans style de taille. */
@@ -22,7 +24,7 @@ export function symbolTree(sym: SymbolData, o: SymbolOptions = {}): SvgNode {
   const width = (w: [number, number]) => R2(w[0] * sw + w[1]);
   const defs: SvgNode[] = [], kids: SvgNode[] = [];
   symbolOps(sym, shape, { hier }).forEach((op, i) => {
-    const attrs: Record<string, string | number> = { d: op.d };
+    const attrs: Record<string, string | number> = { d: path(op.d, sw) };
     if (op.kind === "fill") { attrs.fill = "currentColor"; attrs.stroke = "none"; }
     else { const w = width(op.w!); if (w <= 0) return; if (w !== sw) attrs["stroke-width"] = w; }
     if (hier && side(op.layer) === fadeL) attrs.opacity = "0.42";
@@ -30,13 +32,13 @@ export function symbolTree(sym: SymbolData, o: SymbolOptions = {}): SvgNode {
       const id = `${idp}-${i}`;
       defs.push(N("mask", { id, maskUnits: "userSpaceOnUse", x: "0", y: "0", width: "24", height: "24" }, [
         N("rect", { width: "24", height: "24", fill: "#fff", stroke: "none" }),
-        ...op.cut.map((c) => (c.kind === "fill" ? N("path", { d: c.d, fill: "#000", stroke: "none" }) : N("path", { d: c.d, stroke: "#000", "stroke-width": width(c.w!) }))),
+        ...op.cut.map((c) => (c.kind === "fill" ? N("path", { d: path(c.d, sw), fill: "#000", stroke: "none" }) : N("path", { d: path(c.d, sw), stroke: "#000", "stroke-width": width(c.w!), ...(c.cap === "square" && { "stroke-linecap": "square" }) }))),
       ]));
       attrs.mask = `url(#${id})`;
     }
     kids.push(N("path", attrs));
   });
-  return N("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": sw, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }, [...(defs.length ? [N("defs", {}, defs)] : []), ...kids]);
+  return N("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": sw, ...(sym.sq ? {} : { "stroke-linecap": "round", "stroke-linejoin": "round" }), "aria-hidden": "true" }, [...(defs.length ? [N("defs", {}, defs)] : []), ...kids]);
 }
 
 /** Style inline de taille : jeton sm/md/lg ou longueur CSS. */

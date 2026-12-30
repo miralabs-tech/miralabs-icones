@@ -1,1 +1,1 @@
-export default {"name":"sidebar.left","tags":["barre latérale","panneau","afficher","masquer"],"rtl":true,"e":"M3.5 7A2.5 2.5 0 0 1 6 4.5h12A2.5 2.5 0 0 1 20.5 7v10a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17z","p":"M9.5 4.5v15"};
+export default {"name":"sidebar.left","tags":["barre latérale","panneau","afficher","masquer"],"rtl":true,"e":"M3.5 19.5V4.5H15.5A5 5 0 0 1 20.5 9.5V19.5z","p":"M9.5 4.5V19.5","sq":true};

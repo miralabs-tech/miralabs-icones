@@ -1,1 +1,1 @@
-export default {"name":"dpad.right","tags":["d-pad droite","direction droite","appuyé"],"e":"M9 3h6v6h6v6h-6v6H9v-6H3V9h6z","c":"M12 5.5l.55.9h-1.1zM12 18.5l.55-.9h-1.1zM5.5 12l.9-.55v1.1zM18.5 12l-.9-.55v1.1z","f":"M15 9h6v6h-6z"};
+export default {"name":"dpad.right","tags":["d-pad droite","direction droite","appuyé"],"e":"M9 3H15V9H21V15H15V21H9V15H3V9H9z","f":"M[15 -.5] 9H21V15H[15 -.5]z","h":"M[18.9 .2] 12L[17.4 -.2] [12.9 .25]L[17.4 -.2] [11.1 -.25]z","sq":true};

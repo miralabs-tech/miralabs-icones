@@ -1,1 +1,1 @@
-export default {"name":"cloud.bolt","tags":["orage","éclair","tempête","météo"],"e":"M7 16h10.5a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.6 7.4 4.4 4.4 0 0 0 7 16z","p":"M13 16l-2 3h3l-2 3","cut":false,"fade":"p"};
+export default {"name":"cloud.bolt","tags":["orage","éclair","tempête","météo"],"e":"M2.6 16V11.75A4.4 4.4 0 0 1 6.6 7.37A6 6 0 0 1 18.2 8.06A4 4 0 0 1 17.5 16z","po":"M[13 -.419] [15.93 -.273]L[11 -.922] [19 .5]L[14 -.934] [19 .5]L[12 -.416] [22 -.277]L[12 .416] [22 .277]L[14 .934] [19 -.5]L[11 .922] [19 -.5]L[13 .419] [15.93 .273]z","cut":false,"fade":"p","sq":true};

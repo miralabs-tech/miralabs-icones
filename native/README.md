@@ -109,10 +109,11 @@ The numbers `2` and `0` are `MIRA_REGULAR` and `MIRA_OUTLINE`.
 
 ## Without C
 
-`dist/ir.json`, written by `bun run build`, describes each icon in each shape as a list of operations `{ kind, d, w: [k, c], cut }`. Any path renderer can draw it, for example Skia, Cairo, tiny-skia or `<canvas>`.
+`dist/ir.json`, written by `bun run build`, describes each icon in each shape as a list of operations `{ kind, d, w: [k, c], cut, cap }`. Any path renderer can draw it, for example Skia, Cairo, tiny-skia or `<canvas>`.
 
 - `kind` is `fill` or `stroke`, and `d` is an SVG path on the grid of 24.
 - A stroke is `k·sw + c` wide, where `sw` is the width of the weight. When the result is 0 or less, draw nothing.
 - Each shape in `cut` multiplies the coverage of its operation by `1 − coverage(cut)`.
 - The operations are joined in order: `a + b − a·b`.
-- Caps and joins are round, and the fill rule is nonzero.
+- Without `cap`, the ends and the joins of a stroke are round. With `cap`, they are square: `butt` or `square` ends, as in SVG, and mitred joins with a limit of 4.
+- In `d`, a number written `[a k]` is `a + k·sw`: it follows the weight. The fill rule is nonzero.

@@ -1,1 +1,1 @@
-export default {"name":"tv","tags":["télévision","écran","diffuser"],"e":"M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2z","p":"M8 20.5h8","cut":false};
+export default {"name":"tv","tags":["télévision","écran","diffuser"],"e":"M3 17V5H17A4 4 0 0 1 21 9V17z","p":"M8 20.5H16","cut":false,"sq":true};

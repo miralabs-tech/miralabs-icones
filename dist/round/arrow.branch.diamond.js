@@ -1,0 +1,1 @@
+export default {"name":"arrow.branch.diamond","tags":["git","versionnage","branche","commit","contrôle de version"],"e":"M12 2.5 21.5 12 12 21.5 2.5 12z","c":"M9.5 8.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0zM10 8.5h.01M9.5 15.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0zM10 15.5h.01M14 11a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0zM14.5 11h.01M10 9v6M14.5 11.5a2.5 2.5 0 0 1-2.5 2.5H10"};

@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import svgpath from "svgpath";
 import { SYMBOLS } from "../src/data.js";
+import { SYMBOLS as ROUND } from "../src/data.round.js";
 import { symbolToString, WEIGHT_STROKE } from "../src/render.js";
 import type { SymbolShape, SymbolSource, SymbolWeight } from "../src/types.js";
 
@@ -29,7 +30,7 @@ export interface Defect {
 /** Symbols that cannot hold a law without losing their drawing: name → reason. */
 export const ACCEPTED: Readonly<Record<string, string>> = {};
 
-const STROKE = WEIGHT_STROKE.regular;
+const STROKE = WEIGHT_STROKE.regular, BOLD = WEIGHT_STROKE.bold;
 const LANDED = 0.08, CLEAR = STROKE + 0.5, CROSSED = 1.25;
 const WHITE = 1.33, MIN_FILL_WHITE = 0.4;
 const [LOW, HIGH] = [1.75, 22.25];
@@ -38,6 +39,9 @@ const round = (n: number) => Math.round(n * 100) / 100;
 const far = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const between = (a: Point, b: Point, t: number): Point => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const length = (points: readonly Point[]) => points.slice(1).reduce((sum, p, i) => sum + far(points[i]!, p), 0);
+
+/** A path at one stroke width: its numbers written [a k] are a + k·sw. */
+const atWidth = (d: string, sw: number): string => d.replace(/\[(\S+) ([^\]]+)\]/g, (_, a, k) => String(round(+a + k * sw)));
 
 const subpaths = (d: string): string[] => d.match(/[Mm][^Mm]*/g) ?? [];
 
@@ -67,6 +71,12 @@ function linesOf(d: string): Line[] {
     }
   });
   return lines;
+}
+
+/** The centre line of an outlined stroke: drawn at no width, its outline goes along it and comes back. */
+function folded(line: Line): Line {
+  const around = line.points.slice(0, -1), last = around.length - 1;
+  return around.every((p, i) => far(p, around[last - i]!) < 0.02) ? { ...line, points: around.slice(0, around.length / 2), closed: false } : line;
 }
 
 function nearest(points: readonly Point[], p: Point): { gap: number; at: Point } {
@@ -173,8 +183,8 @@ interface White {
 }
 
 /** A disc of an area that is large enough, or else the largest one. Moving by `h` changes the distance by `h` at most, so a pixel too far below the best is dropped. */
-function largestDisc(area: readonly number[], lines: readonly Line[]): White {
-  const disc = (at: Point): White => ({ at, gap: Math.min(...lines.map((l) => nearest(l.points, at).gap)) });
+function largestDisc(area: readonly number[], gapAt: (p: Point) => number): White {
+  const disc = (at: Point): White => ({ at, gap: gapAt(at) });
   const pixel = (i: number) => disc([((i % SIZE) + 0.5) / SCALE, (Math.floor(i / SIZE) + 0.5) / SCALE]);
   const larger = (x: White, y: White) => (y.gap > x.gap ? y : x);
   const every = Math.ceil(area.length / 300);
@@ -189,12 +199,21 @@ function largestDisc(area: readonly number[], lines: readonly Line[]): White {
   return cells.reduce(larger, best);
 }
 
-/** The whites closed in Thin, then the ones that close on the way to Regular. */
+/**
+ * The whites closed in Thin, then the ones that close on the way to Regular. An outlined part has no centre line that
+ * tells its ink (a cut end, a dot): it counts by its edge in Bold, and a square drawing only where Bold leaves white,
+ * since a mitred corner reaches further than its line.
+ */
 export function whites(symbol: SymbolSource): White[] {
-  const lines = strokes(symbol);
+  const lines = centres(symbol), edges = [symbol.co, symbol.po].flatMap((d) => (d ? linesOf(atWidth(d, BOLD)) : []));
+  const gapAt = (p: Point) => Math.min(...lines.map((l) => nearest(l.points, p).gap), ...edges.map((l) => nearest(l.points, p).gap + BOLD / 2));
+  const bold = symbol.sq ? ink(symbol, "bold", "outline") : undefined;
   const thin = closedAreas(ink(symbol, "thin", "outline")), known = new Set(thin.flat());
   const late = closedAreas(ink(symbol, "regular", "outline")).filter((area) => !area.some((i) => known.has(i)));
-  return [...thin, ...late].map((area) => largestDisc(area, lines));
+  return [...thin, ...late].map((area) => {
+    const left = bold ? area.filter((i) => !bold[i]) : area;
+    return left.length ? largestDisc(left, gapAt) : { ...largestDisc(area, gapAt), gap: 0 };
+  });
 }
 
 /** Law 2: the largest disc of a closed white has its centre at WHITE from every line, or more; none is a pinhole in the fill. */
@@ -214,7 +233,8 @@ function margins(symbol: string, lines: readonly Line[]): Defect[] {
   });
 }
 
-const strokes = (symbol: SymbolSource) => [symbol.e, symbol.c, symbol.p].flatMap((d) => (d ? linesOf(d) : []));
+const centres = (symbol: SymbolSource) => [symbol.e, symbol.c, symbol.p].flatMap((d) => (d ? linesOf(atWidth(d, STROKE)) : []));
+const strokes = (symbol: SymbolSource) => [...centres(symbol), ...[symbol.co, symbol.po].flatMap((d) => (d ? linesOf(atWidth(d, 0)).map(folded) : []))];
 
 export function audit(symbol: SymbolSource): Defect[] {
   const lines = strokes(symbol);
@@ -259,7 +279,7 @@ function replaced(source: string, name: string, from: string, to: string): { sou
   const whole = new RegExp(`${from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=[M"\`$])`, "g");
   const start = source.indexOf(`{ name: "${name}"`), end = source.indexOf("\n", start), own = source.slice(start, end);
   if (own.match(whole)) return { source: source.slice(0, start) + own.replace(whole, () => to) + source.slice(end), shared: false };
-  const list = source.indexOf("export const SYMBOLS"), constants = source.slice(0, list);
+  const list = source.indexOf("const DRAWINGS"), constants = source.slice(0, list);
   return constants.match(whole)?.length === 1 ? { source: constants.replace(whole, () => to) + source.slice(list), shared: true } : undefined;
 }
 
@@ -299,10 +319,11 @@ function fix(symbols: readonly SymbolSource[]): void {
 
 if (import.meta.main) {
   const names = process.argv.slice(2).filter((a) => a !== "--fix");
-  const symbols = SYMBOLS.filter((s) => (names.length ? names.includes(s.name) : true));
-  if (process.argv.includes("--fix")) fix(symbols);
+  const chosen = (set: readonly SymbolSource[]) => set.filter((s) => (names.length ? names.includes(s.name) : true));
+  if (process.argv.includes("--fix")) fix(chosen(SYMBOLS));
   else {
-    const all = symbols.flatMap(audit), open = all.filter((d) => !ACCEPTED[d.symbol]);
+    const round = chosen(ROUND).flatMap(audit).map((d) => ({ ...d, symbol: `${d.symbol} (round)` }));
+    const all = [...chosen(SYMBOLS).flatMap(audit), ...round], open = all.filter((d) => !ACCEPTED[d.symbol]);
     for (const d of all) console.log(`${d.symbol.padEnd(34)} ${d.kind.padEnd(15)} ${d.at.padEnd(26)} ${`${d.size}`.padEnd(6)} ${ACCEPTED[d.symbol] ? `accepted: ${ACCEPTED[d.symbol]}` : ""}`.trimEnd());
     console.log(`${open.length} defects in ${new Set(open.map((d) => d.symbol)).size} symbols, ${all.length - open.length} accepted`);
     process.exit(open.length ? 1 : 0);

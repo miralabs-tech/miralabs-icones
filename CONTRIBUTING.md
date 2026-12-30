@@ -21,18 +21,33 @@ Between the source and the engines sits an **IR** (`src/ir.ts`): one symbol × o
 
 ## ✏️ Adding or fixing a symbol
 
-1. Add one entry to `src/data.ts`, **at the end of `SYMBOLS`** (font codepoints are assigned in order): SF-style name, tags (French synonyms, what people type in search), layers. Helpers: `circle`, `rr`, `txt`.
-2. Drawing rules: 24 grid, optical margins ≈ 3, 1.5 stroke, arcs over free curves, points on the half grid (x.5) for a sharp render at 12 px. A dot is a stroke of length 0.01 (it grows with the weight). Eyes, letters and inner lines go in `c`. Three laws, measured by `bun run audit` in Regular: the free end of a line lands on the centre line of another one (0.08 at most), crosses it by 1.25 or more, or stays 2 units away from it; the largest disc that fits in a white closed in Thin or in Regular has its centre at 1.33 or more from every centre line, so that the white still shows in Bold, and no white of the fill is under 0.4 square unit; centre lines stay between 1.75 and 22.25. `bun run audit --fix` moves the ends it safely can. After a batch of drawings, you can also run the checker proved in Lean on the whole set: it is optional and needs Lean, see [`proofs/README.md`](./proofs/README.md).
+1. Add one entry to `src/data.ts`, **at the end of `DRAWINGS`** (font codepoints are assigned in order): SF-style name, tags (French synonyms, what people type in search), layers. Then add its round drawing, layers only, to `src/data.round.ts`: the types refuse a symbol that lacks one.
+2. Drawing rules: 24 grid, optical margins ≈ 3, 1.5 stroke, arcs over free curves, points on the half grid (x.5) for a sharp render at 12 px. The shapes follow the next section; in a round drawing, a dot is a stroke of length 0.01 (it grows with the weight), and the helpers are `circle`, `rr` and `txt`. Eyes, letters and inner lines go in `c`. Three laws, measured by `bun run audit` in Regular: the free end of a line lands on the centre line of another one (0.08 at most), crosses it by 1.25 or more, or stays 2 units away from it; the largest disc that fits in a white closed in Thin or in Regular has its centre at 1.33 or more from every centre line, so that the white still shows in Bold, and no white of the fill is under 0.4 square unit; centre lines stay between 1.75 and 22.25. `bun run audit --fix` moves the ends it safely can. After a batch of drawings, you can also run the checker proved in Lean on the whole set: it is optional and needs Lean, see [`proofs/README.md`](./proofs/README.md).
 3. Brand names go in tags only, never in a symbol name ([LICENSE-BRANDS](./LICENSE-BRANDS)).
 4. Run `bun run build` (it includes `codegen`), check the symbol on the site (`bun run preview` in a checkout of the [`site`](https://github.com/miralabs-tech/miralabs-icones/tree/site) branch, outline × fill × 6 weights), then `bun test`. A changed drawing updates its geometry snapshot: `bun test test/geometry.test.ts -u`.
 5. A new symbol or collection changes the counts in `test/api.test.ts` and `test/build.test.ts`; the badge of the READMEs reads its own from `dist/metadata.json`. Redraw the pictures of the READMEs with `bun scripts/preview.ts` once the site shows the new set, or before with the address given by `bun run preview`: `bun scripts/preview.ts http://localhost:4174/miralabs-icones/`.
 
 The JS identifier of a symbol comes from its name (`square.and.arrow.up` → `squareAndArrowUp`); a reserved word gets a `_` prefix (`2g` → `_2g`, `return` → `_return`).
 
+## 📐 Drawing with the shapes of Mira Sans
+
+The drawings of `src/data.ts` take the shapes of the [Mira Sans](https://github.com/miralabs-tech/miralabs-font) typeface. The round drawings of `src/data.round.ts` have the same names, layers, grid and laws, with round ends, joins and corners.
+
+1. **Ends and joins** are square (`sq`). A line ends on the centre line it meets. Where the filled shape paints it over the envelope (`cut: false`), it goes 0.07 past the edge, or a hairline shows between the two.
+2. **A surface** (folder, sheet, window, box, door, bubble) has square corners and one true quarter arch, top right: `surface(x0, y0, x1, y1)`. The radius of its centre line is a third of the short side, rounded up to the half grid. A header line sits at the foot of the arch. Under 4 units wide, no arch. A sheet draws its fold inside the arch. A geometric sign keeps its four square corners (`stop`, the square of a button), as □ does in the typeface. The two sides of a trigger or a bumper follow the n and the u, which is the n turned half round: arch top right, or bottom left. A cloud keeps its round lobes and one square corner, bottom left: `cloud(base)`. What is worn on a face (goggles, a balaclava, a beard) stays symmetrical.
+3. **Cut ends** run along (1, -0.64). Cut the tail of an arrow, never its head (a chevron is a head); the free top of an upright that stands on something (a pin, the i, the long hand of a clock); the foot of an upright that hangs or is enclosed (the bars of the bin, the !); the free end of the last line of a text; the short arm of a tick; the end of a handle. Parallel twins count as one cut. Leave square a stroke within 30° of the slope (every `/`) and a sign with no direction (plus, minus, xmark, rays).
+4. **A curve** is not cut: it stops where its radius runs along the slope (147.4° or -32.6°), where a square end is the cut. Otherwise add a short straight end and cut that.
+5. **A dot** of punctuation is the shard of the i: `shard(x, y)`, upright sides, both ends on the slope. A disc stays a disc, `disc(x, y, r, k)`, when it is the object itself (sun, pupil, eye, wheel, the three dots of `ellipsis`, the bullets of a list).
+6. **A point** under 60° reaches far: keep it above 29° (mitre limit 4) and pull its vertex in, so that Bold stays inside the grid.
+7. `out(path, "start" | "end" | "both")` outlines a stroke whose end is cut; it goes in `po` or `co`, the outlined twins of `p` and `c`. Write a half turn as two quarters. A number written `[a k]` in a path is a + k × the stroke width.
+8. **Letters and figures** take the shapes of the typeface (the A is a surface with its arch). Small figures are outlined at 0.8 of the stroke, `lighter(d, 0.8)`, and `corner` fills an acute join up to a straight edge where a mitre would be a spike. `word(text, x, y, k)` writes the letters of a label (`GLYPHS`, a 4 × 6 box); two letters in a frame are outlined at 0.85. Outlines that overlap in one layer turn the same way, or they cancel each other.
+9. **The filled shape says as much as the outline**: when filling the envelope would hide what tells a symbol from another (`record.circle`, `circle.lefthalf.filled`, `battery.50`, the pressed arm of a `dpad`), `h` cuts it back out.
+
 ## 🗂️ Layout
 
 ```
 src/data.ts            the source: layers, tags, collections (hand-edited)
+src/data.round.ts      the round drawings of the same symbols: layers only, published as `/round`
 src/ir.ts              render IR: symbolOps(sym, shape), the engines' contract
 src/render.ts          web engine (~1 kB): symbolTree / symbolToString / symbolToElement
 src/mira-symbol.ts     <mira-symbol> web component (light DOM, tree-shakable registry); .all.ts = whole set
@@ -59,6 +74,7 @@ dist/                  generated by `bun run build`, committed so the package wo
 - `ir.json`: paint operations for every symbol × shape, one line per symbol.
 - `metadata.json`: no paths; for search, Figma plugin, autocompletion.
 - `esm/<name>.js` + `esm/index.js`: one module per symbol, native tree-shaking.
+- `round/<name>.js` + `round/index.js`: the same for the round drawings, with the types of `index.d.ts`. Every other output holds the default drawings.
 - `sprite/<weight>-<shape>.svg`: 12 `<symbol>` sprites for `<use>`.
 - `font/codepoints.json` + `font/mira-symbols.css`; `--font` adds `.ttf`/`.woff2` (glyphs are strokes, the outline conversion is derived and lossy).
 - `font/miralabs-m.ttf` + `font/miralabs-m.css`: the miralabs m as a letter, built by every `bun run build`.

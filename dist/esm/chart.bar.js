@@ -1,1 +1,1 @@
-export default {"name":"chart.bar","tags":["graphique","barres","statistiques","histogramme"],"e":"M6 11h1a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1zM11.5 5h1a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-12a1 1 0 0 1 1 -1zM17 13h1a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1z"};
+export default {"name":"chart.bar","tags":["graphique","barres","statistiques","histogramme"],"e":"M4.5 19.5V11H7.5V19.5zM10.5 19.5V4.5H13.5V19.5zM16.5 19.5V13.5H19.5V19.5z","sq":true};

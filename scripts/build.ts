@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // Build de @miralabs-tech/icones.
-//   bun scripts/build.ts            → dist/ (modules transpilés, déclarations, metadata, symbols.json, ir.json, esm, sprites, css police, miralabs-m.ttf) + native/mira_symbols_data.h
+//   bun scripts/build.ts            → dist/ (modules transpilés, déclarations, metadata, symbols.json, ir.json, esm, round, sprites, css police, miralabs-m.ttf) + native/mira_symbols_data.h
 //   bun scripts/build.ts --static   → + dist/svg/<graisse>/<forme>/<nom>.svg
 //   bun scripts/build.ts --font     → + dist/font/mira-symbols.{ttf,woff2} (héritage ; dépendances optionnelles)
 //   bun scripts/build.ts --check    → n'écrit rien : compare la génération à ce qui est sur le disque, sort 1 en cas d'écart
@@ -16,6 +16,7 @@ import { generate, generateNativeHeader } from "./build-core.js";
 import { NAMES_REL, namesSource, readNames, writeNames } from "./codegen.js";
 import { miralabsMFont } from "./miralabs-m.js";
 import * as data from "../src/data.js";
+import { SYMBOLS as ROUND } from "../src/data.round.js";
 import * as render from "../src/render.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url)).replace(/\\/g, "/").replace(/\/+$/, "");
@@ -59,7 +60,7 @@ const scan = async (cwd: string, pattern: string): Promise<string[]> => {
 if (args.has("--check")) {
   const drift: string[] = [];
   if ((await readNames()) !== namesSource()) drift.push(NAMES_REL);
-  const files = generate(data, render, opts);
+  const files = generate(data, ROUND, render, opts);
   for (const f of files) if ((await textOf(`${dist}/${f.path}`)) !== f.content) drift.push(`dist/${f.path}`);
   if ((await textOf(header)) !== generateNativeHeader(data, render, { version: pkg.version })) drift.push("native/mira_symbols_data.h");
   const mFont = Bun.file(`${dist}/${M_FONT}`);
@@ -94,7 +95,7 @@ if (args.has("--check")) {
 
   await compile(dist);
 
-  const files = generate(data, render, opts);
+  const files = generate(data, ROUND, render, opts);
   for (const f of files) await Bun.write(`${dist}/${f.path}`, f.content);
   await Bun.write(`${dist}/${M_FONT}`, miralabsMFont(data));
   await Bun.write(header, generateNativeHeader(data, render, { version: pkg.version }));

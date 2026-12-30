@@ -1,1 +1,1 @@
-export default {"name":"phone.down","tags":["raccrocher","fin d'appel","refuser","téléphone"],"p":"M12 8.5c3.6 0 6.8 1.2 9 3.4a1.5 1.5 0 0 1 .4 1.3l-.4 2a1.5 1.5 0 0 1-1.9 1.1l-2.9-.9a1.5 1.5 0 0 1-1-1.2l-.3-1.9a10 10 0 0 0-5.8 0l-.3 1.9a1.5 1.5 0 0 1-1 1.2l-2.9.9a1.5 1.5 0 0 1-1.9-1.1l-.4-2a1.5 1.5 0 0 1 .4-1.3c2.2-2.2 5.4-3.4 9-3.4z","pf":"="};
+export default {"name":"phone.down","tags":["raccrocher","fin d'appel","refuser","téléphone"],"p":"M2.5 12.25A11.53 11.53 0 0 1 21.5 12.25V16.75L16.25 15.25V12.35A7.7 7.7 0 0 0 7.75 12.35V15.25L2.5 16.75z","pf":"=","sq":true};

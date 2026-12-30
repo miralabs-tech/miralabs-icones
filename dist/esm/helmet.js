@@ -1,1 +1,1 @@
-export default {"name":"helmet","tags":["casque","chapeau","couvre-chef","tête","tenue"],"e":"M4.5 16.5v-2a7.5 7.5 0 0 1 15 0v2z","c":"M12 7v4.5","p":"M2.5 16.5h19","cut":false};
+export default {"name":"helmet","tags":["casque","chapeau","couvre-chef","tête","tenue"],"e":"M4.5 17V14.5A7.5 7.5 0 0 1 19.5 14.5V17z","co":"M[12 -.5] 7L[12 -.5] [12 .32]L[12 .5] [12 -.32]L[12 .5] 7z","p":"M2.5 17H21.5","cut":false,"sq":true};

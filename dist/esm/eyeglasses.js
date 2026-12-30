@@ -1,1 +1,1 @@
-export default {"name":"eyeglasses","tags":["lunettes","vue","accessoire","yeux"],"e":"M3.5 12.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM13.5 12.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z","p":"M10.5 12.5a1.5 1.5 0 0 1 3 0M3.5 12.5 2.5 9M20.5 12.5l1-3.5","cut":false};
+export default {"name":"eyeglasses","tags":["lunettes","vue","accessoire","yeux"],"e":"M3 12.25a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0zM13.5 12.25a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0z","p":"M10.12 10.75H13.88M3.22 10.97L2.25 7.75M20.78 10.97L21.75 7.75","cut":false,"sq":true};

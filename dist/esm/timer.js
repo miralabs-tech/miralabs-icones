@@ -1,1 +1,1 @@
-export default {"name":"timer","tags":["minuteur","compte à rebours","chrono"],"e":"M4.5 13.5a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0z","c":"M12 9v4.5","p":"M10 3h4M12 3v3","cut":false};
+export default {"name":"timer","tags":["minuteur","compte à rebours","chrono"],"e":"M4.5 13.5a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0z","co":"M[12 -.5] [9.25 .32]L[12 -.5] 14.25L[12 .5] 14.25L[12 .5] [9.25 -.32]z","p":"M9.5 3H14.5M12 3V6.07","cut":false,"sq":true};

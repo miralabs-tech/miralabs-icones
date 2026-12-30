@@ -1,0 +1,1 @@
+export default {"name":"rifle.ak47","tags":["ak47","kalachnikov","fusil d'assaut","arme"],"e":"M2.5 9.5 8 8.5h7v3H8L2.5 14zM11.25 11.5c.25 2.5 1 4.5 2.25 6.25l2.75-1.5c-1.1-1.5-1.6-3-1.75-4.75z","p":"M15 9.5h7M19.5 9.5v-2M8.75 11.5 8 15","cut":false};

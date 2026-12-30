@@ -1,0 +1,1 @@
+export default {"name":"rt.rectangle.roundedtop","tags":["RT","gâchette","xbox","manette"],"e":"M4 18.5h16V10a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5z","c":"M6.75 14.75V8.75H9.15A1.5 1.5 0 0 1 9.15 11.75H6.75M8.95 11.75L10.75 14.75M13.25 8.75H17.25M15.25 8.75V14.75"};

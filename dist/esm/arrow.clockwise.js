@@ -1,1 +1,1 @@
-export default {"name":"arrow.clockwise","tags":["actualiser","recharger","rafraîchir","refresh"],"p":"M20 12a8 8 0 1 1-2.34-5.66M17.66 6.34V2.5M17.66 6.34h-3.84"};
+export default {"name":"arrow.clockwise","tags":["actualiser","recharger","rafraîchir","refresh"],"po":"M[19.78 -.5] [11.2 .32]L[19.78 -.5] 12A[7.78 -.5] [7.78 -.5] 0 1 1 [17.5 -.353] [6.5 .354]L[17.5 .353] [6.5 -.354]A[7.78 .5] [7.78 .5] 0 1 0 [19.78 .5] 12L[19.78 .5] [11.2 -.32]zM[17.5 -.5] 2L[17.5 -.5] [6.5 -.5]L13 [6.5 -.5]L13 [6.5 .5]L[17.5 .5] [6.5 .5]L[17.5 .5] 2z","sq":true};

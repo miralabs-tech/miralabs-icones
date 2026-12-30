@@ -1,1 +1,1 @@
-export default {"name":"person.wave.2","tags":["présentation","bienvenue","saluer","onboarding"],"e":"M6.5 7.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM3 20.5a7.5 7.5 0 0 1 15 0z","p":"M17 8a4 4 0 0 1 0 5.5M19.3 5.5a7.5 7.5 0 0 1 0 10.5","keep":true,"fade":"p"};
+export default {"name":"person.wave.2","tags":["présentation","bienvenue","saluer","onboarding"],"e":"M6 7.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM2.5 20.5A7.5 7.5 0 0 1 17.5 20.5z","p":"M16.32 4.96A7.5 7.5 0 0 1 16.32 13.04M19.27 3.07A11 11 0 0 1 19.27 14.93","cut":false,"fade":"p","sq":true};

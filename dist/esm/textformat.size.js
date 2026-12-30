@@ -1,1 +1,1 @@
-export default {"name":"textformat.size","tags":["taille du texte","corps","accessibilité","zoom texte"],"p":"M3.5 14.25a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0zM9 11.5V17M12 17l4.5-11L21 17M13.6 13h5.8"};
+export default {"name":"textformat.size","tags":["taille du texte","corps","accessibilité","zoom texte"],"p":"M12.5 18.25V6H16.5A4 4 0 0 1 20.5 10V18.25M12.5 13H20.5M3.5 10.25A2.75 2.75 0 0 1 9 11.5V17.5H5.75A2.13 2.13 0 0 1 5.75 13.25H9","sq":true};

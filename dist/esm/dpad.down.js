@@ -1,1 +1,1 @@
-export default {"name":"dpad.down","tags":["d-pad bas","direction bas","appuyé"],"e":"M9 3h6v6h6v6h-6v6H9v-6H3V9h6z","c":"M12 5.5l.55.9h-1.1zM12 18.5l.55-.9h-1.1zM5.5 12l.9-.55v1.1zM18.5 12l-.9-.55v1.1z","f":"M9 15h6v6H9z"};
+export default {"name":"dpad.down","tags":["d-pad bas","direction bas","appuyé"],"e":"M9 3H15V9H21V15H15V21H9V15H3V9H9z","f":"M9 [15 -.5]H15V21H9z","h":"M12 [18.9 .2]L[11.1 -.25] [17.4 -.2]L[12.9 .25] [17.4 -.2]z","sq":true};

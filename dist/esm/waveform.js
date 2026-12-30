@@ -1,1 +1,1 @@
-export default {"name":"waveform","tags":["forme d'onde","audio","son","podcast","égaliseur"],"p":"M4 10v4M8 6v12M12 3v18M16 8v8M20 10v4"};
+export default {"name":"waveform","tags":["forme d'onde","audio","son","podcast","égaliseur"],"p":"M4 9.5V14.5M8 6V18M12 3V21M16 8V16M20 9.5V14.5","sq":true};

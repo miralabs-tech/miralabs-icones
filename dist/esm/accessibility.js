@@ -1,1 +1,1 @@
-export default {"name":"accessibility","tags":["accessibilité","handicap","a11y","inclusif"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","c":"M12 6.75v.01M7 10.5l5 1 5-1M12 11.5v3.5l-2.5 3.5M12 15l2.5 3.5"};
+export default {"name":"accessibility","tags":["accessibilité","handicap","a11y","inclusif"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","c":"M7.25 10.25H16.75M12 10.25V14L9.25 17.75M12 14L14.75 17.75","co":"M[11.6 -.5] 7A[.4 .5] [.4 .5] 0 0 0 12 [7.4 .5]A[.4 .5] [.4 .5] 0 0 0 [12.4 .5] 7A[.4 .5] [.4 .5] 0 0 0 12 [6.6 -.5]A[.4 .5] [.4 .5] 0 0 0 [11.6 -.5] 7z","sq":true};

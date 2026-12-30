@@ -1,1 +1,1 @@
-export default {"name":"jacket","tags":["veste","pull","manteau","torse","par-dessus","tenue"],"e":"M9 3.5 4.5 5.5 3 9.5V20h18V9.5l-1.5-4L15 3.5l-3 4z","c":"M12 7.5V20M6.5 12v8M17.5 12v8"};
+export default {"name":"jacket","tags":["veste","pull","manteau","torse","par-dessus","tenue"],"e":"M8.5 3.5L3.5 6V20.5H20.5V6L15.5 3.5 12 8z","c":"M12 8V20.5M7 12.5V20.5M17 12.5V20.5","sq":true};

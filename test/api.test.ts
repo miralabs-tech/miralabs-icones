@@ -7,8 +7,8 @@ const pkg = JSON.parse(await Bun.file("package.json").text());
 const exportsMap = pkg.exports as Record<string, string | Record<string, string>>;
 
 describe("exports package.json", () => {
-  it("14 sous-chemins", () => {
-    expect(Object.keys(exportsMap).length).toBe(14);
+  it("15 sous-chemins", () => {
+    expect(Object.keys(exportsMap).length).toBe(15);
   });
 
   // svg/ et les binaires de police sont des artefacts de release : les exporter promettrait des
@@ -47,6 +47,13 @@ describe("exports — noms exportés", () => {
     const mod = await import("../dist/esm/index.js");
     const expected = SYMBOLS.map((s) => identifier(s.name)).sort();
     expect(Object.keys(mod).sort()).toEqual(expected);
+  });
+
+  it("./round -> the same identifiers, on the round drawings", async () => {
+    const [square, round] = await Promise.all([import("../dist/esm/index.js"), import("../dist/round/index.js")]);
+    expect(Object.keys(round)).toEqual(Object.keys(square));
+    expect([square, round].map((set) => "sq" in set.trash)).toEqual([true, false]);
+    expect(round.trash.tags).toEqual(square.trash.tags);
   });
 
   it("./data -> circle, rr, txt, WEIGHTS, CATEGORIES, SYMBOLS, ICONS, byName", async () => {

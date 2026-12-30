@@ -1,1 +1,1 @@
-export default {"name":"vest.armor","tags":["gilet pare-balles","kevlar","porte-plaques","protection","accessoire"],"e":"M7 3.5h3V7h4V3.5h3v4l2.5 2v11h-15v-11L7 7.5z","c":"M4.5 12.5h15M8 15.5h8M8 18h8"};
+export default {"name":"vest.armor","tags":["gilet pare-balles","kevlar","porte-plaques","protection","accessoire"],"e":"M6.5 3.5H9.5V7H14.5V3.5H17.5V7.5L19.5 9.5V20.5H4.5V9.5L6.5 7.5z","c":"M4.5 12H19.5M8 15H16M8 17.75H16","sq":true};

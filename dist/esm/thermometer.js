@@ -1,1 +1,1 @@
-export default {"name":"thermometer","tags":["température","chaleur","fièvre","degrés"],"e":"M9.5 14.5V5a2.5 2.5 0 0 1 5 0v9.5a4 4 0 1 1-5 0z","c":"M12 8.5v8.5"};
+export default {"name":"thermometer","tags":["température","chaleur","fièvre","degrés"],"e":"M9.5 14.5V5A2.5 2.5 0 0 1 14.5 5V14.5A4 4 0 1 1 9.5 14.5z","co":"M[12 .5] 17.04L[12 .5] [8.5 -.32]L[12 -.5] [8.5 .32]L[12 -.5] 17.04zM[11.4 -.5] 17.62A[.6 .5] [.6 .5] 0 0 0 12 [18.22 .5]A[.6 .5] [.6 .5] 0 0 0 [12.6 .5] 17.62A[.6 .5] [.6 .5] 0 0 0 12 [17.02 -.5]A[.6 .5] [.6 .5] 0 0 0 [11.4 -.5] 17.62z","sq":true};

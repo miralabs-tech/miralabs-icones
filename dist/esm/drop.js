@@ -1,1 +1,1 @@
-export default {"name":"drop","tags":["goutte","eau","pluie","humidité","encre"],"p":"M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z","pf":"="};
+export default {"name":"drop","tags":["goutte","eau","pluie","humidité","encre"],"p":"M12 3.75L17.02 10.53A6.25 6.25 0 1 1 6.98 10.53z","pf":"=","sq":true};

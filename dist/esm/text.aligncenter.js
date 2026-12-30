@@ -1,1 +1,1 @@
-export default {"name":"text.aligncenter","tags":["centrer","paragraphe","alignement"],"p":"M4 6h16M7 10h10M4 14h16M7 18h10"};
+export default {"name":"text.aligncenter","tags":["centrer","paragraphe","alignement"],"p":"M3.5 6H20.5M6.5 10H17.5M3.5 14H20.5","po":"M6.5 [18 .5]L[16.5 -.781] [18 .5]L[16.5 .781] [18 -.5]L6.5 [18 -.5]z","sq":true};

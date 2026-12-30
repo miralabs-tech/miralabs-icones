@@ -1,0 +1,1 @@
+export default {"name":"rocket","tags":["fusée","lancer","démarrage","déploiement","startup","publier"],"e":"M12 3c3 2 4.5 6 4.5 10v3.5l-4.5 3-4.5-3V13C7.5 9 9 5 12 3zM7.5 12.5 4 16v4l3.5-3.5zM16.5 12.5 20 16v4l-3.5-3.5z","c":"M10.25 10a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0z","p":"M12 19.5v2","cut":false};

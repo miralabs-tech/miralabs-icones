@@ -1,0 +1,1 @@
+export default {"name":"cloud.snow","tags":["neige","flocons","hiver","météo"],"e":"M7 16h10.5a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.6 7.4 4.4 4.4 0 0 0 7 16z","p":"M7.5 18.75h.01M12 18.75h.01M16.5 18.75h.01M9.75 21.75h.01M14.25 21.75h.01","cut":false,"fade":"p"};

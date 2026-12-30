@@ -1,23 +1,24 @@
 import { describe, expect, it } from "bun:test";
 import { existsSync } from "node:fs";
 import * as data from "../src/data.js";
+import { SYMBOLS as ROUND } from "../src/data.round.js";
 import * as render from "../src/render.js";
 import { generate, generateNativeHeader, codepoint } from "../scripts/build-core.js";
 import { miralabsMFont } from "../scripts/miralabs-m.js";
 
 const pkg = JSON.parse(await Bun.file("package.json").text());
 const opts = { version: pkg.version, name: pkg.name };
-const files = generate(data, render, opts);
+const files = generate(data, ROUND, render, opts);
 const byPath = new Map(files.map((f) => [f.path, f.content]));
 
 describe("generate() — déterminisme et forme", () => {
   it("deux appels donnent des fichiers identiques", () => {
-    const again = generate(data, render, opts);
+    const again = generate(data, ROUND, render, opts);
     expect(again).toEqual(files);
   });
 
-  it("477 fichiers", () => {
-    expect(files.length).toBe(477);
+  it("935 fichiers", () => {
+    expect(files.length).toBe(935);
   });
 
   it("chaque fichier généré == le fichier commité sous dist/, octet pour octet", async () => {
@@ -137,10 +138,10 @@ describe("miralabs-m", () => {
   });
 });
 
-describe("esm/*.js", () => {
+describe.each(["esm", "round"])("%s/*.js", (dir) => {
   it("export default sans clé cat, nom correspondant au fichier", () => {
     for (const s of data.SYMBOLS) {
-      const content = byPath.get(`esm/${s.name}.js`)!;
+      const content = byPath.get(`${dir}/${s.name}.js`)!;
       expect(content).toBeDefined();
       expect(content.startsWith("export default {")).toBe(true);
       expect(content.trim().endsWith("};")).toBe(true);
@@ -151,7 +152,7 @@ describe("esm/*.js", () => {
   });
 
   it("index.js : une ligne de ré-export par symbole", () => {
-    const content = byPath.get("esm/index.js")!;
+    const content = byPath.get(`${dir}/index.js`)!;
     const lines = content.trim().split("\n");
     expect(lines.length).toBe(data.SYMBOLS.length);
     data.SYMBOLS.forEach((s, i) => {

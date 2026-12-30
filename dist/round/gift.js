@@ -1,0 +1,1 @@
+export default {"name":"gift","tags":["cadeau","offrir","récompense","bonus"],"e":"M3.5 11h17v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z","p":"M3 7.5h18V11H3zM12 7.5V11M12 7.5C10.5 4.3 6.9 3.8 6.9 5.9s3.6 1.6 5.1 1.6S17.1 8 17.1 5.9s-3.6-1.6-5.1 1.6","cut":false,"fade":"e","c":"M12 11v9.5"};

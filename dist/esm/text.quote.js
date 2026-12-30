@@ -1,1 +1,1 @@
-export default {"name":"text.quote","tags":["citation","guillemets","bloc de citation"],"p":"M6 11.5V15h3.5v-3.5H6a3.5 3.5 0 0 1 3.5-3.5M15 11.5V15h3.5v-3.5H15a3.5 3.5 0 0 1 3.5-3.5"};
+export default {"name":"text.quote","tags":["citation","guillemets","bloc de citation"],"p":"M9.5 8A4 4 0 0 0 5.5 12V16H9.5V12H5.5M18.5 8A4 4 0 0 0 14.5 12V16H18.5V12H14.5","sq":true};

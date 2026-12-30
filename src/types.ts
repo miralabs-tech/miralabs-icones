@@ -21,6 +21,12 @@ export interface SymbolData {
   cut?: boolean;
   keep?: boolean;
   fade?: "e" | "p";
+  /** Layer `p`, given as the outline of its strokes: painted filled wherever `p` is stroked. */
+  po?: string;
+  /** Layer `c`, given as the outline of its strokes. */
+  co?: string;
+  /** Square drawing: butt caps and mitre joins (limit 4) on every stroke. */
+  sq?: boolean;
 }
 
 export interface SymbolSource extends SymbolData {
@@ -41,16 +47,22 @@ export interface SymbolOptions {
 
 export interface SymbolCut {
   kind: "fill" | "stroke";
+  /** SVG path; a number written `[a k]` is a + k × stroke width of the weight. */
   d: string;
   w?: [number, number];
+  /** Stroke ends of a square drawing, whose joins are mitred (limit 4); absent, ends and joins are round. */
+  cap?: "butt" | "square";
 }
 
 export interface SymbolOp {
   layer: "e" | "c" | "f" | "p" | "back";
   kind: "fill" | "stroke";
+  /** SVG path; a number written `[a k]` is a + k × stroke width of the weight. */
   d: string;
   w?: [number, number];
   cut?: SymbolCut[];
+  /** Stroke ends of a square drawing, whose joins are mitred (limit 4); absent, ends and joins are round. */
+  cap?: "butt" | "square";
 }
 
 export interface SvgNode {

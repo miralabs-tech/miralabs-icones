@@ -1,1 +1,1 @@
-export default {"name":"watch","tags":["montre","montre connectée","poignet"],"e":"M10 6h4a3 3 0 0 1 3 3v6a3 3 0 0 1 -3 3h-4a3 3 0 0 1 -3 -3v-6a3 3 0 0 1 3 -3z","p":"M9 6.17V3h6v3.17M9 17.83V21h6v-3.17","cut":false};
+export default {"name":"watch","tags":["montre","montre connectée","poignet"],"e":"M7 18V6H14.5A2.5 2.5 0 0 1 17 8.5V18z","p":"M9.5 6.07V3H14.5V6.07M9.5 17.93V21H14.5V17.93","cut":false,"sq":true};

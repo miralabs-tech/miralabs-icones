@@ -4,6 +4,16 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Added
+
+- `@miralabs-tech/icones/round`: the round drawings the set had until now, one export per icon under the same names. An app that wants to keep them changes its import and nothing else.
+- `cap` in the paint operations of `ir.json` and of the C data: with it, the ends and the joins of a stroke are square. In a path, a number written `[a k]` is a + k × the stroke width. The layers `po` and `co` of `symbols.json` are `p` and `c` given as the outline of their strokes, and `sq` marks a square drawing.
+
+### Changed
+
+- The 457 symbols are redrawn with the shapes of the Mira Sans typeface: square ends and corners, one arch at the top right, ends cut along one slope. They are the default everywhere: the icons, the tag with every icon, the sprites, the JSON files, the font and the C engine. Names, tags and codepoints are unchanged.
+- An engine of your own that reads `ir.json` or `symbols.json` has to handle `cap` and `[a k]`, or the new drawings come out wrong. The web and C engines of the package do.
+
 ## [0.7.1] - 2026-12-30
 
 ### Added

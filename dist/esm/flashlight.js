@@ -1,1 +1,1 @@
-export default {"name":"flashlight","tags":["lampe torche","lampe","lumière","éclairage","nuit"],"e":"M4 7.5l6 2v5l-6 2zM11.5 9.5h7a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1 -1.5 1.5h-7a1.5 1.5 0 0 1 -1.5 -1.5v-2a1.5 1.5 0 0 1 1.5 -1.5z","c":"M14 12h2"};
+export default {"name":"flashlight","tags":["lampe torche","lampe","lumière","éclairage","nuit"],"e":"M3.5 7H6.5L10 9.5V14.5L6.5 17H3.5zM10 14.5V9.5H18.5A2 2 0 0 1 20.5 11.5V14.5z","c":"M13.5 12H16.5","sq":true};

@@ -1,1 +1,1 @@
-export default {"name":"gauge","tags":["jauge","vitesse","performance","compteur","mesure"],"p":"M4.5 17a8 8 0 1 1 15 0M12 17l3-5","f":"M10.5 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z"};
+export default {"name":"gauge","tags":["jauge","vitesse","performance","compteur","mesure"],"p":"M4.5 17A8 8 0 1 1 19.5 17M12.39 16.36L15 12","po":"M[11.25 -.5] 17A[.75 .5] [.75 .5] 0 0 0 12 [17.75 .5]A[.75 .5] [.75 .5] 0 0 0 [12.75 .5] 17A[.75 .5] [.75 .5] 0 0 0 12 [16.25 -.5]A[.75 .5] [.75 .5] 0 0 0 [11.25 -.5] 17z","sq":true};

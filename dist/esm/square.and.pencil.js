@@ -1,1 +1,1 @@
-export default {"name":"square.and.pencil","tags":["rédiger","modifier","nouveau message","éditer","composer"],"p":"M11 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h12a1.5 1.5 0 0 0 1.5-1.5v-5M17.5 3.5l3 3L12 15l-3.5.5L9 12z"};
+export default {"name":"square.and.pencil","tags":["rédiger","modifier","nouveau message","éditer","composer"],"p":"M11 4.5H4V20H19.5V13M17.25 3.5L20.25 6.5 12 14.75 8.5 15.25 9 11.75z","sq":true};

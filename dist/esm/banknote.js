@@ -1,1 +1,1 @@
-export default {"name":"banknote","tags":["billet","argent","espèces","cash"],"e":"M4.5 6h15a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-15a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2z","c":"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM6 12h1M17 12h1"};
+export default {"name":"banknote","tags":["billet","argent","espèces","cash"],"e":"M2.5 18V6H17.5A4 4 0 0 1 21.5 10V18z","c":"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM5.25 12H6.75M17.25 12H18.75","sq":true};

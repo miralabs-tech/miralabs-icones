@@ -28,11 +28,12 @@ export interface GenerateOptions {
   staticSvg?: boolean;
 }
 
-const LAYER_KEYS = ["p", "e", "c", "f", "h", "pf"] as const;
+const LAYER_KEYS = ["p", "e", "c", "f", "h", "pf", "po", "co"] as const;
 const pick = <K extends keyof SymbolSource>(s: SymbolSource, keys: readonly K[]): Partial<Pick<SymbolSource, K>> =>
   Object.fromEntries(keys.filter((k) => s[k] !== undefined).map((k) => [k, s[k]])) as Partial<Pick<SymbolSource, K>>;
 
-export function generate(data: DataModule, render: RenderModule, opts: GenerateOptions = {}): GeneratedFile[] {
+/** `round`: the round drawings of the same symbols, written as a second entry with the same exports. */
+export function generate(data: DataModule, round: readonly SymbolSource[], render: RenderModule, opts: GenerateOptions = {}): GeneratedFile[] {
   const { SYMBOLS, WEIGHTS, CATEGORIES } = data;
   const { symbolTree, treeToString, identifier, symbolOps } = render;
   const version = opts.version ?? "0.3.0", name = opts.name ?? "@miralabs-tech/icones";
@@ -57,8 +58,8 @@ export function generate(data: DataModule, render: RenderModule, opts: GenerateO
   // 2. symbols.json — LA donnée complète et neutre : ce qu'un moteur non-JS lit (C, Rust, Lur…)
   add("symbols.json", JSON.stringify({
     ...head,
-    layerKeys: { p: "glyphe primaire (trait)", e: "enveloppe (trait en Contour, pleine en Plein)", c: "traits découpés dans e en Plein", f: "toujours pleine", h: "trou dans f et e", pf: "chemin plein du glyphe en Plein (\"=\" : fermer p)", cut: "Plein : découper p dans e (défaut true)", keep: "Plein : garder p au trait par-dessus (halo)", fade: "Hiérarchique : couche atténuée, e (défaut) ou p" },
-    symbols: SYMBOLS.map((s, i) => ({ ...meta(s, i), paths: pick(s, LAYER_KEYS), ...pick(s, ["cut", "keep", "fade"]) })),
+    layerKeys: { p: "glyphe primaire (trait)", e: "enveloppe (trait en Contour, pleine en Plein)", c: "traits découpés dans e en Plein", f: "toujours pleine", h: "trou dans f et e", pf: "chemin plein du glyphe en Plein (\"=\" : fermer p)", cut: "Plein : découper p dans e (défaut true)", keep: "Plein : garder p au trait par-dessus (halo)", fade: "Hiérarchique : couche atténuée, e (défaut) ou p", po: "p donné en contours de ses traits (peint plein)", co: "c donné en contours de ses traits (peint plein)", sq: "extrémités et jointures franches (onglet, limite 4) ; absent : rondes", "[a k]": "nombre d'un tracé qui suit la graisse : a + k × largeur du trait" },
+    symbols: SYMBOLS.map((s, i) => ({ ...meta(s, i), paths: pick(s, LAYER_KEYS), ...pick(s, ["cut", "keep", "fade", "sq"]) })),
   }, null, 2) + "\n");
 
   // 3. ir.json — les opérations de peinture par symbole × forme (contrat décrit dans src/ir.ts), une ligne par symbole
@@ -66,7 +67,7 @@ export function generate(data: DataModule, render: RenderModule, opts: GenerateO
     "{",
     `  "name": ${JSON.stringify(name)}, "version": ${JSON.stringify(version)}, "grid": 24,`,
     `  "weights": ${JSON.stringify(Object.fromEntries(WEIGHTS.map((w) => [w.id, w.sw])))},`,
-    `  "semantics": "op = {layer, kind: fill|stroke, d, w: [k, c], cut: [...]} ; largeur de trait = k*sw + c (<= 0 : rien) ; couverture(op) = couverture(d) * prod(1 - couverture(cut_i)) ; resultat = union ordonnee (a + b - a*b) ; extremites et jointures rondes ; remplissage nonzero ; grille 24.",`,
+    `  "semantics": "op = {layer, kind: fill|stroke, d, w: [k, c], cut: [...]} ; largeur de trait = k*sw + c (<= 0 : rien) ; couverture(op) = couverture(d) * prod(1 - couverture(cut_i)) ; resultat = union ordonnee (a + b - a*b) ; cap absent : extremites et jointures rondes, butt ou square : ces extremites et des jointures a onglet (limite 4) ; un nombre ecrit [a k] vaut a + k*sw ; remplissage nonzero ; grille 24.",`,
     `  "symbols": {`,
     SYMBOLS.map((s) => `    ${JSON.stringify(s.name)}: ${JSON.stringify({ outline: symbolOps(s, "outline"), fill: symbolOps(s, "fill") })}`).join(",\n"),
     "  }",
@@ -75,8 +76,10 @@ export function generate(data: DataModule, render: RenderModule, opts: GenerateO
 
   // 4. Modules ESM par symbole (tree-shaking) + index nommé
   const dataOf = (s: SymbolSource) => JSON.stringify(Object.fromEntries(Object.entries(s).filter(([k]) => k !== "cat")));
-  for (const s of SYMBOLS) add(`esm/${s.name}.js`, `export default ${dataOf(s)};\n`);
-  add("esm/index.js", SYMBOLS.map((s) => `export { default as ${identifier(s.name)} } from "./${s.name}.js";`).join("\n") + "\n");
+  for (const [dir, set] of [["esm", SYMBOLS], ["round", round]] as const) {
+    for (const s of set) add(`${dir}/${s.name}.js`, `export default ${dataOf(s)};\n`);
+    add(`${dir}/index.js`, set.map((s) => `export { default as ${identifier(s.name)} } from "./${s.name}.js";`).join("\n") + "\n");
+  }
 
   // 5. Types: assembled from the compiled declarations (dist/*.d.ts) plus one const per symbol.
   // Types only, deliberately: esm/index.js re-exports one const per symbol and nothing else. Declaring
@@ -133,7 +136,7 @@ export function generateNativeHeader({ SYMBOLS, WEIGHTS }: DataModule, { symbolO
   // Octets non-ASCII en octal à 3 chiffres (\xNN avalerait les chiffres hexadécimaux suivants).
   const cstr = (s: string) => `"${[...enc.encode(s)].map((b) => (b === 0x22 ? '\\"' : b === 0x5c ? "\\\\" : b >= 0x20 && b < 0x7f ? String.fromCharCode(b) : `\\${b.toString(8).padStart(3, "0")}`)).join("")}"`;
   const f = (x: number) => (Number.isInteger(x) ? `${x}.0f` : `${x}f`);
-  const op = (o: NativeOp): string => `{ ${o.kind === "stroke" ? 1 : 0}, ${f(o.w ? o.w[0] : 0)}, ${f(o.w ? o.w[1] : 0)}, ${cstr(o.d)}, ${o.cutName ?? "0"}, ${"cut" in o && o.cut ? o.cut.length : 0} }`;
+  const op = (o: NativeOp): string => `{ ${o.kind === "stroke" ? 1 : 0}, ${f(o.w ? o.w[0] : 0)}, ${f(o.w ? o.w[1] : 0)}, ${cstr(o.d)}, ${o.cutName ?? "0"}, ${"cut" in o && o.cut ? o.cut.length : 0}${o.cap ? `, ${o.cap === "butt" ? 1 : 2}` : ""} }`;
   const L = [
     `/* mira_symbols_data.h — GÉNÉRÉ par scripts/build.ts depuis src/data.ts (${opts.version ?? "0.3.0"}). Ne pas éditer. */`,
     "#ifndef MIRA_SYMBOLS_DATA_H", "#define MIRA_SYMBOLS_DATA_H", "",

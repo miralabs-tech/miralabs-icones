@@ -1,1 +1,1 @@
-export default {"name":"checkmark.circle","tags":["succès","validé","terminé","réussi"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","p":"M8 12.5l2.8 2.8L16.5 9"};
+export default {"name":"checkmark.circle","tags":["succès","validé","terminé","réussi"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","po":"M[8 -.431] [12.25 .276]L[10.75 .016] [15 .724]L[16 .369] [9.25 .337]L[16 -.369] [9.25 -.337]L[10.75 -.016] [15 -.724]L[8 .431] [12.25 -.276]z","sq":true};

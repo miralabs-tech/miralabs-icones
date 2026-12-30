@@ -1,1 +1,1 @@
-export default {"name":"battery.100","tags":["batterie pleine","énergie","charge"],"e":"M4.5 7.5h13a2 2 0 0 1 2 2v5a2 2 0 0 1 -2 2h-13a2 2 0 0 1 -2 -2v-5a2 2 0 0 1 2 -2z","p":"M21.5 10.5v3","f":"M5.5 9.5h11a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-11a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1z","cut":false};
+export default {"name":"battery.100","tags":["batterie pleine","énergie","charge"],"e":"M2.5 16.5V7.5H16.5A3 3 0 0 1 19.5 10.5V16.5z","p":"M21.75 10.5V13.5","cut":false,"f":"M5 14.25V9.75H15.5A1.5 1.5 0 0 1 17 11.25V14.25z","sq":true};

@@ -1,1 +1,1 @@
-export default {"name":"progress.indicator","tags":["chargement","en cours","patienter","spinner","loader"],"p":"M12 3a9 9 0 1 0 9 9"};
+export default {"name":"progress.indicator","tags":["chargement","en cours","patienter","spinner","loader"],"po":"M12 [3 -.5]A[9 .5] [9 .5] 0 0 0 [3 -.5] 12A[9 .5] [9 .5] 0 0 0 12 [21 .5]A[9 .5] [9 .5] 0 0 0 [21 .5] 12L[21 .5] [11.5 -.32]L[21 -.5] [11.5 .32]L[21 -.5] 12A[9 -.5] [9 -.5] 0 0 1 12 [21 -.5]A[9 -.5] [9 -.5] 0 0 1 [3 .5] 12A[9 -.5] [9 -.5] 0 0 1 12 [3 .5]z","sq":true};

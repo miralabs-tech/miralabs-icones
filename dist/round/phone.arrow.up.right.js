@@ -1,0 +1,1 @@
+export default {"name":"phone.arrow.up.right","tags":["appel sortant","appel émis","téléphone"],"e":"M6.5 3.5h3l1.5 4-2 1.5a10 10 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4.5 5.5a2 2 0 0 1 2-2z","p":"M15 9l5.5-5.5M16.5 3.5h4v4","cut":false};

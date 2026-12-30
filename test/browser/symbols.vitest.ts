@@ -4,9 +4,6 @@ import { describe, expect, it } from "vitest";
 import { SYMBOLS } from "../../dist/data.js";
 import { symbolToString } from "../../dist/render.js";
 
-// Décalages volontaires (badge, cornet, traits de mouvement…) : nom → tolérance x/y en unités de grille.
-const ALLOW: Record<string, [number, number]> = { "bell.badge": [1.2, 1.6], megaphone: [1, 0.8], "hand.wave": [1, 0.8], bird: [1, 0.8], "moon.stars": [0.8, 0.8] };
-
 const S = 96, U = S / 24;
 const load = (svg: string): Promise<HTMLImageElement> => new Promise((res, rej) => { const img = new Image(); img.onload = () => res(img); img.onerror = rej; img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`; });
 
@@ -27,11 +24,10 @@ describe("symboles", () => {
   for (const sym of SYMBOLS) {
     it(sym.name, async () => {
       const m = await ink(sym);
-      const [tx, ty] = ALLOW[sym.name] ?? [0.6, 0.8];
       expect(m.n, "glyphe vide").toBeGreaterThan(0);
       expect(m.x0 > 0 && m.y0 > 0 && m.x1 < S - 1 && m.y1 < S - 1, "glyphe rogné").toBe(true);
-      expect(Math.abs(m.cx), `décentré en x de ${m.cx.toFixed(2)}`).toBeLessThanOrEqual(tx);
-      expect(Math.abs(m.cy), `décentré en y de ${m.cy.toFixed(2)}`).toBeLessThanOrEqual(ty);
+      expect(Math.abs(m.cx), `décentré en x de ${m.cx.toFixed(2)}`).toBeLessThanOrEqual(0.6);
+      expect(Math.abs(m.cy), `décentré en y de ${m.cy.toFixed(2)}`).toBeLessThanOrEqual(0.8);
     });
   }
   it("noms uniques", () => {

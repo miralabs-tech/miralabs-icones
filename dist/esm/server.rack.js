@@ -1,1 +1,1 @@
-export default {"name":"server.rack","tags":["serveur","hébergement","infrastructure","cloud"],"e":"M5.5 3h13a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1 -1.5 1.5h-13a1.5 1.5 0 0 1 -1.5 -1.5v-4a1.5 1.5 0 0 1 1.5 -1.5zM5.5 14h13a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1 -1.5 1.5h-13a1.5 1.5 0 0 1 -1.5 -1.5v-4a1.5 1.5 0 0 1 1.5 -1.5z","c":"M7 6.5h1M7 17.5h1"};
+export default {"name":"server.rack","tags":["serveur","hébergement","infrastructure","cloud"],"e":"M4 10V3H17.5A2.5 2.5 0 0 1 20 5.5V10zM4 21V14H17.5A2.5 2.5 0 0 1 20 16.5V21z","c":"M7 6.5H9.5M7 17.5H9.5","sq":true};

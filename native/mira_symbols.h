@@ -76,9 +76,10 @@ MIRA_API int mira_symbol_raster_stroke(int id, float stroke_width, MiraShape sha
 typedef struct MiraOp {
   unsigned char kind;       /* 0 = fill, 1 = stroke */
   float wk, wc;             /* stroke : largeur = wk·sw + wc ; <= 0 → rien */
-  const char *d;            /* chemin SVG, grille 24, extrémités/jointures rondes, remplissage nonzero */
+  const char *d;            /* chemin SVG, grille 24, remplissage nonzero ; un nombre écrit [a k] vaut a + k·sw */
   const struct MiraOp *cut; /* formes soustraites de CETTE opération (NULL si aucune) */
   int cut_count;
+  unsigned char cap;        /* stroke : 0 = extrémités et jointures rondes ; 1 = butt, 2 = square, jointures à onglet */
 } MiraOp;
 
 typedef struct MiraSymbolRec {
@@ -115,6 +116,18 @@ static int mira__fmt_float(char *dst, float v) {
   return sprintf(dst, "%s%d.%03d", neg ? "-" : "", m / 1000, m % 1000);
 }
 
+/* Copies a path into dst, each "[a k]" replaced by a + k * sw. Returns the end of what was written. */
+static char *mira__path(char *dst, const char *d, float sw) {
+  while (*d != '\0') {
+    if (*d == '[') {
+      const char *k = strchr(d, ' ');
+      dst += mira__fmt_float(dst, (float)(nsvg__atof(d + 1) + nsvg__atof(k + 1) * sw));
+      d = strchr(k, ']') + 1;
+    } else *dst++ = *d++;
+  }
+  return dst;
+}
+
 /* Rasterise UNE opération en couverture 8 bits (cov, size×size). nanosvg ne lit que des documents :
  * on lui fabrique un <svg> minimal par opération, puis on garde le canal alpha du RGBA produit. */
 static int mira__raster_op(NSVGrasterizer *rast, const MiraOp *op, float sw, float scale, int size,
@@ -127,17 +140,16 @@ static int mira__raster_op(NSVGrasterizer *rast, const MiraOp *op, float sw, flo
     w = op->wk * sw + op->wc;
     if (w <= 0.f) { memset(cov, 0, n); return 0; }
   }
-  svg = (char *)malloc(dlen + 320);
+  svg = (char *)malloc(dlen * 2 + 320); /* "[1 1]" may grow to "12.345" */
   if (svg == NULL) return -1;
   p = svg;
   p += sprintf(p, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path d=\"");
-  memcpy(p, op->d, dlen);
-  p += dlen;
+  p = mira__path(p, op->d, sw);
   if (op->kind == 0) {
     p += sprintf(p, "\" fill=\"#fff\" stroke=\"none\"/></svg>");
   } else {
     mira__fmt_float(wbuf, w);
-    p += sprintf(p, "\" fill=\"none\" stroke=\"#fff\" stroke-width=\"%s\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", wbuf);
+    p += sprintf(p, "\" fill=\"none\" stroke=\"#fff\" stroke-width=\"%s\"%s/></svg>", wbuf, op->cap == 0 ? " stroke-linecap=\"round\" stroke-linejoin=\"round\"" : op->cap == 2 ? " stroke-linecap=\"square\"" : "");
   }
   *p = '\0';
   img = nsvgParse(svg, "px", 96.0f); /* nsvgParse modifie la chaîne : elle est à nous */

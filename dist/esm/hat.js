@@ -1,1 +1,1 @@
-export default {"name":"hat","tags":["chapeau","feutre","borsalino","couvre-chef","tenue"],"e":"M7.5 15l1-6.5A1.5 1.5 0 0 1 10 7.2h4a1.5 1.5 0 0 1 1.5 1.3l1 6.5zM3.85 15h16.3a1.35 1.35 0 0 1 1.35 1.35v0a1.35 1.35 0 0 1 -1.35 1.35h-16.3a1.35 1.35 0 0 1 -1.35 -1.35v0a1.35 1.35 0 0 1 1.35 -1.35z","c":"M7.9 12.3h8.2"};
+export default {"name":"hat","tags":["chapeau","feutre","borsalino","couvre-chef","tenue"],"e":"M7.5 15V6.5H13.5A3 3 0 0 1 16.5 9.5V15zM2.5 15H21.5V17.75H2.5z","c":"M7.5 12H16.5","sq":true};

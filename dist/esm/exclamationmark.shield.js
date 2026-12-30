@@ -1,1 +1,1 @@
-export default {"name":"exclamationmark.shield","tags":["risque","alerte de sécurité","vulnérabilité"],"e":"M12 3 4.5 6v6c0 4.5 3 7.5 7.5 9 4.5-1.5 7.5-4.5 7.5-9V6z","c":"M12 8v4.5M12 15.75v.01"};
+export default {"name":"exclamationmark.shield","tags":["risque","alerte de sécurité","vulnérabilité"],"e":"M12 3L19.5 6V9A13.35 13.35 0 0 1 12 21A13.35 13.35 0 0 1 4.5 9V6z","po":"M[12 -.5] 7L[12 -.5] [12.75 .32]L[12 .5] [12.75 -.32]L[12 .5] 7zM[12 -.55] [15 1.252]L[12 .55] [15 .548]V[15 -.352]L[12 -.55] [15 .352]z","sq":true};

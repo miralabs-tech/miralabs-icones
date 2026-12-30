@@ -1,1 +1,1 @@
-export default {"name":"printer","tags":["imprimer","imprimante"],"e":"M7 17H5a1.5 1.5 0 0 1-1.5-1.5V11A1.5 1.5 0 0 1 5 9.5h14a1.5 1.5 0 0 1 1.5 1.5v4.5A1.5 1.5 0 0 1 19 17h-2","p":"M7 9.5V4h10v5.5M7 14h10v6H7z","cut":false,"fade":"p"};
+export default {"name":"printer","tags":["imprimer","imprimante"],"e":"M7 17H3.5V9.5H18A2.5 2.5 0 0 1 20.5 12V17H17","p":"M7 9.5V4H15A2 2 0 0 1 17 6V9.5M7 14H17V20.5H7z","h":"M7 14H17V18H7z","cut":false,"fade":"p","sq":true};

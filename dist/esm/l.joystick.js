@@ -1,1 +1,1 @@
-export default {"name":"l.joystick","tags":["stick gauche","joystick","analogique","manette"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","c":"M10 9V15H14"};
+export default {"name":"l.joystick","tags":["stick gauche","joystick","analogique","manette"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","co":"M[9.9 -.5] [8.4 .32]L[9.9 -.5] [15.6 .5]L14.4 [15.6 .5]L14.4 [15.6 -.5]L[9.9 .5] [15.6 -.5]L[9.9 .5] [8.4 -.32]z","sq":true};

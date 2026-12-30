@@ -1,1 +1,1 @@
-export default {"name":"rectangle.split.3x1","tags":["tableau","kanban","trois colonnes","vue divisée"],"e":"M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1 -2.5 2.5h-13a2.5 2.5 0 0 1 -2.5 -2.5v-9a2.5 2.5 0 0 1 2.5 -2.5z","c":"M9 5v14M15 5v14"};
+export default {"name":"rectangle.split.3x1","tags":["tableau","kanban","trois colonnes","vue divisée"],"e":"M3 19V5H16A5 5 0 0 1 21 10V19z","c":"M9 5V19M15 5V19","sq":true};

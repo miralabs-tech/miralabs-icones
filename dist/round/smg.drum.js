@@ -1,0 +1,1 @@
+export default {"name":"smg.drum","tags":["thompson","tommy gun","chargeur camembert","pistolet-mitrailleur","arme"],"e":"M2.5 9.5 8 8h8v3H8l-5.5 3zM9.5 14a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z","p":"M16 9.5h6M19 9.5V13M8.25 11l-.75 3.75","cut":false};

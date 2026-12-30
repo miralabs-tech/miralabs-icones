@@ -1,1 +1,1 @@
-export default {"name":"mappin.and.ellipse","tags":["lieu","position actuelle","destination"],"e":"M12 17s-5-5-5-9a5 5 0 0 1 10 0c0 4-5 9-5 9z","c":"M10 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z","p":"M6.5 17.5C5 18.1 4 18.9 4 19.75c0 1.5 3.6 2.5 8 2.5s8-1 8-2.5c0-.85-1-1.65-2.5-2.25","cut":false,"fade":"p"};
+export default {"name":"mappin.and.ellipse","tags":["lieu","position actuelle","destination"],"e":"M12 16.5L7.9 10.61A5 5 0 1 1 16.1 10.61z","c":"M10 7.75a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z","p":"M6.5 17.2A8.25 2.75 0 1 0 17.5 17.2","cut":false,"fade":"p","sq":true};

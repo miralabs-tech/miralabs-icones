@@ -1,1 +1,1 @@
-export default {"name":"mask","tags":["masque","cagoule","visage","braquage","tenue"],"e":"M12 3a7.5 7.5 0 0 0-7.5 7.5V15c0 3.6 3.4 6 7.5 6s7.5-2.4 7.5-6v-4.5A7.5 7.5 0 0 0 12 3z","c":"M8.75 9h6.5a1.75 1.75 0 0 1 1.75 1.75v0a1.75 1.75 0 0 1 -1.75 1.75h-6.5a1.75 1.75 0 0 1 -1.75 -1.75v0a1.75 1.75 0 0 1 1.75 -1.75zM10.5 16.5h3"};
+export default {"name":"mask","tags":["masque","cagoule","visage","braquage","tenue"],"e":"M4.5 10.5A7.5 7.5 0 0 1 19.5 10.5V14.5L16.5 20.5H7.5L4.5 14.5z","c":"M8 8.75H16V12.25H8zM10 16.25H14","sq":true};

@@ -1,0 +1,1 @@
+export default {"name":"moon.stars","tags":["nuit","sommeil","mode nuit","étoiles","coucher"],"p":"M17 15.5A7 7 0 0 1 8.5 7a7 7 0 1 0 8.5 8.5z","pf":"=","f":"M17.5 3l.95 2.3 2.3.95-2.3.95-.95 2.3-.95-2.3-2.3-.95 2.3-.95zM20 10l.6 1.4L22 12l-1.4.6L20 14l-.6-1.4L18 12l1.4-.6z"};

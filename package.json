@@ -10,6 +10,7 @@
   "files": ["src", "dist", "!dist/font/codepoints.json", "!dist/font/mira-symbols.*", "adapters", "native", "LICENSE-BRANDS"],
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/esm/index.js" },
+    "./round": { "types": "./dist/index.d.ts", "default": "./dist/round/index.js" },
     "./data": { "types": "./dist/data.d.ts", "default": "./dist/data.js" },
     "./ir": { "types": "./dist/ir.d.ts", "default": "./dist/ir.js" },
     "./render": { "types": "./dist/render.d.ts", "default": "./dist/render.js" },

@@ -1,0 +1,1 @@
+export default {"name":"rifle.m4a1","tags":["m4a1","m4","carabine","fusil d'assaut","arme"],"e":"M2.5 9h3v4.5h-3zM8 8.5h7v3H8zM11.5 11.5h3L15 17h-3z","p":"M5.5 10H8M15 10h7M19 10V7.75M8.75 11.5 8 15","cut":false};

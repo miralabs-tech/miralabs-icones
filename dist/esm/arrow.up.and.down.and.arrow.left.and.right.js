@@ -1,1 +1,1 @@
-export default {"name":"arrow.up.and.down.and.arrow.left.and.right","tags":["déplacer","glisser","quatre directions","move"],"p":"M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"};
+export default {"name":"arrow.up.and.down.and.arrow.left.and.right","tags":["déplacer","glisser","quatre directions","move"],"p":"M12 3.5V20.5M3.5 12H20.5M9 6.5L12 3.5 15 6.5M9 17.5L12 20.5 15 17.5M6.5 9L3.5 12 6.5 15M17.5 9L20.5 12 17.5 15","sq":true};

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { ACCEPTED, audit } from "../scripts/audit.js";
-import { circle, SYMBOLS } from "../src/data.js";
+import { circle, out, shard, SYMBOLS } from "../src/data.js";
+import { SYMBOLS as ROUND } from "../src/data.round.js";
 
 const shown = (symbol: (typeof SYMBOLS)[number]) => audit(symbol).map((d) => `${d.kind} at ${d.at} (${d.size})`);
 
@@ -8,6 +9,7 @@ describe("the three laws of the drawings", () => {
   for (const symbol of SYMBOLS.filter((s) => !ACCEPTED[s.name])) {
     it(symbol.name, () => expect(shown(symbol)).toEqual([]));
   }
+  for (const symbol of ROUND) it(`${symbol.name} (round)`, () => expect(shown(symbol)).toEqual([]));
   for (const name of Object.keys(ACCEPTED)) {
     it(`${name} is accepted and still needs it`, () => expect(shown(SYMBOLS.find((s) => s.name === name)!)).not.toEqual([]));
   }
@@ -25,5 +27,21 @@ describe("the three laws of the drawings", () => {
     expect(kinds("M8 8h8v2.68h-8z")).toEqual([]);
     expect(kinds(`${circle(18, 15, 3.75)}M12 15l4-6.5M18 15 15.25 6`)).toEqual(["clogs"]);
     expect(kinds("M1 12h16")).toEqual(["margin"]);
+  });
+  it("sees them in the outlined strokes of a square drawing", () => {
+    const kinds = (po: string, p?: string) => audit({ name: "plus", cat: "formes", tags: [], sq: true, po, ...(p && { p }) }).map((d) => d.kind);
+    expect(kinds(out("M4 12H20") + out("M12 4V12"))).toEqual([]);
+    expect(kinds(out("M12 4V12.5", "start"), "M4 12H20")).toEqual(["sticks out"]);
+    expect(kinds(out("M12 4V11", "start"), "M4 12H20")).toEqual(["falls short"]);
+    expect(kinds(out("M12 4V10.25", "end"), "M4 12H20")).toEqual(["nearly touches"]);
+    expect(kinds(out("M1 12H16", "end"))).toEqual(["margin"]);
+    expect(kinds(out("M8 8H16V10.6H8V8"))).toEqual(["clogs"]);
+    expect(kinds(shard(12, 12), "M8 8H16V16H8z")).toEqual([]);
+    expect(kinds(shard(10.5, 10.5), "M8.5 8.5H12.5V12.5H8.5z")).toEqual(["clogs"]);
+  });
+  it("sees the white that a mitred corner takes in Bold", () => {
+    const kinds = (sq: boolean) => audit({ name: "plus", cat: "formes", tags: [], sq, p: "M6.2 4L8 8.4L9.8 4V11.6H6.2z" }).map((d) => d.kind);
+    expect(kinds(false)).toEqual([]);
+    expect(kinds(true)).toEqual(["clogs"]);
   });
 });

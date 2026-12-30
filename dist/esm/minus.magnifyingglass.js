@@ -1,1 +1,1 @@
-export default {"name":"minus.magnifyingglass","tags":["zoom arrière","réduire","loupe"],"p":"M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.1 15.1l5.4 5.4M7.5 10.5h6"};
+export default {"name":"minus.magnifyingglass","tags":["zoom arrière","réduire","loupe"],"p":"M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0zM7 10.5H14","po":"M[15.1 -.354] [15.1 .354]L[20.5 -.431] [20.5 .276]L[20.5 .431] [20.5 -.276]L[15.1 .354] [15.1 -.354]z","sq":true};

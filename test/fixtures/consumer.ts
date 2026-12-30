@@ -3,6 +3,7 @@
 
 import type { SymbolData, SymbolOptions } from "@miralabs-tech/icones";
 import { _2g, _function, _return, trash } from "@miralabs-tech/icones";
+import { trash as roundTrash } from "@miralabs-tech/icones/round";
 // @ts-expect-error the root is types + one const per symbol; runtime values live at "./ir" and "./render"
 import { symbolOps as rootSymbolOps } from "@miralabs-tech/icones";
 import { identifier, sizeStyle, SIZE_TOKENS, symbolToElement, symbolToString, symbolTree, treeToString } from "@miralabs-tech/icones/render";
@@ -11,6 +12,7 @@ import { byName, circle, SYMBOLS as ALL } from "@miralabs-tech/icones/data";
 import { MiraSymbol } from "@miralabs-tech/icones/mira-symbol";
 
 const n: "trash" = trash.name;
+const sameName: "trash" = roundTrash.name;
 const g: "2g" = _2g.name;
 const r: "return" = _return.name;
 const f: "function" = _function.name;
@@ -43,4 +45,4 @@ const mutable: SymbolData[] = ALL;
 
 const spread: SymbolData[] = [...ALL];
 
-export const used = [n, g, r, f, w, first, svg, el, tree, style, id, stroke, d, collection, maybe, seed, count, tag, bad, cat, mutable, spread, rootSymbolOps];
+export const used = [n, sameName, g, r, f, w, first, svg, el, tree, style, id, stroke, d, collection, maybe, seed, count, tag, bad, cat, mutable, spread, rootSymbolOps];

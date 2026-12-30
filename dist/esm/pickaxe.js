@@ -1,1 +1,1 @@
-export default {"name":"pickaxe","tags":["pioche","miner","minerai","creuser","outil"],"e":"M3 9.5c5-7 13-7 18 0-5-3-13-3-18 0z","p":"M12 7.25V20.5","cut":false};
+export default {"name":"pickaxe","tags":["pioche","miner","minerai","creuser","outil"],"e":"M3 10.5V9A11 11 0 0 1 21 9V10.5A15 15 0 0 0 3 10.5z","po":"M[12 -.5] 7.43L[12 -.5] [21 .32]L[12 .5] [21 -.32]L[12 .5] 7.43z","cut":false,"sq":true};

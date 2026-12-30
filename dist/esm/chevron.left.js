@@ -1,1 +1,1 @@
-export default {"name":"chevron.left","tags":["retour","précédent","gauche","flèche"],"rtl":true,"p":"M15 5 8 12l7 7"};
+export default {"name":"chevron.left","tags":["retour","précédent","gauche","flèche"],"rtl":true,"p":"M15.5 5L8.5 12 15.5 19","sq":true};

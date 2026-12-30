@@ -1,1 +1,1 @@
-export default {"name":"cloud.fog","tags":["brouillard","brume","météo"],"e":"M7 16h10.5a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.6 7.4 4.4 4.4 0 0 0 7 16z","p":"M5.5 18.75h13M8.5 21.75h7","cut":false,"fade":"p"};
+export default {"name":"cloud.fog","tags":["brouillard","brume","météo"],"e":"M2.6 16V11.75A4.4 4.4 0 0 1 6.6 7.37A6 6 0 0 1 18.2 8.06A4 4 0 0 1 17.5 16z","p":"M4.5 18.75H19.5","po":"M7.5 [21.75 .5]L[16.5 -.781] [21.75 .5]L[16.5 .781] [21.75 -.5]L7.5 [21.75 -.5]z","cut":false,"fade":"p","sq":true};

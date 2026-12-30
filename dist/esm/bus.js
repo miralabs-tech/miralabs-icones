@@ -1,1 +1,1 @@
-export default {"name":"bus","tags":["bus","transport en commun","trajet"],"e":"M6.5 3.5h11a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1 -2.5 2.5h-11a2.5 2.5 0 0 1 -2.5 -2.5v-10a2.5 2.5 0 0 1 2.5 -2.5z","c":"M4 9h16M4 14h16M8 16.5h1M15 16.5h1","p":"M7 18.5v2M17 18.5v2","cut":false};
+export default {"name":"bus","tags":["bus","transport en commun","trajet"],"e":"M4 18.5V3H14.5A5.5 5.5 0 0 1 20 8.5V18.5z","c":"M4 8H20M4 13H20M7 15.9H9M15 15.9H17","p":"M7 18.43V21M17 18.43V21","cut":false,"sq":true};

@@ -1,1 +1,1 @@
-export default {"name":"paintbrush","tags":["apparence","thème","pinceau","personnaliser","couleur"],"e":"M9.5 12.5a3 3 0 0 1 3 3c0 2.5-3 5-9 5 0-6 2.5-8 6-8z","p":"M11.36 13.14 20.5 4","cut":false};
+export default {"name":"paintbrush","tags":["apparence","thème","pinceau","personnaliser","couleur"],"e":"M3.5 20.5V18.5A6 6 0 0 1 9.5 12.5A3 3 0 0 1 12.5 15.5A5 5 0 0 1 7.5 20.5z","p":"M11.57 13.43L20.25 4.75","cut":false,"sq":true};
