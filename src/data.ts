@@ -378,7 +378,7 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
   { name: "textformat.size", cat: "texte", tags: ["taille du texte", "corps", "accessibilité", "zoom texte"], po: word("aA", 12, 12, 11, 3.5) },
   { name: "character", cat: "texte", tags: ["caractère", "lettre", "glyphe", "A"], po: word("A", 12, 12, 15) },
   { name: "text.quote", cat: "texte", tags: ["citation", "guillemets", "bloc de citation"], p: "M9.5 8A4 4 0 0 0 5.5 12V16H9.5V12H5.5M18.5 8A4 4 0 0 0 14.5 12V16H18.5V12H14.5" },
-  { name: "paragraphsign", cat: "texte", tags: ["pied-de-mouche", "paragraphe", "caractères invisibles"], f: "M12.5 [4.5 -.5]H11.25A[3.345 .5] [3.345 .5] 0 0 0 [7.905 -.5] 7.845A[3.345 .5] [3.345 .5] 0 0 0 11.25 [11.19 .5]H12.5z", po: out("M12.5 [19.5 .5]V4.5H16.25V[19.5 .5]") },
+  { name: "paragraphsign", cat: "texte", tags: ["pied-de-mouche", "paragraphe", "caractères invisibles"], po: word("¶", 12, 12, 12.8) },
 
   // ——— Fichiers & données
   { name: "doc", cat: "fichiers", tags: ["document", "fichier", "page", "vierge"], e: DOC, c: FOLD },
