@@ -2809,7 +2809,8 @@
       "rtl": false,
       "layers": [
         "p",
-        "e"
+        "e",
+        "po"
       ],
       "fill": true,
       "codepoint": "U+E094"
@@ -3164,7 +3165,6 @@
       ],
       "rtl": false,
       "layers": [
-        "p",
         "po"
       ],
       "fill": false,

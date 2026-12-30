@@ -53,20 +53,24 @@ describe("ends and joins", () => {
 
 describe("out: the outline of a stroke", () => {
   it("square ends", () => expect(out("M4 12H20")).toBe("M4 [12 .5]L20 [12 .5]L20 [12 -.5]L4 [12 -.5]z"));
-  it("ends cut along the slope, whatever the direction of the stroke", () => {
-    for (const [d, side] of [["M4 12H20", "end"], ["M4 12H20", "start"], ["M12 20V4", "end"], ["M6 6L18 18", "both"]] as const) {
+  it("ends cut along the slope, turned on a bar, whatever the direction of the stroke", () => {
+    for (const [d, side, cut] of [["M4 12H20", "end", -1 / 0.64], ["M20 12H4", "start", -1 / 0.64], ["M12 20V4", "end", -0.64], ["M6 6L18 18", "both", -0.64]] as const) {
       const at = (weight: number) => [...paths(symbolToString(square({ po: out(d, side) }), { weight }))[0]!.matchAll(/([-\d.]+) ([-\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])] as const);
       for (const weight of [1, 2.4]) {
         const [a, b, c, e] = at(weight) as [readonly [number, number], readonly [number, number], readonly [number, number], readonly [number, number]];
         const slope = ([x0, y0]: readonly [number, number], [x1, y1]: readonly [number, number]) => (y1 - y0) / (x1 - x0);
-        if (side !== "start") expect(slope(b, c)).toBeCloseTo(-0.64, 1);
-        if (side !== "end") expect(slope(a, e)).toBeCloseTo(-0.64, 1);
+        if (side !== "start") expect(slope(b, c)).toBeCloseTo(cut, 1);
+        if (side !== "end") expect(slope(a, e)).toBeCloseTo(cut, 1);
       }
     }
   });
   it("a mitred corner and concentric arcs", () => {
     expect(out("M4 20V4H20")).toBe("M[4 .5] 20L[4 .5] [4 .5]L20 [4 .5]L20 [4 -.5]L[4 -.5] [4 -.5]L[4 -.5] 20z");
     expect(out("M4 4H10A4 4 0 0 1 14 8V20")).toContain("A[4 -.5] [4 -.5] 0 0 1 [14 -.5] 8");
+  });
+  it("a slanted stroke that stops level on a bar, and an end that follows the stroke width", () => {
+    expect(out("M12 4L6 [20 -.5]", "", "end").match(/\[20 -\.5\]/g)).toHaveLength(2);
+    expect(out("M4 [4 -.5]V[20 .5]")).toBe("M[4 -.5] [4 -.5]L[4 -.5] [20 .5]L[4 .5] [20 .5]L[4 .5] [4 -.5]z");
   });
   it("refuses what would not be linear, or not be the same in both engines", () => {
     expect(() => out("M4 4H10A4 4 0 0 0 14 8")).toThrow("off its tangent");

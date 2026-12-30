@@ -77,40 +77,49 @@ export const CATEGORIES: readonly CategoryDef[] = [
   { id: "marques", label: "Évocations de marques", glyph: "cat.circle" },
 ];
 
-/** The one cut of Mira Sans: it runs along (1, -SLOPE), rising to the right. */
+/**
+ * The cut of Mira Sans goes back by SLOPE × the thickness: it runs along (1, -SLOPE) on an upright, and along
+ * (SLOPE, -1), the same one turned, on a bar.
+ */
 const SLOPE = 0.64;
 
 type Layers = Omit<SymbolData, "name" | "tags" | "rtl" | "sq">;
 type Point = readonly [x: number, y: number];
-interface Segment { from: Point; to: Point; start: Point; end: Point; arc?: { r: number; large: number; turn: 1 | -1 } }
+/** A point that follows the stroke width: a + k·sw. */
+interface Place { a: Point; k: Point }
+interface Segment { from: Place; to: Place; start: Point; end: Point; arc?: { r: Point; large: number; turn: 1 | -1 } }
+type Ends = "" | "start" | "end" | "both";
 
 const trim = (n: number, digits: number): string => String(+n.toFixed(digits)).replace(/^(-?)0\./, "$1.");
 /** A number of a path that follows the stroke width: a + k·sw. */
 const lin = (a: number, k: number): string => (Math.abs(k) < 0.0005 ? trim(a, 3) : `[${trim(a, 3)} ${trim(k, 3)}]`);
+const numbers = (args: string): Point[] => (args.match(/\[[^\]]+\]|-?(?:\d*\.)?\d+/g) ?? []).map((n) => (n[0] === "[" ? (n.slice(1, -1).split(" ").map(Number) as [number, number]) : [Number(n), 0]));
 
-function lines(d: string): Segment[][] {
+function lines(d: string, sw: number): Segment[][] {
   const all: Segment[][] = [];
-  let at: Point = [0, 0];
+  const spot = ({ a, k }: Place): Point => [a[0] + k[0] * sw, a[1] + k[1] * sw];
+  let last: Place = { a: [0, 0], k: [0, 0] };
   for (const [, cmd, args] of d.matchAll(/([MLHVA])([^MLHVA]*)/g)) {
-    const n = args.trim().split(/[\s,]+/).map(Number);
+    const n = numbers(args), place = (x: Point, y: Point): Place => ({ a: [x[0], y[0]], k: [x[1], y[1]] });
     if (cmd === "M") {
-      at = [n[0], n[1]];
+      last = place(n[0], n[1]);
       all.push([]);
     } else if (cmd === "A") {
-      const [r, , , large, sweep, x, y] = n;
-      const dx = x - at[0], dy = y - at[1], chord = Math.hypot(dx, dy), turn = sweep ? 1 : -1;
+      const to = place(n[5], n[6]), at = spot(last), [x, y] = spot(to), r = n[0][0] + n[0][1] * sw, large = n[3][0], turn = n[4][0] ? 1 : -1;
+      const dx = x - at[0], dy = y - at[1], chord = Math.hypot(dx, dy);
       if (chord > 1.95 * r) throw new Error(`write a half turn as two quarters: a rounded radius moves its centre, in ${d}`);
-      const rise = Math.sqrt(r * r - (chord * chord) / 4) * (large === sweep ? -1 : 1);
+      const rise = Math.sqrt(r * r - (chord * chord) / 4) * (large === n[4][0] ? -1 : 1);
       const cx = (at[0] + x) / 2 - (dy / chord) * rise, cy = (at[1] + y) / 2 + (dx / chord) * rise;
       const tangent = (p: Point): Point => [(-turn * (p[1] - cy)) / r, (turn * (p[0] - cx)) / r];
-      all.at(-1)!.push({ from: at, to: [x, y], start: tangent(at), end: tangent([x, y]), arc: { r, large, turn } });
-      at = [x, y];
+      all.at(-1)!.push({ from: last, to, start: tangent(at), end: tangent([x, y]), arc: { r: n[0], large, turn } });
+      last = to;
     } else {
       for (let i = 0; i < n.length; i += cmd === "L" ? 2 : 1) {
-        const to: Point = cmd === "L" ? [n[i], n[i + 1]] : cmd === "H" ? [n[i], at[1]] : [at[0], n[i]];
-        const l = Math.hypot(to[0] - at[0], to[1] - at[1]), u: Point = [(to[0] - at[0]) / l, (to[1] - at[1]) / l];
-        all.at(-1)!.push({ from: at, to, start: u, end: u });
-        at = to;
+        const x: Point = [last.a[0], last.k[0]], y: Point = [last.a[1], last.k[1]];
+        const to = cmd === "L" ? place(n[i], n[i + 1]) : cmd === "H" ? place(n[i], y) : place(x, n[i]);
+        const [p, q] = [spot(last), spot(to)], l = Math.hypot(q[0] - p[0], q[1] - p[1]), u: Point = [(q[0] - p[0]) / l, (q[1] - p[1]) / l];
+        all.at(-1)!.push({ from: last, to, start: u, end: u });
+        last = to;
       }
     }
   }
@@ -118,13 +127,14 @@ function lines(d: string): Segment[][] {
 }
 
 /**
- * The outline of open strokes (absolute M L H V A), every vertex linear in the stroke width, its ends square or
- * cut along the slope. An arc meets its neighbours on their tangent, and is cut only where its radius runs along
- * the slope: elsewhere the vertices would not be linear.
+ * The outline of open strokes (absolute M L H V A, numbers [a k] allowed), every vertex linear in the stroke width.
+ * Its ends are square, cut by the slope (`cut`), or level, as a slanted stroke stops on a bar (`level`). An arc meets
+ * its neighbours on their tangent, and is cut only within 20° of its radius: further, the vertices would not be linear.
+ * Directions are read at the width `sw`.
  * @internal
  */
-export function out(d: string, cut: "" | "start" | "end" | "both" = ""): string {
-  return lines(d).map((line) => {
+export function out(d: string, cut: Ends = "", level: Ends = "", sw = 1): string {
+  return lines(d, sw).map((line) => {
     const vertex = (i: number, side: 1 | -1): string => {
       const before = line[i - 1], after = line[i], p = after ? after.from : before.to;
       let v: Point;
@@ -134,19 +144,20 @@ export function out(d: string, cut: "" | "start" | "end" | "both" = ""): string 
         if ((before.arc || after.arc) && dot < 0.9999) throw new Error(`arc off its tangent in ${d}`);
         v = [(a[0] + b[0]) / (1 + dot), (a[1] + b[1]) / (1 + dot)];
       } else {
-        const u = after ? after.start : before.end;
+        const u = after ? after.start : before.end, here = (ends: Ends) => ends === "both" || ends === (after ? "start" : "end");
         v = [-u[1], u[0]];
-        if (cut === "both" || cut === (after ? "start" : "end")) {
-          const across = v[0] - SLOPE * v[1];
-          if ((after ?? before).arc && Math.abs(across) < Math.hypot(1, SLOPE) - 0.001) throw new Error(`arc cut off the slope in ${d}`);
-          v = [1 / across, -SLOPE / across];
+        if (here(level)) v = [1 / v[0], 0];
+        else if (here(cut)) {
+          const along: Point = Math.abs(u[0]) > Math.abs(u[1]) + 0.01 ? [SLOPE, -1] : [1, -SLOPE], across = v[0] * along[0] + v[1] * along[1];
+          if ((after ?? before).arc && Math.abs(across) < 0.94 * Math.hypot(1, SLOPE)) throw new Error(`arc cut off the slope in ${d}`);
+          v = [along[0] / across, along[1] / across];
         }
       }
-      return `${lin(p[0], (side * v[0]) / 2)} ${lin(p[1], (side * v[1]) / 2)}`;
+      return `${lin(p.a[0], p.k[0] + (side * v[0]) / 2)} ${lin(p.a[1], p.k[1] + (side * v[1]) / 2)}`;
     };
     const step = ({ arc }: Segment, to: number, side: 1 | -1): string => {
       if (!arc) return `L${vertex(to, side)}`;
-      const turn = side * arc.turn, r = lin(arc.r, -turn / 2);
+      const turn = side * arc.turn, r = lin(arc.r[0], arc.r[1] - turn / 2);
       return `A${r} ${r} 0 ${arc.large} ${(turn + 1) / 2} ${vertex(to, side)}`;
     };
     const there = line.map((s, i) => step(s, i + 1, 1)), back = line.map((s, i) => step(s, i, -1)).reverse();
@@ -160,52 +171,63 @@ export function shard(x: number, y: number, on: "middle" | "foot" | "top" = "mid
   return `M${lin(x, -wide / 2)} ${lin(y, top + high + lean)}L${lin(x, wide / 2)} ${lin(y, top + high - lean)}V${lin(y, top - lean)}L${lin(x, -wide / 2)} ${lin(y, top + lean)}z`;
 }
 
-/** The corner of two outlined strokes, filled up to a chosen edge where a mitre would be a spike: offsets in stroke widths, turning as `out` does. */
-const corner = (x: number, y: number, ...offsets: Point[]): string => `M${offsets.map(([dx, dy]) => `${lin(x, dx)} ${lin(y, dy)}`).join("L")}z`;
-
-/** Where a stroke at 45° comes down on the start of a foot. */
-const FOOT: readonly Point[] = [[-0.354, -0.354], [-0.65, -0.057], [-0.65, 0.5], [0, 0.5], [0, 0]];
-
-/** Outlines at a share of the stroke width: small figures that stay open in Bold. */
+/** Outlines at a share of the stroke width: small letters that stay open in Bold. */
 const lighter = (d: string, share: number): string => d.replace(/\[(\S+) ([^\]]+)\]/g, (_, a, k) => lin(Number(a), Number(k) * share));
 
-type Stroke = readonly [path: string, cut?: "start" | "end"];
-/** Letters and figures on a 4 × 6 box: strokes, the point of a foot, and areas written as they are. */
-const GLYPHS: Readonly<Record<string, readonly (Stroke | Point | string)[]>> = {
-  1: ["M.6 [1.28 1.187]L2.6 [0 1.187]V0L.6 1.28z", ["M2.6 0V6", "start"]],
-  2: [["M.11 1.25A1.9 1.9 0 0 1 1.9 0A1.9 1.9 0 0 1 3.244 3.244L.49 6"], ["M.49 6H4"], [0.49, 6]],
-  3: [["M.49 .99A1.5 1.5 0 0 1 1.9 0A1.5 1.5 0 0 1 3.4 1.5A1.5 1.5 0 0 1 1.9 3H.9"], ["M1.9 3A1.5 1.5 0 0 1 3.4 4.5A1.5 1.5 0 0 1 1.9 6A1.5 1.5 0 0 1 .49 5.01"]],
-  4: [["M3 0V6", "start"], ["M3 1L0 4"], ["M0 4H4"], [0, 4]],
-  5: [["M3.5 0H.5V2.6H1.7A1.7 1.7 0 0 1 3.4 4.3A1.7 1.7 0 0 1 1.7 6A1.7 1.7 0 0 1 .1 4.88", "start"]],
-  G: [["M3.685 .922A2 2 0 0 0 2 0A2 2 0 0 0 0 2V4A2 2 0 0 0 2 6A2 2 0 0 0 4 4V3.25H2.25"]],
-  L: [["M0 0V6H3.75", "start"]],
-  T: [["M0 0H4", "start"], ["M2 0V6"]],
-  E: [["M3.75 0H0V6H3.75"], ["M0 3H3", "end"]],
-  A: [["M0 6V0H2.1A1.9 1.9 0 0 1 4 1.9V6"], ["M0 3.6H4"]],
-  B: [["M0 3H2.2A1.5 1.5 0 0 0 3.7 1.5A1.5 1.5 0 0 0 2.2 0H0V6H2.3A1.5 1.5 0 0 0 3.8 4.5A1.5 1.5 0 0 0 2.3 3"]],
-  R: [["M0 6V0H2.15A1.55 1.55 0 0 1 3.7 1.55A1.55 1.55 0 0 1 2.15 3.1H0"], ["M1.5 3.1A2.2 2.2 0 0 1 3.7 5.3V6"]],
-  X: [["M0 0A2 2 0 0 0 0.509 1.333L3.491 4.667A2 2 0 0 1 4 6"], ["M4 0A2 2 0 0 1 3.491 1.333L0.509 4.667A2 2 0 0 0 0 6"]],
-  Y: [["M0 0V1.6A2 2 0 0 0 2 3.6A2 2 0 0 0 4 1.6V0"], ["M2 3.6V6"]],
-  Z: [["M0 0H4", "start"], ["M4 0L0 6"], ["M0 6H4"], "M[4 .416] [0 .277]V[0 -.5]H4V0z", "M[0 -.416] [6 -.277]V[6 .5]H0V6z"],
+/** The foot of a stroked letter, half a stroke past its line as the edge of a bar is: two square corners, back to back. */
+const foot = (x: number, y: number): string => `M${trim(x - 0.05, 2)} ${y}H${x}V${y - 1}M${trim(x + 0.05, 2)} ${y}H${x}V${y - 1}`;
+
+type Stroke = readonly [path: string, cut?: Ends, level?: Ends];
+/**
+ * Letters and figures of Mira Sans SemiBold (generator/glyphs, in mira-sans), in squares of one stroke: the width between
+ * the outer centre lines, which are 5.5 squares apart in height, then the strokes, or an area written as it is.
+ * The ink of every letter ends half a stroke outside that box, on its four sides and at every weight: a square end is
+ * written [5.5 .5], a cut one [0 -.18] (0.5 - SLOPE / 2). A level end lands with its corner on the edge of its bar.
+ */
+const GLYPHS: Readonly<Record<string, readonly [width: number, ...parts: (Stroke | string)[]]>> = {
+  1: [1.25, "M[0 -.5] [.8 1.14]L1.25 [0 .82]V[0 -.18]L[0 -.5] [.8 .14]z", ["M1.25 [0 -.18]V[5.5 .5]", "start"]],
+  2: [3.5, ["M-.0789 1.0009A2.1713 2.1713 0 0 1 1.75 0A1.75 1.75 0 0 1 3.5 1.75V1.8055A.9625 .9625 0 0 1 3.1616 2.5382L[0 .2711] [5.5 -.5]", "", "end"], ["M[0 -.5] 5.5H[3.5 .5]"]],
+  3: [3.5, ["M-.0789 1.0009A2.1713 2.1713 0 0 1 1.75 0H1.9375A1.3125 1.3125 0 0 1 3.25 1.3125A1.3125 1.3125 0 0 1 1.9375 2.625H1.25"], ["M1.25 2.625H2.0625A1.4375 1.4375 0 0 1 3.5 4.0625A1.4375 1.4375 0 0 1 2.0625 5.5H1.75A2.1713 2.1713 0 0 1 -.0789 4.4991"]],
+  4: [3.75, ["M[0 .0989] [4.25 -.5]L[3 -.5361] [0 .1631]", "end", "start"], ["M[0 -.5] 4.25H[3.75 .5]"], ["M3 [0 -.18]V[5.5 .5]", "start"]],
+  5: [3.5, ["M[3.25 .18] 0H0V2.5H2A1.5 1.5 0 0 1 3.5 4A1.5 1.5 0 0 1 2 5.5H1.75A2.1713 2.1713 0 0 1 -.0789 4.4991", "start"]],
+  A: [4, ["M0 [5.5 .5]V0H2A2 2 0 0 1 4 2V[5.5 .5]"], ["M0 4H4"]],
+  B: [3.75, ["M0 0H2.1875A1.3125 1.3125 0 0 1 3.5 1.3125A1.3125 1.3125 0 0 1 2.1875 2.625H0"], ["M0 2.625H2.3125A1.4375 1.4375 0 0 1 3.75 4.0625A1.4375 1.4375 0 0 1 2.3125 5.5H0"], ["M0 [0 -.5]V[5.5 .5]"]],
+  E: [3, ["M[3 .5] 0H0V5.5H[3 .5]"], ["M0 2.625H[2.75 .18]", "end"]],
+  G: [4.25, ["M4.1709 1.5506A2.125 2.125 0 0 0 2.125 0A2.125 2.125 0 0 0 0 2.125V3.375A2.125 2.125 0 0 0 2.125 5.5A2.125 2.125 0 0 0 4.25 3.375V[3.25 -.5]", "start"], ["M2.25 3.25H4.25"]],
+  L: [2.75, ["M0 [0 -.18]V5.5H[2.75 .5]", "start"]],
+  R: [3.75, ["M0 [5.5 .5]V0H2.25A1.5 1.5 0 0 1 3.75 1.5A1.5 1.5 0 0 1 2.25 3H0"], ["M0 3H1.5A2.25 2.25 0 0 1 3.75 5.25V[5.5 .5]"]],
+  S: [3.5, ["M3.5789 1.0009A2.1713 2.1713 0 0 0 1.75 0H1.3125A1.3125 1.3125 0 0 0 0 1.3125A1.3125 1.3125 0 0 0 1.3125 2.625H2.0625A1.4375 1.4375 0 0 1 3.5 4.0625A1.4375 1.4375 0 0 1 2.0625 5.5H1.75A2.1713 2.1713 0 0 1 -.0789 4.4991"]],
+  T: [4, ["M[0 -.18] 0H[4 .5]", "start"], ["M2 0V[5.5 .5]"]],
+  U: [4, ["M0 [0 -.5]V3.5A2 2 0 0 0 2 5.5H4V[0 -.5]"]],
+  X: [4,
+    ["M0 [5.5 .5]A[.7127 1.4254] [.7127 1.4254] 0 0 1 [.1562 .3123] [5.0548 -.3904]L[3.8438 -.3123] [.4452 .3904]A[.7127 1.4254] [.7127 1.4254] 0 0 0 4 [0 -.5]"],
+    ["M4 [5.5 .5]A[.7127 1.4254] [.7127 1.4254] 0 0 0 [3.8438 -.3123] [5.0548 -.3904]L[.1562 .3123] [.4452 .3904]A[.7127 1.4254] [.7127 1.4254] 0 0 1 0 [0 -.5]"]],
+  Y: [4, ["M0 [0 -.5]V1A2 2 0 0 0 2 3A2 2 0 0 0 4 1V[0 -.5]"], ["M2 3V[5.5 .5]"]],
+  Z: [3.5, ["M[0 .1177] [5.5 -.5]L[3.5 -.1177] [0 .5]", "", "both"], ["M[0 -.18] 0H[3.5 .5]", "start"], ["M[0 -.5] 5.5H[3.5 .5]"]],
 };
 
-/** A word in outlined strokes: its top left, its scale and the space between two boxes. */
-function word(text: string, x: number, y: number, k: number, gap = 1.4): string {
-  return [...text].map((letter, i) => {
-    const left = x + i * (4 + gap) * k, across = (n: number) => +(left + n * k).toFixed(3), down = (n: number) => +(y + n * k).toFixed(3);
-    const moved = (n: string, to: (n: number) => number) => (n[0] === "[" ? n.replace(/[^[ ]+/, (a) => String(to(Number(a)))) : to(Number(n)));
+/** Every label that `word` wrote, with the outline of each of its letters: `bun run audit` measures their ink. @internal */
+export const WORDS: Map<string, readonly string[]> = new Map();
+
+/** A word in outlined strokes, the middle of its ink at (x, y): `high` between its top and bottom centre lines, `gap` between two letters, `share` of the stroke. */
+function word(text: string, x: number, y: number, high: number, gap = 2.5, share = 1): string {
+  const k = high / 5.5;
+  let left = x - ([...text].reduce((sum, letter) => sum + GLYPHS[letter][0] * k, 0) + gap * (text.length - 1)) / 2;
+  const letters = [...text].map((letter) => {
+    const [width, ...parts] = GLYPHS[letter], from = left;
+    const across = ([a, by]: Point) => lin(from + a * k, by), down = ([a, by]: Point) => lin(y + (a - 2.75) * k, by), size = ([a, by]: Point) => lin(a * k, by);
     const placed = (d: string) => d.replace(/([MLHVA])([^MLHVAz]*)/g, (_, cmd: string, args: string) => {
-      const n = args.match(/\[[^\]]+\]|[-.\d]+/g)!;
-      if (cmd === "H") return `H${moved(n[0], across)}`;
-      if (cmd === "V") return `V${moved(n[0], down)}`;
-      if (cmd === "A") return `A${Number(n[0]) * k} ${Number(n[1]) * k} 0 ${n[3]} ${n[4]} ${moved(n[5], across)} ${moved(n[6], down)}`;
-      return `${cmd}${moved(n[0], across)} ${moved(n[1], down)}`;
+      const n = numbers(args);
+      if (cmd === "H") return `H${across(n[0])}`;
+      if (cmd === "V") return `V${down(n[0])}`;
+      if (cmd === "A") return `A${size(n[0])} ${size(n[1])} 0 ${n[3][0]} ${n[4][0]} ${across(n[5])} ${down(n[6])}`;
+      return `${cmd}${across(n[0])} ${down(n[1])}`;
     });
-    return GLYPHS[letter].map((part) => {
-      if (typeof part === "string") return placed(part);
-      return typeof part[0] === "number" ? corner(across(part[0]), down(part[1] as number), ...FOOT) : out(placed(part[0]), part[1] as Stroke[1]);
-    }).join("");
-  }).join("");
+    left += width * k + gap;
+    return lighter(parts.map((part) => (typeof part === "string" ? placed(part) : out(placed(part[0]), part[1], part[2], k))).join(""), share);
+  });
+  WORDS.set(letters.join(""), letters);
+  return letters.join("");
 }
 
 /** A disc of radius r + k·sw. @internal */
@@ -253,12 +275,10 @@ const PINS = out("M8 5.57V2.75", "end") + out("M16 5.57V2.75", "end"), MONTH = s
 const BATTERY = { e: surface(2.5, 7.5, 19.5, 16.5), p: "M21.75 10.5V13.5", cut: false }, CHARGE = "M5 14.25V9.75H15.5A1.5 1.5 0 0 1 17 11.25V14.25z";
 const [SAND_TOP, SAND_FOOT, PLATES] = ["M7.5 3.5H16.5V7L12 12 7.5 7z", "M7.5 20.5H16.5V17L12 12 7.5 17z", "M6 3.5H18M6 20.5H18"];
 const CUBE = "M12 3L20 7.5V16.5L12 21 4 16.5V7.5z", FACES = "M4 7.5L12 12 20 7.5M12 12V21";
-const FIGURES = lighter([
-  "M2.75 [3.28 1.187]L4.75 [2 1.187]V2L2.75 3.28z", out("M4.75 2V6.75", "start"),
-  out("M2.5 9.5H4.65A1.5 1.5 0 0 1 5.71 12.06L3.27 14.5"), out("M3.27 14.5H6.75"), corner(3.27, 14.5, ...FOOT),
-  out("M2.5 17.4H5.7"), out("M5.7 17.4L4.3 19.25"), out("M4.3 19.25H4.75A1.5 1.5 0 0 1 6.25 20.75A1.5 1.5 0 0 1 4.75 22.25H2.5"),
-  corner(5.7, 17.4, [0, -0.5], [0, 0], [0.399, 0.302], [0.65, -0.031], [0.65, -0.5]), corner(4.3, 19.25, [-0.399, -0.302], [-0.5, -0.168], [-0.5, 0.5], [0, 0.5], [0, 0]),
-].join(""), 0.8);
+const FIGURES = ["1", "2", "3"].map((figure, i) => word(figure, 4.25, 4.5 + 7.5 * i, 5.25, 0, 0.75)).join("");
+/** The A of a text and its a, stroked, 11 and 7.5 high on one foot. */
+const CAPITAL = (x: number): string => `M${x} 17.5V6.5H${x + 4}A4 4 0 0 1 ${x + 8} 10.5V17.5M${x} 14.5H${x + 8}${foot(x, 17.5)}${foot(x + 8, 17.5)}`;
+const SMALL = (x: number): string => `M${trim(x - 0.16, 2)} 11.86A4.05 4.05 0 0 1 ${x + 3.25} 10A3.25 3.25 0 0 1 ${x + 6.5} 13.25V17.5H${x + 1.75}A1.75 1.75 0 0 1 ${x} 15.75A1.75 1.75 0 0 1 ${x + 1.75} 14H${x + 6.5}`;
 const DOOR = "V14H12.25A2 2 0 0 1 14.25 16V";
 const BACK = "M9.5 17H4V4H11.5A3.5 3.5 0 0 1 15 7.5V8.5";
 const BOX = "M8.5 10H5V21H19V13.5A3.5 3.5 0 0 0 15.5 10";
@@ -269,8 +289,8 @@ const SPEAKER = "M3.5 9H7L12 5V19L7 15H3.5z", MIC = "M9 5.5A3 3 0 0 1 15 5.5V11.
 const RECTANGLE = surface(3, 5, 21, 19), PAD = "M4.9 5H15.38A4.5 4.5 0 0 1 19.8 8.66L21.75 19H18L15.25 14.75H8.75L6 19H2.25z";
 /** The n of the typeface for a trigger, its u (the n turned half round) for a bumper. */
 const TRIGGER = surface(4, 5, 20, 18.5), BUMPER = "M20 5.5V19H8.5A4.5 4.5 0 0 1 4 14.5V5.5z";
-const trigger = (label: string): Layers => ({ e: TRIGGER, co: lighter(word(label, 6.75, 8.75, 1, 2.5), 0.85) }), bumper = (label: string): Layers => ({ e: BUMPER, co: lighter(word(label, 6.75, 9.25, 1, 2.5), 0.85) });
-const button = (letter: string, x = 9.6): Layers => ({ e: CIRCLE, co: word(letter, x, 8.4, 1.2) });
+const trigger = (label: string): Layers => ({ e: TRIGGER, co: word(label, 12, 11.75, 5.75, 2.75, 0.85) }), bumper = (label: string): Layers => ({ e: BUMPER, co: word(label, 12, 12.25, 5.75, 2.75, 0.85) });
+const button = (letter: string): Layers => ({ e: CIRCLE, co: word(letter, 12, 12, 7.2) });
 const cloud = (base: number): string => `M2.6 ${base}V${base - 4.25}A4.4 4.4 0 0 1 6.6 ${trim(base - 8.63, 2)}A6 6 0 0 1 18.2 ${trim(base - 7.94, 2)}A4 4 0 0 1 17.5 ${base}z`;
 const CLOUD = cloud(18.5), CLOUD_HIGH = cloud(16), CLOUD_LOW = "M2.7 20.5V16.7A3.8 3.8 0 0 1 6.1 12.92A5.25 5.25 0 0 1 16.1 13.55A3.5 3.5 0 0 1 15.5 20.5z";
 const DPAD = "M9 3H15V9H21V15H15V21H9V15H3V9H9z";
@@ -361,10 +381,10 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
   { name: "minus.magnifyingglass", cat: "actions", tags: ["zoom arrière", "réduire", "loupe"], p: `${LENS}M7 10.5H14`, po: HANDLE },
 
   // ——— Texte & mise en page
-  { name: "bold", cat: "texte", tags: ["gras", "texte", "format", "graisse"], p: "M7 4.5H12.5A3.5 3.5 0 0 1 12.5 11.5H7zM7 11.5H13.5A4 4 0 0 1 13.5 19.5H7z" },
+  { name: "bold", cat: "texte", tags: ["gras", "texte", "format", "graisse"], p: "M7 4.5H12.97A3.58 3.58 0 0 1 12.97 11.66H7zM7 11.66H13.31A3.92 3.92 0 0 1 13.31 19.5H7z" },
   { name: "italic", cat: "texte", tags: ["italique", "texte", "format", "oblique"], p: "M9.25 4.5H16.75M7.25 19.5H14.75M13.5 4.5L10.5 19.5" },
-  { name: "underline", cat: "texte", tags: ["souligné", "texte", "format"], p: "M4.5 20H19.5", po: out("M6.5 3.5V10A5.5 5.5 0 0 0 12 15.5A5.5 5.5 0 0 0 17.5 10V3.5") },
-  { name: "strikethrough", cat: "texte", tags: ["barré", "texte", "format", "rayer"], p: "M4.5 12H19.5", po: out("M16 5.5H10.75A3.25 3.25 0 0 0 7.5 8.75A3.25 3.25 0 0 0 10.75 12", "start") + out("M13.25 12A3.25 3.25 0 0 1 16.5 15.25A3.25 3.25 0 0 1 13.25 18.5H8", "end") },
+  { name: "underline", cat: "texte", tags: ["souligné", "texte", "format"], p: "M4.5 20H19.5", po: word("U", 12, 9.5, 12) },
+  { name: "strikethrough", cat: "texte", tags: ["barré", "texte", "format", "rayer"], p: "M4.5 12H19.5", po: word("S", 12, 12.3, 13) },
   { name: "pencil", cat: "texte", tags: ["modifier", "éditer", "crayon", "écrire", "renommer"], e: "M4 20L5 15.5 15.5 5 19 8.5 8.5 19z", c: "M13 7.5L16.5 11" },
   { name: "link", cat: "texte", tags: ["lien", "url", "hyperlien", "attacher"], po: out("M9.46 13.33A4 4 0 0 0 15.66 14L18.49 11.17A4 4 0 0 0 18.49 5.51A4 4 0 0 0 12.83 5.51L11.65 6.69", "start") + out("M14.54 10.67A4 4 0 0 0 8.34 10L5.51 12.83A4 4 0 0 0 5.51 18.49A4 4 0 0 0 11.17 18.49L12.35 17.31", "start") },
   { name: "text.alignleft", cat: "texte", tags: ["aligner à gauche", "paragraphe", "alignement"], rtl: true, p: "M3.5 6H20.5M3.5 10H14.5M3.5 14H20.5", po: out("M3.5 18H13", "end") },
@@ -375,9 +395,9 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
   { name: "list.number", cat: "texte", tags: ["liste numérotée", "numéros", "ordonnée"], rtl: true, p: "M10.5 4.5H21M10.5 12H21", po: FIGURES + out("M10.5 19.5H18.5", "end") },
   { name: "increase.indent", cat: "texte", tags: ["augmenter le retrait", "indenter", "décaler"], rtl: true, p: "M3.5 6H20.5M10.5 10H20.5M10.5 14H20.5M3.5 9.25L6.25 12 3.5 14.75", po: out("M3.5 18H17", "end") },
   { name: "decrease.indent", cat: "texte", tags: ["diminuer le retrait", "désindenter"], rtl: true, p: "M3.5 6H20.5M10.5 10H20.5M10.5 14H20.5M7 9.25L4.25 12 7 14.75", po: out("M3.5 18H17", "end") },
-  { name: "textformat", cat: "texte", tags: ["police", "style de texte", "Aa", "typographie"], p: "M3.5 18.25V6H7.5A4 4 0 0 1 11.5 10V18.25M3.5 13H11.5M15 10.25A2.75 2.75 0 0 1 20.5 11.5V17.5H17.25A2.13 2.13 0 0 1 17.25 13.25H20.5" },
-  { name: "textformat.size", cat: "texte", tags: ["taille du texte", "corps", "accessibilité", "zoom texte"], p: "M12.5 18.25V6H16.5A4 4 0 0 1 20.5 10V18.25M12.5 13H20.5M3.5 10.25A2.75 2.75 0 0 1 9 11.5V17.5H5.75A2.13 2.13 0 0 1 5.75 13.25H9" },
-  { name: "character", cat: "texte", tags: ["caractère", "lettre", "glyphe", "A"], p: "M6 19.5V4.5H12.5A5.5 5.5 0 0 1 18 10V19.5M6 13.5H18" },
+  { name: "textformat", cat: "texte", tags: ["police", "style de texte", "Aa", "typographie"], p: CAPITAL(3) + SMALL(14.5) },
+  { name: "textformat.size", cat: "texte", tags: ["taille du texte", "corps", "accessibilité", "zoom texte"], p: CAPITAL(13) + SMALL(3) },
+  { name: "character", cat: "texte", tags: ["caractère", "lettre", "glyphe", "A"], p: `M6.55 19.5V4.5H12A5.45 5.45 0 0 1 17.45 9.95V19.5M6.55 15.41H17.45${foot(6.55, 19.5)}${foot(17.45, 19.5)}` },
   { name: "text.quote", cat: "texte", tags: ["citation", "guillemets", "bloc de citation"], p: "M9.5 8A4 4 0 0 0 5.5 12V16H9.5V12H5.5M18.5 8A4 4 0 0 0 14.5 12V16H18.5V12H14.5" },
   { name: "paragraphsign", cat: "texte", tags: ["pied-de-mouche", "paragraphe", "caractères invisibles"], p: "M18 4H10A3.75 3.75 0 0 0 10 11.5H11", po: out("M11 4V20", "end") + out("M15 4V20", "end") },
 
@@ -450,9 +470,9 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
   { name: "receipt", cat: "commerce", tags: ["reçu", "ticket", "facture", "note"], e: "M5.5 20.5V3.5H14A4.5 4.5 0 0 1 18.5 8V20.5L16.33 19 14.17 20.5 12 19 9.83 20.5 7.67 19z", c: "M9 8.5H14M9 12H15", co: out("M9 15.5H12", "end") },
   { name: "wallet.pass", cat: "commerce", tags: ["portefeuille", "carte", "pass", "billets"], e: surface(3.5, 4.5, 20.5, 19.5), c: "M3.5 9.5H20.5M14.5 14.5H17.5" },
   { name: "storefront", cat: "commerce", tags: ["boutique", "magasin", "commerce", "vitrine"], e: "M4 9.87V20.5H20V9.87", p: "M16.5 8A2.25 2.25 0 0 0 21 8V7L19 3.5H5L3 7V8A2.25 2.25 0 0 0 7.5 8M7.5 8A2.25 2.25 0 0 0 12 8M12 8A2.25 2.25 0 0 0 16.5 8", c: `M9.75 20.5${DOOR}20.5`, cut: false, fade: "e" },
-  { name: "dollarsign.circle", cat: "commerce", tags: ["dollar", "prix", "monnaie", "coût"], e: CIRCLE, po: out("M15 8H10.9A2 2 0 0 0 8.9 10A2 2 0 0 0 10.9 12H13.1A2 2 0 0 1 15.1 14A2 2 0 0 1 13.1 16H9", "both") + out("M12 5.5V8") + out("M12 16V18.5") },
+  { name: "dollarsign.circle", cat: "commerce", tags: ["dollar", "prix", "monnaie", "coût"], e: CIRCLE, po: word("S", 12, 12, 8) + out("M12 5.5V8") + out("M12 16V18.5") },
   { name: "eurosign.circle", cat: "commerce", tags: ["euro", "prix", "monnaie", "coût"], e: CIRCLE, p: "M16 8.6A4.6 4.6 0 1 0 16 15.4M6.75 10.75H13.5M6.75 13.25H13.5" },
-  { name: "bitcoinsign.circle", cat: "commerce", tags: ["bitcoin", "crypto", "cryptomonnaie", "BTC"], e: CIRCLE, p: "M9 7.5H12.75A2 2 0 0 1 12.75 11.5H9zM9 11.5H13.25A2.25 2.25 0 0 1 13.25 16H9zM10.5 5.75V7.5M13 5.75V7.5M10.5 16V17.75M13 16V17.75" },
+  { name: "bitcoinsign.circle", cat: "commerce", tags: ["bitcoin", "crypto", "cryptomonnaie", "BTC"], e: CIRCLE, p: "M10.5 5.75V7.75M13 5.75V7.75M10.5 16.25V18.25M13 16.25V18.25", po: word("B", 12, 12, 8.5) },
   { name: "chart.candlestick", cat: "commerce", tags: ["bourse", "trading", "chandeliers", "cours", "marché"], e: "M5 8H8V14H5zM10.5 5H13.5V12H10.5zM16 10H19V17H16z", p: "M6.5 4.5V8.07M6.5 13.93V18M12 2V5.07M12 11.93V15.5M17.5 6.5V10.07M17.5 16.93V21", cut: false },
   { name: "chart.line.downtrend.xyaxis", cat: "commerce", tags: ["baisse", "perte", "tendance", "cours"], p: "M7.5 7L11 12 14 9 19 16M14.75 16H19V11.75", po: out("M4 4V20H20", "start") },
 
@@ -474,12 +494,12 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
   { name: "wifi.slash", cat: "appareils", tags: ["hors ligne", "pas de réseau", "déconnecté"], p: "M2.5 9A14 14 0 0 1 21.5 9M5.5 12.5A9.5 9.5 0 0 1 18.5 12.5M8.5 16A5 5 0 0 1 11.75 14.58M4 4L20 20", po: disc(12, 19.25, 0.35, 0.5) },
   { name: "bluetooth", cat: "appareils", tags: ["sans fil", "appairage", "casque", "connexion"], p: "M7 7.5L17 16 12 20V4L17 8 7 16.5" },
   { name: "cellularbars", cat: "appareils", tags: ["réseau mobile", "signal", "barres", "réception"], e: "M2.75 20V15.5H5.5V20zM8 20V12H10.75V20zM13.25 20V8.5H16V20zM18.5 20V4.5H21.25V20z" },
-  { name: "edge", cat: "appareils", tags: ["réseau", "EDGE", "2G", "données mobiles"], p: "M16.5 5.5H8V18.5H16.5", po: out("M8 12H14.5", "end") },
-  { name: "2g", cat: "appareils", tags: ["réseau", "2G", "données mobiles", "GPRS"], po: word("2G", 4.5, 7.2, 1.6) },
-  { name: "3g", cat: "appareils", tags: ["réseau", "3G", "données mobiles", "UMTS"], po: word("3G", 4.5, 7.2, 1.6) },
-  { name: "4g", cat: "appareils", tags: ["réseau", "4G", "données mobiles"], po: word("4G", 4.5, 7.2, 1.6) },
-  { name: "5g", cat: "appareils", tags: ["réseau", "5G", "données mobiles"], po: word("5G", 4.5, 7.2, 1.6) },
-  { name: "lte", cat: "appareils", tags: ["réseau", "LTE", "4G", "données mobiles"], po: word("LTE", 2.75, 8.7, 1.1, 2.4) },
+  { name: "edge", cat: "appareils", tags: ["réseau", "EDGE", "2G", "données mobiles"], po: word("E", 12, 12, 13) },
+  { name: "2g", cat: "appareils", tags: ["réseau", "2G", "données mobiles", "GPRS"], po: word("2G", 12, 12, 9.6, 3.5) },
+  { name: "3g", cat: "appareils", tags: ["réseau", "3G", "données mobiles", "UMTS"], po: word("3G", 12, 12, 9.6, 3.5) },
+  { name: "4g", cat: "appareils", tags: ["réseau", "4G", "données mobiles"], po: word("4G", 12, 12, 9.6, 3.5) },
+  { name: "5g", cat: "appareils", tags: ["réseau", "5G", "données mobiles"], po: word("5G", 12, 12, 9.6, 3.5) },
+  { name: "lte", cat: "appareils", tags: ["réseau", "LTE", "4G", "données mobiles"], po: word("LTE", 12, 12, 6.6, 3.15) },
   { name: "cpu", cat: "appareils", tags: ["processeur", "puce", "calcul", "performances"], e: surface(6, 6, 18, 18), c: surface(9.5, 9.5, 14.5, 14.5), p: "M9 6.07V3M12 6.07V3M15 6.2V3M9 21V17.93M12 21V17.93M15 21V17.93M6.07 9H3M6.07 12H3M6.07 15H3M21 9H17.8M21 12H17.93M21 15H17.93", cut: false },
   { name: "memorychip", cat: "appareils", tags: ["mémoire", "RAM", "composant"], e: surface(4, 6, 20, 16), co: [8, 12, 16].map((x) => out(`M${x} 9.5V12.75`, "end")).join(""), p: "M6.5 15.93V19M10.17 15.93V19M13.83 15.93V19M17.5 15.93V19", cut: false },
   { name: "sdcard", cat: "appareils", tags: ["carte SD", "stockage", "mémoire"], e: surface(6, 3.5, 18, 20.5), co: [9, 12, 15].map((x) => out(`M${x} 7V10`, "end")).join("") },
@@ -632,14 +652,14 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
   { name: "dpad.left", cat: "manette", tags: ["d-pad gauche", "direction gauche", "appuyé"], e: DPAD, f: "M3 9H[9 .5]V15H3z", h: arm(-1, 0) },
   { name: "dpad.right", cat: "manette", tags: ["d-pad droite", "direction droite", "appuyé"], e: DPAD, f: "M[15 -.5] 9H21V15H[15 -.5]z", h: arm(1, 0) },
   { name: "a.circle", cat: "manette", tags: ["bouton a", "confirmer", "valider", "manette"], ...button("A") },
-  { name: "b.circle", cat: "manette", tags: ["bouton b", "retour", "annuler", "manette"], ...button("B", 9.75) },
+  { name: "b.circle", cat: "manette", tags: ["bouton b", "retour", "annuler", "manette"], ...button("B") },
   { name: "x.circle", cat: "manette", tags: ["bouton x", "action", "manette", "xbox"], ...button("X") },
   { name: "y.circle", cat: "manette", tags: ["bouton y", "action secondaire", "manette"], ...button("Y") },
   { name: "triangle.circle", cat: "manette", tags: ["bouton triangle", "playstation", "manette"], e: CIRCLE, c: "M12 7.5L16 14.5H8z" },
   { name: "square.circle", cat: "manette", tags: ["bouton carré", "playstation", "manette"], e: CIRCLE, c: "M8.5 8.5H15.5V15.5H8.5z" },
   { name: "circle.circle", cat: "manette", tags: ["bouton rond", "playstation", "manette"], e: CIRCLE, c: circle(12, 12, 3.75) },
-  { name: "l.joystick", cat: "manette", tags: ["stick gauche", "joystick", "analogique", "manette"], ...button("L", 9.9) },
-  { name: "r.joystick", cat: "manette", tags: ["stick droit", "joystick", "analogique", "manette"], ...button("R", 9.75) },
+  { name: "l.joystick", cat: "manette", tags: ["stick gauche", "joystick", "analogique", "manette"], ...button("L") },
+  { name: "r.joystick", cat: "manette", tags: ["stick droit", "joystick", "analogique", "manette"], ...button("R") },
   { name: "l1.rectangle.roundedbottom", cat: "manette", tags: ["L1", "gâchette", "bouton d'épaule", "manette"], ...bumper("L1") },
   { name: "r1.rectangle.roundedbottom", cat: "manette", tags: ["R1", "gâchette", "bouton d'épaule", "manette"], ...bumper("R1") },
   { name: "l2.rectangle.roundedtop", cat: "manette", tags: ["L2", "gâchette", "bouton d'épaule", "manette"], ...trigger("L2") },
