@@ -360,3 +360,13 @@ theorem check_sound (d : Drawing) (ends : List (EndProof × EndProof)) (h : chec
 /-- info: 'check_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms check_sound
+
+/-- The same drawing keeps laws 2 and 3 when its strokes have flat ends. -/
+theorem check_sound_flat (d : Drawing) (ends : List (EndProof × EndProof)) (h : check d ends = true) :
+    FlatLawful d where
+  whites q hq l hl w hw := ((check_sound d ends h).whites q hq l hl w hw).mono_right (flatInk_subset w l)
+  margins l hl w hw x hx := (check_sound d ends h).margins l hl w hw x (flatInk_subset w l hx)
+
+/-- info: 'check_sound_flat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms check_sound_flat

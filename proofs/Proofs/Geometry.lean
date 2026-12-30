@@ -1,3 +1,6 @@
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Proofs.Laws
 
 /-!
@@ -148,3 +151,22 @@ theorem Piece.real_after (k : Piece) (s : ℚ) (t : ℝ) : (k.after s).real t = 
 
 theorem Piece.real_at_zero (k : Piece) : k.real 0 = k.a.real := by simp [Piece.real]
 theorem Piece.real_at_one (k : Piece) : k.real 1 = k.d.real := by simp [Piece.real]
+
+/-! ## A flat tip -/
+
+/-- `Piece.speed` is the derivative of the curve, as its name says. -/
+theorem Piece.hasDerivAt (k : Piece) (t : ℝ) : HasDerivAt k.real (k.speed t) t := by
+  have h1 : HasDerivAt (fun t : ℝ => 1 - t) (-1) t := by simpa using (hasDerivAt_id t).const_sub 1
+  have h0 := hasDerivAt_id t
+  have := ((((h1.pow 3).smul_const k.a.real).add
+    ((((h1.pow 2).const_mul 3).mul h0).smul_const k.b.real)).add
+    (((h1.const_mul 3).mul (h0.pow 2)).smul_const k.c.real)).add ((h0.pow 3).smul_const k.d.real)
+  refine this.congr_deriv ?_
+  simp only [Piece.speed, Pi.pow_apply, id]
+  push_cast
+  module
+
+/-- A flat tip paints nothing that a round one of the same width does not. -/
+theorem flatInk_subset (w : ℝ) (l : Line) : flatInk w l ⊆ ink w l.real := by
+  rintro x ⟨i, k, t, hk, ht, -, hx⟩
+  exact ⟨k.real t, ⟨i, k, t, hk, ht, trivial, rfl⟩, hx⟩
