@@ -88,8 +88,39 @@ export function shard(x: number, y: number, on: "middle" | "foot" | "top" = "mid
 /** The corner of two outlined strokes, filled up to a chosen edge where a mitre would be a spike: offsets in stroke widths, turning as `out` does. */
 const corner = (x: number, y: number, ...offsets: Point[]): string => `M${offsets.map(([dx, dy]) => `${lin(x, dx)} ${lin(y, dy)}`).join("L")}z`;
 
+/** Where a stroke at 45° comes down on the start of a foot. */
+const FOOT: readonly Point[] = [[-0.354, -0.354], [-0.65, -0.057], [-0.65, 0.5], [0, 0.5], [0, 0]];
+
 /** Outlines at a share of the stroke width: small figures that stay open in Bold. */
 const lighter = (d: string, share: number): string => d.replace(/\[(\S+) ([^\]]+)\]/g, (_, a, k) => lin(Number(a), Number(k) * share));
+
+type Stroke = readonly [path: string, cut?: "start" | "end"];
+/** Letters and figures on a 4 × 6 box: strokes, and the point of a foot. */
+const GLYPHS: Readonly<Record<string, readonly (Stroke | Point)[]>> = {
+  2: [["M.11 1.25A1.9 1.9 0 0 1 1.9 0A1.9 1.9 0 0 1 3.244 3.244L.49 6"], ["M.49 6H4"], [0.49, 6]],
+  3: [["M.49 .99A1.5 1.5 0 0 1 1.9 0A1.5 1.5 0 0 1 3.4 1.5A1.5 1.5 0 0 1 1.9 3H.9"], ["M1.9 3A1.5 1.5 0 0 1 3.4 4.5A1.5 1.5 0 0 1 1.9 6A1.5 1.5 0 0 1 .49 5.01"]],
+  4: [["M3 0V6", "start"], ["M3 1L0 4"], ["M0 4H4"], [0, 4]],
+  5: [["M3.5 0H.5V2.6H1.7A1.7 1.7 0 0 1 3.4 4.3A1.7 1.7 0 0 1 1.7 6A1.7 1.7 0 0 1 .1 4.88", "start"]],
+  G: [["M3.685 .922A2 2 0 0 0 2 0A2 2 0 0 0 0 2V4A2 2 0 0 0 2 6A2 2 0 0 0 4 4V3.25H2.25"]],
+  L: [["M0 0V6H3.75", "start"]],
+  T: [["M0 0H4", "start"], ["M2 0V6"]],
+  E: [["M3.75 0H0V6H3.75"], ["M0 3H3", "end"]],
+};
+
+/** A word in outlined strokes: its top left, its scale and the space between two boxes. */
+function word(text: string, x: number, y: number, k: number, gap = 1.4): string {
+  return [...text].map((letter, i) => {
+    const left = x + i * (4 + gap) * k, across = (n: number) => +(left + n * k).toFixed(3), down = (n: number) => +(y + n * k).toFixed(3);
+    const placed = (d: string) => d.replace(/([MLHVA])([^MLHVA]*)/g, (_, cmd: string, args: string) => {
+      const n = args.trim().split(/\s+/).map(Number);
+      if (cmd === "H") return `H${across(n[0])}`;
+      if (cmd === "V") return `V${down(n[0])}`;
+      if (cmd === "A") return `A${n[0] * k} ${n[1] * k} 0 ${n[3]} ${n[4]} ${across(n[5])} ${down(n[6])}`;
+      return `${cmd}${across(n[0])} ${down(n[1])}`;
+    });
+    return GLYPHS[letter].map((part) => (typeof part[0] === "number" ? corner(across(part[0]), down(part[1] as number), ...FOOT) : out(placed(part[0]), part[1] as Stroke[1]))).join("");
+  }).join("");
+}
 
 /** A disc of radius r + k·sw. */
 export function disc(x: number, y: number, r: number, k: number): string {
@@ -99,7 +130,7 @@ export function disc(x: number, y: number, r: number, k: number): string {
 
 /** A square of half side a + k·sw, for the modules of a code. */
 export const block = (x: number, y: number, a: number, k: number): string =>
-  `M${lin(x - a, -k)} ${lin(y - a, -k)}H${lin(x + a, k)}V${lin(y + a, k)}H${lin(x - a, -k)}z`;
+  `M${lin(x - a, -k)} ${lin(y - a, -k)}V${lin(y + a, k)}H${lin(x + a, k)}V${lin(y - a, -k)}z`;
 
 /** A surface: square corners and one arch, top right, of a third of the short side rounded up to the half grid. */
 export function surface(x0: number, y0: number, x1: number, y1: number, r: number = Math.ceil((2 * Math.min(x1 - x0, y1 - y0)) / 3) / 2): string {
@@ -129,9 +160,16 @@ const PLUS = "M12 7.5V16.5M7.5 12H16.5", CROSS = "M8.5 8.5L15.5 15.5M15.5 8.5L8.
 const FOLDER = "M3.5 19.5V5.5H9.5L12 8H16.5A4 4 0 0 1 20.5 12V19.5z", TRAY = "M4 13H8.5L10 15.5H14L15.5 13H20V20H4z";
 const EXIT = "M14 17V20.5H4V3.5H10.5A3.5 3.5 0 0 1 14 7";
 const LENS = circle(10.5, 10.5, 6.5), HANDLE = out("M15.1 15.1L20.5 20.5", "end");
+const PHONE = "M4.5 3.5H9.5L11 7.5 9 9A12.75 12.75 0 0 0 15 15L16.5 13 20.5 14.5V19.5A16 16 0 0 1 4.5 3.5z", SLASH = "M3.5 3.5L20.5 20.5";
+const BELL = "M6 15V10A6 6 0 0 1 18 10V15L19.5 17.5H4.5zM9.75 17.5V18A2.25 2.25 0 0 0 14.25 18V17.5";
+const VIDEO = `${surface(3.5, 6.5, 15.5, 17.5)}M15.5 10.5L20.5 8V16L15.5 13.5z`;
+const PINS = out("M8 5.57V2.75", "end") + out("M16 5.57V2.75", "end"), MONTH = surface(3.5, 5.5, 20.5, 20.5);
+const BATTERY = { e: surface(2.5, 7.5, 19.5, 16.5), p: "M21.75 10.5V13.5", cut: false }, CHARGE = "M5 14.25V9.75H15.5A1.5 1.5 0 0 1 17 11.25V14.25z";
+const [SAND_TOP, SAND_FOOT, PLATES] = ["M7.5 3.5H16.5V7L12 12 7.5 7z", "M7.5 20.5H16.5V17L12 12 7.5 17z", "M6 3.5H18M6 20.5H18"];
+const CUBE = "M12 3L20 7.5V16.5L12 21 4 16.5V7.5z", FACES = "M4 7.5L12 12 20 7.5M12 12V21";
 const FIGURES = lighter([
   "M2.75 [3.28 1.187]L4.75 [2 1.187]V2L2.75 3.28z", out("M4.75 2V6.75", "start"),
-  out("M2.5 9.5H4.65A1.5 1.5 0 0 1 5.71 12.06L3.27 14.5"), out("M3.27 14.5H6.75"), corner(3.27, 14.5, [-0.354, -0.354], [-0.65, -0.057], [-0.65, 0.5], [0, 0.5], [0, 0]),
+  out("M2.5 9.5H4.65A1.5 1.5 0 0 1 5.71 12.06L3.27 14.5"), out("M3.27 14.5H6.75"), corner(3.27, 14.5, ...FOOT),
   out("M2.5 17.4H5.7"), out("M5.7 17.4L4.3 19.25"), out("M4.3 19.25H4.75A1.5 1.5 0 0 1 6.25 20.75A1.5 1.5 0 0 1 4.75 22.25H2.5"),
   corner(5.7, 17.4, [0, -0.5], [0, 0], [0.399, 0.302], [0.65, -0.031], [0.65, -0.5]), corner(4.3, 19.25, [-0.399, -0.302], [-0.5, -0.168], [-0.5, 0.5], [0, 0.5], [0, 0]),
 ].join(""), 0.8);
@@ -170,14 +208,14 @@ const DRAWINGS: Partial<Record<SymbolName, Layers>> = {
   "square.and.arrow.down": { e: BOX, po: out("M12 3.5V16", "start") + out("M8.5 12.5L12 16L15.5 12.5"), keep: true, fade: "e" },
   paperplane: { e: "M20.5 3.5L4 10.25 10.65 13.35 13.75 20z", p: "M10.65 13.35L16.5 7.5", fade: "p" },
   envelope: { e: surface(3.5, 5, 20.5, 19), c: "M3.5 5L12 13.5 19.04 6.46" },
-  bell: { e: "M6 15V10A6 6 0 0 1 18 10V15L19.5 17.5H4.5zM9.75 17.5V18A2.25 2.25 0 0 0 14.25 18V17.5" },
+  bell: { e: BELL },
   "bubble.left": { e: "M3.5 19.5V4.5H15.5A5 5 0 0 1 20.5 9.5V16H8.97z" },
-  phone: { p: "M4.5 3.5H9.5L11 7.5 9 9A12.75 12.75 0 0 0 15 15L16.5 13 20.5 14.5V19.5A16 16 0 0 1 4.5 3.5z", pf: "=" },
+  phone: { p: PHONE, pf: "=" },
   person: { e: `${circle(12, 7.5, 4)}M4.5 20.5A7.5 7.5 0 0 1 19.5 20.5z` },
   "person.2": { e: `${circle(9, 8, 3.5)}M2.5 19.5A6.5 6.5 0 0 1 15.5 19.5z`, p: "M15.5 4.5A3.5 3.5 0 0 1 15.5 11.5M17.55 13.86A6 6 0 0 1 21.5 19.5V[19.5 .5]", keep: true, fade: "p" },
-  calendar: { e: surface(3.5, 5.5, 20.5, 20.5), c: "M3.5 10.5H20.5", po: out("M8 5.5V2.75", "end") + out("M16 5.5V2.75", "end"), cut: false },
+  calendar: { e: MONTH, c: "M3.5 10.5H20.5", po: PINS, cut: false },
   clock: { e: CIRCLE, co: out("M12 7V12.5L15.5 14.75", "start") },
-  lock: { e: surface(5, 10.5, 19, 20.5), p: "M8 10.5V7.5A4 4 0 0 1 16 7.5V10.5", cut: false, fade: "p" },
+  lock: { e: surface(5, 10.5, 19, 20.5), p: "M8 10.57V7.5A4 4 0 0 1 16 7.5V10.57", cut: false, fade: "p" },
   eye: { e: "M2.5 12A10.75 10.75 0 0 1 21.5 12A10.75 10.75 0 0 1 2.5 12z", p: circle(12, 12, 3) },
   star: { p: star(8.25, 12.9), pf: star(9, 12.9) },
   heart: { p: "M12 19.25L5.64 12.89A4.5 4.5 0 0 1 12 6.52A4.5 4.5 0 0 1 18.36 12.89z", pf: "=" },
@@ -280,6 +318,108 @@ const DRAWINGS: Partial<Record<SymbolName, Layers>> = {
   printer: { e: "M7 17H3.5V9.5H18A2.5 2.5 0 0 1 20.5 12V17H17", p: "M7 9.5V4H15A2 2 0 0 1 17 6V9.5M7 14H17V20.5H7z", h: "M7 14H17V18H7z", cut: false, fade: "p" },
   qrcode: { e: surface(3.5, 3.5, 10.5, 10.5) + surface(13.5, 3.5, 20.5, 10.5) + surface(3.5, 13.5, 10.5, 20.5), co: block(7, 7, 0.1, 0.5) + block(17, 7, 0.1, 0.5) + block(7, 17, 0.1, 0.5), p: "M12.75 13.5H17V17M17 20.5H20.5V17", po: block(20.5, 13.5, 0, 0.5) + block(13.5, 20.5, 0, 0.5), cut: false },
   barcode: { p: "M3.5 5.5V18.5M7 5.5V18.5M9.5 5.5V18.5M13 5.5V18.5M16.5 5.5V18.5M20.5 5.5V18.5" },
+
+  "envelope.open": { e: "M3.5 20V10L12 4 20.5 10V20z", c: "M3.5 10L12 16 20.5 10" },
+  "bubble.left.and.bubble.right": { e: "M3.5 15.38V3.5H12A3.5 3.5 0 0 1 15.5 7V12.5H8z", p: "M17.75 8.5H18A2.5 2.5 0 0 1 20.5 11V20.38L16 17.5H9.5V15", cut: false, fade: "p" },
+  video: { e: VIDEO },
+  "video.slash": { e: VIDEO, p: SLASH, keep: true },
+  at: { p: `${circle(12, 12, 4)}M16 8V13.5A2.5 2.5 0 0 0 21 13.5V12A9 9 0 1 0 17.5 19.1` },
+  number: { p: "M9.5 4L7.5 20M16.5 4L14.5 20M4.5 9H20.5M3.5 15H19.5" },
+  "bell.badge": { e: BELL, f: circle(19.5, 4.25, 1.75) },
+  "bell.slash": { e: BELL, p: SLASH, keep: true },
+  megaphone: { e: "M3.5 8.5H8L17 4V20L8 15.5H3.5z", p: "M8 15.43V20.5H11.5V17.18M19.5 9A4.5 4.5 0 0 1 19.5 15", cut: false, fade: "p" },
+  "antenna.radiowaves.left.and.right": { p: "M12 11.35V20M6.5 5A7.8 7.8 0 0 0 6.5 16M17.5 5A7.8 7.8 0 0 1 17.5 16M9 7.5A4.3 4.3 0 0 0 9 13.5M15 7.5A4.3 4.3 0 0 1 15 13.5", po: disc(12, 10.5, 0.85, 0.5) },
+  headset: { e: "M4 11.5H8V18.5H4zM16 11.5H20V18.5H16z", p: "M4 11.57V11A8 8 0 0 1 20 11V11.57", po: out("M18 18.43V21.5H13", "end"), cut: false, fade: "p" },
+  headphones: { e: "M4 13H8V20H4zM16 13H20V20H16z", p: "M4 13.07V12A8 8 0 0 1 20 12V13.07", cut: false, fade: "p" },
+  "phone.down": { p: "M2.5 12.25A11.53 11.53 0 0 1 21.5 12.25V16.75L16.25 15.25V12.35A7.7 7.7 0 0 0 7.75 12.35V15.25L2.5 16.75z", pf: "=" },
+  "phone.arrow.down.left": { e: PHONE, po: out("M20.5 3.5L15 9") + out("M15 4.5V9H19.5"), cut: false },
+  "phone.arrow.up.right": { e: PHONE, po: out("M15 9L20.5 3.5") + out("M16 3.5H20.5V8"), cut: false },
+
+  creditcard: { e: surface(2.5, 5, 21.5, 19), c: "M2.5 10H21.5M6 15H10.5" },
+  banknote: { e: surface(2.5, 6, 21.5, 18), c: `${circle(12, 12, 3)}M5.25 12H6.75M17.25 12H18.75` },
+  cart: { po: out("M3 4.5H5.5L7.9 15H18.5L20.5 7.5H6.19", "start") + disc(9.5, 19.5, 0.65, 0.5) + disc(17, 19.5, 0.65, 0.5) },
+  bag: { e: "M6 8.5H18L19 21H5z", p: "M9 11V7A3 3 0 0 1 15 7V11", cut: false, fade: "p" },
+  tag: { e: "M3.5 3.5H12L20.75 12.25 12.25 20.75 3.5 12z", co: disc(8, 8, 0.35, 0.5) },
+  percent: { e: circle(7.5, 7.5, 2.5) + circle(16.5, 16.5, 2.5), p: "M18 6L6 18", cut: false },
+  gift: { e: "M4.5 11H19.5V20.5H4.5z", c: "M12 11V20.5", p: "M3 7.5H21V11H3zM12 7.5V11M12 7.5A4.5 4.5 0 0 0 7.5 3V7.5M12 7.5A4.5 4.5 0 0 1 16.5 3V7.5", cut: false, fade: "e" },
+  receipt: { e: "M5.5 20.5V3.5H14A4.5 4.5 0 0 1 18.5 8V20.5L16.33 19 14.17 20.5 12 19 9.83 20.5 7.67 19z", c: "M9 8.5H14M9 12H15", co: out("M9 15.5H12", "end") },
+  "wallet.pass": { e: surface(3.5, 4.5, 20.5, 19.5), c: "M3.5 9.5H20.5M14.5 14.5H17.5" },
+  storefront: { e: "M4 9.87V20.5H20V9.87", p: "M16.5 8A2.25 2.25 0 0 0 21 8V7L19 3.5H5L3 7V8A2.25 2.25 0 0 0 7.5 8M7.5 8A2.25 2.25 0 0 0 12 8M12 8A2.25 2.25 0 0 0 16.5 8", c: `M9.75 20.5${DOOR}20.5`, cut: false, fade: "e" },
+  "dollarsign.circle": { e: CIRCLE, po: out("M15 8H10.9A2 2 0 0 0 8.9 10A2 2 0 0 0 10.9 12H13.1A2 2 0 0 1 15.1 14A2 2 0 0 1 13.1 16H9", "both") + out("M12 5.5V8") + out("M12 16V18.5") },
+  "eurosign.circle": { e: CIRCLE, p: "M16 8.6A4.6 4.6 0 1 0 16 15.4M6.75 10.75H13.5M6.75 13.25H13.5" },
+  "bitcoinsign.circle": { e: CIRCLE, p: "M9 7.5H12.75A2 2 0 0 1 12.75 11.5H9zM9 11.5H13.25A2.25 2.25 0 0 1 13.25 16H9zM10.5 5.75V7.5M13 5.75V7.5M10.5 16V17.75M13 16V17.75" },
+  "chart.candlestick": { e: "M5 8H8V14H5zM10.5 5H13.5V12H10.5zM16 10H19V17H16z", p: "M6.5 4.5V8.07M6.5 13.93V18M12 2V5.07M12 11.93V15.5M17.5 6.5V10.07M17.5 16.93V21", cut: false },
+  "chart.line.downtrend.xyaxis": { p: "M7.5 7L11 12 14 9 19 16M14.75 16H19V11.75", po: out("M4 4V20H20", "start") },
+  piggybank: { e: "M10 6.5H14.5L18 4.25V8.25L20 10.75H21.5V15H19.6L17.5 17.25V20H14V18.5H10V20H6.5V17.4A6 6 0 0 1 10 6.5z", c: "M9.5 9.5H12.5", co: disc(16.5, 11.75, 0.2, 0.5), p: "M4.5 10A2 2 0 0 1 2.5 8", cut: false },
+
+  iphone: { e: surface(6, 2.5, 18, 21.5), c: "M10 5.5H14" },
+  ipad: { e: surface(3.5, 3, 20.5, 21), c: "M10.5 18H13.5" },
+  laptopcomputer: { e: surface(4, 5, 20, 16), p: "M2 19.5H22", cut: false },
+  desktopcomputer: { e: surface(3, 4, 21, 16), p: "M12 15.93V20M7.5 20H16.5", cut: false },
+  watch: { e: surface(7, 6, 17, 18, 2.5), p: "M9.5 6.07V3H14.5V6.07M9.5 17.93V21H14.5V17.93", cut: false },
+  keyboard: { e: surface(2.5, 6.5, 21.5, 17.5), c: "M8 15H16", co: [9.5, 12.25].flatMap((y) => [6.25, 10.08, 13.92, 17.75].map((x) => block(x, y, 0.1, 0.45))).join("") },
+  computermouse: { e: "M7 9A5 5 0 0 1 17 9V15A5 5 0 0 1 7 15z", co: out("M12 4V8.5", "end") },
+  "battery.100": { ...BATTERY, f: CHARGE },
+  "battery.50": { ...BATTERY, f: "M5 9.75H11V14.25H5z", h: "M12 9.75H17V14.25H12z" },
+  "battery.25": { ...BATTERY, f: "M5 9.75H8V14.25H5z", h: "M9 9.75H17V14.25H9z" },
+  "battery.100.bolt": { ...BATTERY, f: CHARGE, h: "M12.5 8.25L8.25 12.75H10.75L9.5 15.75L13.75 11.25H11.25z" },
+  bolt: { p: "M10 3.5H16.5L14 9.5H18.5L8.5 19 10 13.5H6z", pf: "M9.49 2.75L17.63 2.75L15.13 8.75L20.38 8.75L7.07 21.39L9.02 14.25L4.89 14.25z" },
+  power: { p: "M12 3V12M7.05 7.05A7 7 0 1 0 16.95 7.05" },
+  wifi: { p: "M2.5 9A14 14 0 0 1 21.5 9M5.5 12.5A9.5 9.5 0 0 1 18.5 12.5M8.5 16A5 5 0 0 1 15.5 16", po: disc(12, 19.25, 0.35, 0.5) },
+  "wifi.slash": { p: "M2.5 9A14 14 0 0 1 21.5 9M5.5 12.5A9.5 9.5 0 0 1 18.5 12.5M8.5 16A5 5 0 0 1 11.75 14.58M4 4L20 20", po: disc(12, 19.25, 0.35, 0.5) },
+  bluetooth: { p: "M7 7.5L17 16 12 20V4L17 8 7 16.5" },
+  cellularbars: { e: "M2.75 20V15.5H5.5V20zM8 20V12H10.75V20zM13.25 20V8.5H16V20zM18.5 20V4.5H21.25V20z" },
+  edge: { p: "M16.5 5.5H8V18.5H16.5", po: out("M8 12H14.5", "end") },
+  "2g": { po: word("2G", 4.5, 7.2, 1.6) },
+  "3g": { po: word("3G", 4.5, 7.2, 1.6) },
+  "4g": { po: word("4G", 4.5, 7.2, 1.6) },
+  "5g": { po: word("5G", 4.5, 7.2, 1.6) },
+  lte: { po: word("LTE", 2.75, 8.7, 1.1, 2.4) },
+  cpu: { e: surface(6, 6, 18, 18), c: surface(9.5, 9.5, 14.5, 14.5), p: "M9 6.07V3M12 6.07V3M15 6.2V3M9 21V17.93M12 21V17.93M15 21V17.93M6.07 9H3M6.07 12H3M6.07 15H3M21 9H17.8M21 12H17.93M21 15H17.93", cut: false },
+  memorychip: { e: surface(4, 6, 20, 16), co: [8, 12, 16].map((x) => out(`M${x} 9.5V12.75`, "end")).join(""), p: "M6.5 15.93V19M10.17 15.93V19M13.83 15.93V19M17.5 15.93V19", cut: false },
+  sdcard: { e: surface(6, 3.5, 18, 20.5), co: [9, 12, 15].map((x) => out(`M${x} 7V10`, "end")).join("") },
+  airplane: { p: "M10.5 9V4.5A1.5 1.5 0 0 1 13.5 4.5V9L21 13.5V16L13.5 13.5V17.5L15.5 19V21L12 20 8.5 21V19L10.5 17.5V13.5L3 16V13.5z", pf: "=" },
+  tv: { e: surface(3, 5, 21, 17), p: "M8 20.5H16", cut: false },
+  powerplug: { e: "M6.5 7.5H17.5V11A5.5 5.5 0 0 1 6.5 11z", po: out("M9 3V7.57", "start") + out("M15 3V7.57", "start") + out("M12 16.43V21", "end"), cut: false },
+
+  alarm: { e: circle(12, 13, 7.5), co: out("M12 8.75V13.25L14.75 15", "start"), p: "M4.75 5.75L7.75 2.75M19.25 5.75L16.25 2.75", cut: false },
+  timer: { e: circle(12, 13.5, 7.5), co: out("M12 9.25V14.25", "start"), p: "M9.5 3H14.5M12 3V6.07", cut: false },
+  hourglass: { e: SAND_TOP + SAND_FOOT, p: PLATES, cut: false },
+  "hourglass.bottomhalf.filled": { e: SAND_TOP + SAND_FOOT, f: SAND_FOOT, h: "M9.25 5H14.75V6.4L12 9.45 9.25 6.4z", p: PLATES, cut: false },
+  "calendar.badge.plus": { e: MONTH, c: "M3.5 10.5H20.5M12 12.75V18.25M9.25 15.5H14.75", po: PINS, cut: false },
+  "calendar.badge.clock": { e: circle(17, 17, 4.5), c: "M17 14.75V17L18.75 18.1", p: "M11 20.5H3.5V5.5H15.5A5 5 0 0 1 20.5 10.5H3.5", po: PINS, pf: `M3.5 5.5V9.75H20.44A5 5 0 0 0 15.5 5.5zM3.5 11.25V20.5H20.5V11.25z${PINS}`, fade: "p" },
+  "clock.arrow.circlepath": { po: out("M4.22 11.2V12A7.78 7.78 0 1 0 6.5 6.5", "start") + out("M6.5 2.25V6.5H10.5") + out("M12 8.25V12.5L15 14.4", "start") },
+
+  "questionmark.circle": { e: CIRCLE, po: out("M9.67 8.31A2.75 2.75 0 0 1 12.25 6.5A2.75 2.75 0 0 1 15 9.25A2.75 2.75 0 0 1 12.25 12H12V13.5", "end") + shard(12, 15.5, "top", 1.1, 0.9) },
+  "exclamationmark.circle": { e: CIRCLE, po: out("M12 7V12.75", "end") + shard(12, 15, "top", 1.1, 0.9) },
+  "ellipsis.circle": { e: CIRCLE, po: [8, 12, 16].map((x) => disc(x, 12, 0.25, 0.5)).join("") },
+  nosign: { e: CIRCLE, p: "M5.64 5.64L18.36 18.36", keep: true },
+  lightbulb: { e: "M9.5 16.5V14.45A6 6 0 1 1 14.5 14.45V16.5z", p: "M9.5 19H14.5M10.75 21.5H13.25", cut: false, fade: "p" },
+  gauge: { p: "M4.5 17A8 8 0 1 1 19.5 17M12.39 16.36L15 12", po: disc(12, 17, 0.75, 0.5) },
+  "progress.indicator": { po: out("M12 3A9 9 0 0 0 3 12A9 9 0 0 0 12 21A9 9 0 0 0 21 12V11.5", "end") },
+
+  "chevron.left.forwardslash.chevron.right": { p: "M8 7L3 12 8 17M16 7L21 12 16 17M14 4L10 20" },
+  curlybraces: { p: "M9.25 4H8.5A2.5 2.5 0 0 0 6 6.5V9.75A2.25 2.25 0 0 1 3.75 12M2.4 12H3.75A2.25 2.25 0 0 1 6 14.25V17.5A2.5 2.5 0 0 0 8.5 20H9.25M14.75 4H15.5A2.5 2.5 0 0 1 18 6.5V9.75A2.25 2.25 0 0 0 20.25 12M21.6 12H20.25A2.25 2.25 0 0 0 18 14.25V17.5A2.5 2.5 0 0 1 15.5 20H14.75" },
+  "arrow.triangle.branch": { e: circle(6, 4.5, 2.5) + circle(6, 19.5, 2.5) + circle(18, 8, 2.5), p: "M6 6.93V17.07M18 10.43A6 6 0 0 1 12 16.5H6", cut: false },
+  "arrow.triangle.merge": { e: circle(6, 4.5, 2.5) + circle(18, 4.5, 2.5) + circle(12, 19.5, 2.5), p: "M6 6.93V9.5A4 4 0 0 0 10 13.5H14A4 4 0 0 0 18 9.5V6.93M12 13.5V17.07", cut: false },
+  "arrow.triangle.pull": { e: circle(6, 4.5, 2.5) + circle(6, 19.5, 2.5) + circle(18, 19.5, 2.5), p: "M6 6.93V17.07M13 4.5H15.5A2.5 2.5 0 0 1 18 7V17.07M15.5 2L13 4.5 15.5 7", cut: false },
+  "point.3.connected.trianglepath.dotted": { e: circle(12, 5, 2.5) + circle(5, 18.5, 2.5) + circle(19, 18.5, 2.5), p: "M10.88 7.16L6.12 16.34M13.12 7.16L17.88 16.34M7.43 18.5H16.57", cut: false },
+  ladybug: { e: circle(12, 14.5, 6.5), c: "M12 8V21", co: [[8.75, 12.5], [15.25, 12.5], [9, 16.75], [15, 16.75]].map(([x, y]) => disc(x, y, 0.1, 0.5)).join(""), p: "M9 3.5L10.37 8.28M15 3.5L13.63 8.28M5.88 12.5H2.75M18.12 12.5H21.25M6.32 17.51L3.75 19.25M17.68 17.51L20.25 19.25", cut: false },
+  hammer: { e: "M9.5 6L12.5 3 20.5 11 17.5 14z", p: "M12.75 9.25L3.5 18.5 5.5 20.5 14.75 11.25", cut: false },
+  wrench: { p: "M17 4A5.5 5.5 0 0 0 9.82 11.18L3.75 17.25 6.75 20.25 12.82 14.18A5.5 5.5 0 0 0 20 7L16.25 10.75 13.25 7.75z", pf: "=" },
+  puzzlepiece: { p: "M6 18V14A2 2 0 1 1 6 10V6H10A2 2 0 1 1 14 6H16A2 2 0 0 1 18 8V10A2 2 0 1 1 18 14V18H14A2 2 0 1 1 10 18z", pf: "=" },
+  cube: { e: CUBE, c: FACES },
+  shippingbox: { e: CUBE, c: `${FACES}M8 5.25L16 9.75` },
+  command: { p: "M9 9V6.5A2.5 2.5 0 1 0 6.5 9H9zM15 9H17.5A2.5 2.5 0 1 0 15 6.5V9zM9 15V17.5A2.5 2.5 0 1 1 6.5 15H9zM15 15V17.5A2.5 2.5 0 1 0 17.5 15H15zM9 9H15V15H9z" },
+  option: { p: "M3.5 6.5H8.5L15.5 17.5H20.5M14.5 6.5H20.5" },
+  control: { p: "M5.5 15L12 8.5 18.5 15" },
+  shift: { p: "M12 4L4 12.5H8.5V20H15.5V12.5H20z", pf: "=" },
+  "delete.left": { e: "M8.5 19L2.5 12 8.5 5H16.5A4.5 4.5 0 0 1 21 9.5V19z", c: "M11.25 9.25L16.75 14.75M16.75 9.25L11.25 14.75" },
+  return: { po: out("M20 6V9.5A4.5 4.5 0 0 1 15.5 14H4", "start") + out("M8.5 9.5L4 14L8.5 18.5") },
+  macwindow: { e: surface(3, 4, 21, 20), c: "M3 9.5H21", co: disc(6.5, 6.75, 0.1, 0.5) + disc(9.75, 6.75, 0.1, 0.5) },
+  cat: { e: "M5 4.5L8.5 8H15.5L19 4.5V13A7 7 0 0 1 5 13z", c: "M10.75 16L12 14.75 13.25 16", co: disc(9.25, 11.5, 0.1, 0.5) + disc(14.75, 11.5, 0.1, 0.5), p: "M2.5 14.5H5.23M18.77 14.5H21.5", cut: false },
+  function: { p: "M16 4.5H14.5A2 2 0 0 0 12.5 6.3L11.2 18A2 2 0 0 1 9.2 19.8H7.75M8.25 10.5H15.75" },
+  plusminus: { p: "M12 4V14.5M6.75 9.25H17.25M6.75 19H17.25" },
 };
 
 export const SYMBOLS_MIRA: readonly SymbolSource[] = Object.entries(DRAWINGS).map(([name, layers]) => {
