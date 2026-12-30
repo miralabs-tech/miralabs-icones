@@ -4,6 +4,8 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-30
+
 ### Changed
 
 - The letters and signs come from the generator of Mira Sans, at every weight, and no longer from a copy made by hand. `number`, `percent`, `paragraphsign` and `eurosign.circle` keep the white of the typeface between their bars and in their rings: it shows most in Thin and Light. `bold` moves by 0.1 unit, to the middle of the grid. The 34 other symbols that hold a letter or a sign change by 2.2 % of their ink at most.
@@ -128,7 +130,8 @@ The set grows from 359 to 436 symbols and from 22 to 25 collections; existing na
 
 - First public release under the `@miralabs-tech` scope: layered source on a 24 grid, six weights, outline and fill, mono and hierarchical tones; web renderer, `<mira-symbol>` web component, sprites, font, JSON data, framework adapters and the C99 native engine.
 
-[Unreleased]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.8.2...HEAD
+[0.8.2]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.7.0...v0.7.1
