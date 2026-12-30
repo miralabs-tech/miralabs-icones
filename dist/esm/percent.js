@@ -1,1 +1,1 @@
-export default {"name":"percent","tags":["pourcentage","remise","promotion","taux"],"e":"M5 7.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM14 16.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z","p":"M18 6L6 18","cut":false,"sq":true};
+export default {"name":"percent","tags":["pourcentage","remise","promotion","taux"],"e":"M4.09 8.26a2.7 3.29 0 1 0 5.4 0a2.7 3.29 0 1 0 -5.4 0zM14.51 15.74a2.7 3.29 0 1 0 5.4 0a2.7 3.29 0 1 0 -5.4 0z","po":"M[15.581 -.306] [4.975 -.5]L[8.419 -.816] [19.025 .5]L[8.419 .306] [19.025 .5]L[15.581 .816] [4.975 -.5]z","cut":false,"sq":true};

@@ -1677,7 +1677,7 @@
       ],
       "rtl": false,
       "layers": [
-        "p",
+        "f",
         "po"
       ],
       "fill": false,
@@ -2187,7 +2187,8 @@
       ],
       "rtl": false,
       "layers": [
-        "p"
+        "p",
+        "po"
       ],
       "fill": false,
       "codepoint": "U+E072"
@@ -2679,8 +2680,8 @@
       ],
       "rtl": false,
       "layers": [
-        "p",
-        "e"
+        "e",
+        "po"
       ],
       "fill": true,
       "codepoint": "U+E08D"
@@ -2790,8 +2791,8 @@
       ],
       "rtl": false,
       "layers": [
-        "p",
-        "e"
+        "e",
+        "po"
       ],
       "fill": true,
       "codepoint": "U+E093"

@@ -130,6 +130,7 @@ function lines(d: string, sw: number): Segment[][] {
  * The outline of open strokes (absolute M L H V A, numbers [a k] allowed), every vertex linear in the stroke width.
  * Its ends are square, cut by the slope (`cut`), or level, as a slanted stroke stops on a bar (`level`). An arc meets
  * its neighbours on their tangent, and is cut only within 20° of its radius: further, the vertices would not be linear.
+ * The lower lip of a mouth, as in the €, takes the slope mirrored.
  * Directions are read at the width `sw`.
  * @internal
  */
@@ -148,8 +149,9 @@ export function out(d: string, cut: Ends = "", level: Ends = "", sw = 1): string
         v = [-u[1], u[0]];
         if (here(level)) v = [1 / v[0], 0];
         else if (here(cut)) {
-          const along: Point = Math.abs(u[0]) > Math.abs(u[1]) + 0.01 ? [SLOPE, -1] : [1, -SLOPE], across = v[0] * along[0] + v[1] * along[1];
-          if ((after ?? before).arc && Math.abs(across) < 0.94 * Math.hypot(1, SLOPE)) throw new Error(`arc cut off the slope in ${d}`);
+          const arc = (after ?? before).arc, low = arc && v[0] * v[1] > 0;
+          const along: Point = low ? [1, SLOPE] : !arc && Math.abs(u[0]) > Math.abs(u[1]) + 0.01 ? [SLOPE, -1] : [1, -SLOPE], across = v[0] * along[0] + v[1] * along[1];
+          if (arc && Math.abs(across) < 0.94 * Math.hypot(1, SLOPE)) throw new Error(`arc cut off the slope in ${d}`);
           v = [along[0] / across, along[1] / across];
         }
       }
@@ -183,6 +185,7 @@ type Stroke = readonly [path: string, cut?: Ends, level?: Ends];
  * the outer centre lines, which are 5.5 squares apart in height, then the strokes, or an area written as it is.
  * The ink of every letter ends half a stroke outside that box, on its four sides and at every weight: a square end is
  * written [5.5 .5], a cut one [0 -.18] (0.5 - SLOPE / 2). A level end lands with its corner on the edge of its bar.
+ * The dot of ! and ? goes a quarter of a stroke lower: they stand alone, so that quarter is shared between head and foot.
  */
 const GLYPHS: Readonly<Record<string, readonly [width: number, ...parts: (Stroke | string)[]]>> = {
   1: [1.25, "M[0 -.5] [.8 1.14]L1.25 [0 .82]V[0 -.18]L[0 -.5] [.8 .14]z", ["M1.25 [0 -.18]V[5.5 .5]", "start"]],
@@ -203,6 +206,11 @@ const GLYPHS: Readonly<Record<string, readonly [width: number, ...parts: (Stroke
     ["M0 [5.5 .5]A[.7127 1.4254] [.7127 1.4254] 0 0 1 [.1562 .3123] [5.0548 -.3904]L[3.8438 -.3123] [.4452 .3904]A[.7127 1.4254] [.7127 1.4254] 0 0 0 4 [0 -.5]"],
     ["M4 [5.5 .5]A[.7127 1.4254] [.7127 1.4254] 0 0 0 [3.8438 -.3123] [5.0548 -.3904]L[.1562 .3123] [.4452 .3904]A[.7127 1.4254] [.7127 1.4254] 0 0 1 0 [0 -.5]"]],
   Y: [4, ["M0 [0 -.5]V1A2 2 0 0 0 2 3A2 2 0 0 0 4 1V[0 -.5]"], ["M2 3V[5.5 .5]"]],
+  "!": [0, ["M0 [0 -.625]V[4.946 -.945]", "end"], "M[0 -.5] [5.348 -.375]V[5.5 .625]L[0 .5] [5.5 -.015]V[5.348 -1.015]z"],
+  "?": [3.25, ["M-.0789 [.9325 -.125]A2.0229 2.0229 0 0 1 1.625 [0 -.125]H[1.464 .338]A[1.786 -.338] [1.786 -.338] 0 0 1 3.25 [1.786 -.463]V[2.214 -.787]A[1.786 -.338] [1.786 -.338] 0 0 1 [1.464 .338] [4 -1.125]H[1.625 -.5]"],
+    ["M1.625 [4 -1.625]V[4.946 -.945]", "end"], "M[1.625 -.5] [5.348 -.375]V[5.5 .625]L[1.625 .5] [5.5 -.015]V[5.348 -1.015]z"],
+  "€": [4.18, ["M4.2165 1.2875A1.9 1.9 0 0 0 2.418 0A1.9 1.9 0 0 0 .518 1.9V3.6A1.9 1.9 0 0 0 2.418 5.5A1.9 1.9 0 0 0 4.2165 4.2125", "both"],
+    "M[-.25 -.25] [2.179 -.339]V[2.179 .339]H[2.508 .16]L[2.508 .594] [2.179 -.339]z", "M[-.25 -.25] [3.321 -.339]V[3.321 .339]H[2.508 .16]L[2.508 .594] [3.321 -.339]z"],
   Z: [3.5, ["M[0 .1177] [5.5 -.5]L[3.5 -.1177] [0 .5]", "", "both"], ["M[0 -.18] 0H[3.5 .5]", "start"], ["M[0 -.5] 5.5H[3.5 .5]"]],
 };
 
@@ -282,7 +290,7 @@ const SMALL = (x: number): string => `M${trim(x - 0.16, 2)} 11.86A4.05 4.05 0 0 
 const DOOR = "V14H12.25A2 2 0 0 1 14.25 16V";
 const BACK = "M9.5 17H4V4H11.5A3.5 3.5 0 0 1 15 7.5V8.5";
 const BOX = "M8.5 10H5V21H19V13.5A3.5 3.5 0 0 0 15.5 10";
-const EYE = "M2.5 12A10.75 10.75 0 0 1 21.5 12A10.75 10.75 0 0 1 2.5 12z", TICK = out("M8 12.25L10.75 15L16 9.25", "start"), BANG = out("M12 7V12.75", "end") + shard(12, 15, "top", 1.1, 0.9);
+const EYE = "M2.5 12A10.75 10.75 0 0 1 21.5 12A10.75 10.75 0 0 1 2.5 12z", TICK = out("M8 12.25L10.75 15L16 9.25", "start");
 const PERSON_LEFT = `${circle(10, 7.5, 4)}M2.5 20.5A7.5 7.5 0 0 1 17.5 20.5z`, UNDER = "M8.5 15.5H3.5V3.5H11.5A4 4 0 0 1 15.5 7.5V8.5";
 const SHIELD = "M12 3L19.5 6V9A13.35 13.35 0 0 1 12 21A13.35 13.35 0 0 1 4.5 9V6z", SEAL = star(9.5, 12, 0.87, 8);
 const SPEAKER = "M3.5 9H7L12 5V19L7 15H3.5z", MIC = "M9 5.5A3 3 0 0 1 15 5.5V11.75A3 3 0 0 1 9 11.75z", STAND = "M6 10.5V11.5A6 6 0 0 0 18 11.5V10.5M12 17.5V21M8.5 21H15.5";
@@ -399,7 +407,7 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
   { name: "textformat.size", cat: "texte", tags: ["taille du texte", "corps", "accessibilité", "zoom texte"], p: CAPITAL(13) + SMALL(3) },
   { name: "character", cat: "texte", tags: ["caractère", "lettre", "glyphe", "A"], p: `M6.55 19.5V4.5H12A5.45 5.45 0 0 1 17.45 9.95V19.5M6.55 15.41H17.45${foot(6.55, 19.5)}${foot(17.45, 19.5)}` },
   { name: "text.quote", cat: "texte", tags: ["citation", "guillemets", "bloc de citation"], p: "M9.5 8A4 4 0 0 0 5.5 12V16H9.5V12H5.5M18.5 8A4 4 0 0 0 14.5 12V16H18.5V12H14.5" },
-  { name: "paragraphsign", cat: "texte", tags: ["pied-de-mouche", "paragraphe", "caractères invisibles"], p: "M18 4H10A3.75 3.75 0 0 0 10 11.5H11", po: out("M11 4V20", "end") + out("M15 4V20", "end") },
+  { name: "paragraphsign", cat: "texte", tags: ["pied-de-mouche", "paragraphe", "caractères invisibles"], f: "M12.5 [4.5 -.5]H11.25A[3.345 .5] [3.345 .5] 0 0 0 [7.905 -.5] 7.845A[3.345 .5] [3.345 .5] 0 0 0 11.25 [11.19 .5]H12.5z", po: out("M12.5 [19.5 .5]V4.5H16.25V[19.5 .5]") },
 
   // ——— Fichiers & données
   { name: "doc", cat: "fichiers", tags: ["document", "fichier", "page", "vierge"], e: DOC, c: FOLD },
@@ -432,7 +440,7 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
   { name: "phone", cat: "communication", tags: ["téléphone", "appeler", "appel"], p: PHONE, pf: "=" },
   { name: "video", cat: "communication", tags: ["visio", "caméra", "appel vidéo", "enregistrer"], e: VIDEO },
   { name: "at", cat: "communication", tags: ["arobase", "mention", "adresse e-mail"], p: `${circle(12, 12, 4)}M16 8V13.5A2.5 2.5 0 0 0 21 13.5V12A9 9 0 1 0 17.5 19.1` },
-  { name: "number", cat: "communication", tags: ["dièse", "hashtag", "canal", "numéro", "slack"], p: "M9.5 4L7.5 20M16.5 4L14.5 20M4.5 9H20.5M3.5 15H19.5" },
+  { name: "number", cat: "communication", tags: ["dièse", "hashtag", "canal", "numéro", "slack"], p: "M[5.97 -.5] 9.25H[18.03 .5]M[5.97 -.5] 14.75H[18.03 .5]", po: [9.573, 14.427].map((x) => out(`M[${trim(x + 1.122, 3)} .075] [4.52 -.5]L[${trim(x - 1.122, 3)} -.075] [19.48 .5]`, "", "both")).join("") },
   { name: "bell", cat: "communication", tags: ["notifications", "alerte", "cloche", "rappel"], e: BELL },
   { name: "bell.badge", cat: "communication", tags: ["nouvelle notification", "non lu", "pastille"], e: BELL, f: circle(19.5, 4.25, 1.75) },
   { name: "bell.slash", cat: "communication", tags: ["notifications coupées", "silencieux", "ne pas déranger"], e: BELL, p: SLASH, keep: true },
@@ -465,13 +473,13 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
   { name: "cart", cat: "commerce", tags: ["panier", "acheter", "boutique", "commande"], po: out("M3 4.5H5.5L7.9 15H18.5L20.5 7.5H6.19", "start") + disc(9.5, 19.5, 0.65, 0.5) + disc(17, 19.5, 0.65, 0.5) },
   { name: "bag", cat: "commerce", tags: ["sac", "achats", "boutique", "shopping"], e: "M6 8.5H18L19 21H5z", p: "M9 11V7A3 3 0 0 1 15 7V11", cut: false, fade: "p" },
   { name: "tag", cat: "commerce", tags: ["étiquette", "label", "catégorie", "prix"], e: "M3.5 3.5H12L20.75 12.25 12.25 20.75 3.5 12z", co: disc(8, 8, 0.35, 0.5) },
-  { name: "percent", cat: "commerce", tags: ["pourcentage", "remise", "promotion", "taux"], e: circle(7.5, 7.5, 2.5) + circle(16.5, 16.5, 2.5), p: "M18 6L6 18", cut: false },
+  { name: "percent", cat: "commerce", tags: ["pourcentage", "remise", "promotion", "taux"], e: [[6.79, 8.26], [17.21, 15.74]].map(([x, y]) => `M${trim(x - 2.7, 2)} ${y}a2.7 3.29 0 1 0 5.4 0a2.7 3.29 0 1 0 -5.4 0z`).join(""), po: out("M[15.581 .255] [4.975 -.5]L[8.419 -.255] [19.025 .5]", "", "both"), cut: false },
   { name: "gift", cat: "commerce", tags: ["cadeau", "offrir", "récompense", "bonus"], e: "M4.5 11H19.5V20.5H4.5z", c: "M12 11V20.5", p: "M3 7.5H21V11H3zM12 7.5V11M12 7.5A4.5 4.5 0 0 0 7.5 3V7.5M12 7.5A4.5 4.5 0 0 1 16.5 3V7.5", cut: false, fade: "e" },
   { name: "receipt", cat: "commerce", tags: ["reçu", "ticket", "facture", "note"], e: "M5.5 20.5V3.5H14A4.5 4.5 0 0 1 18.5 8V20.5L16.33 19 14.17 20.5 12 19 9.83 20.5 7.67 19z", c: "M9 8.5H14M9 12H15", co: out("M9 15.5H12", "end") },
   { name: "wallet.pass", cat: "commerce", tags: ["portefeuille", "carte", "pass", "billets"], e: surface(3.5, 4.5, 20.5, 19.5), c: "M3.5 9.5H20.5M14.5 14.5H17.5" },
   { name: "storefront", cat: "commerce", tags: ["boutique", "magasin", "commerce", "vitrine"], e: "M4 9.87V20.5H20V9.87", p: "M16.5 8A2.25 2.25 0 0 0 21 8V7L19 3.5H5L3 7V8A2.25 2.25 0 0 0 7.5 8M7.5 8A2.25 2.25 0 0 0 12 8M12 8A2.25 2.25 0 0 0 16.5 8", c: `M9.75 20.5${DOOR}20.5`, cut: false, fade: "e" },
   { name: "dollarsign.circle", cat: "commerce", tags: ["dollar", "prix", "monnaie", "coût"], e: CIRCLE, po: word("S", 12, 12, 8) + out("M12 5.5V8") + out("M12 16V18.5") },
-  { name: "eurosign.circle", cat: "commerce", tags: ["euro", "prix", "monnaie", "coût"], e: CIRCLE, p: "M16 8.6A4.6 4.6 0 1 0 16 15.4M6.75 10.75H13.5M6.75 13.25H13.5" },
+  { name: "eurosign.circle", cat: "commerce", tags: ["euro", "prix", "monnaie", "coût"], e: CIRCLE, po: word("€", 12, 12, 9.7) },
   { name: "bitcoinsign.circle", cat: "commerce", tags: ["bitcoin", "crypto", "cryptomonnaie", "BTC"], e: CIRCLE, p: "M10.5 5.75V7.75M13 5.75V7.75M10.5 16.25V18.25M13 16.25V18.25", po: word("B", 12, 12, 8.5) },
   { name: "chart.candlestick", cat: "commerce", tags: ["bourse", "trading", "chandeliers", "cours", "marché"], e: "M5 8H8V14H5zM10.5 5H13.5V12H10.5zM16 10H19V17H16z", p: "M6.5 4.5V8.07M6.5 13.93V18M12 2V5.07M12 11.93V15.5M17.5 6.5V10.07M17.5 16.93V21", cut: false },
   { name: "chart.line.downtrend.xyaxis", cat: "commerce", tags: ["baisse", "perte", "tendance", "cours"], p: "M7.5 7L11 12 14 9 19 16M14.75 16H19V11.75", po: out("M4 4V20H20", "start") },
@@ -559,7 +567,7 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
   { name: "key", cat: "securite", tags: ["clé", "mot de passe", "accès", "identifiant"], e: circle(15.5, 8.5, 5), h: circle(16.75, 7.25, 1.25), p: "M12 12L3.5 20.5M5.5 18.5L7.75 20.75M8.5 15.5L10.75 17.75", cut: false },
   { name: "shield", cat: "securite", tags: ["protection", "sécurité", "bouclier", "confidentialité"], e: SHIELD },
   { name: "checkmark.shield", cat: "securite", tags: ["protégé", "vérifié", "sécurisé", "conforme"], e: SHIELD, po: out("M8 11.75L10.75 14.5L16 8.75", "start") },
-  { name: "exclamationmark.shield", cat: "securite", tags: ["risque", "alerte de sécurité", "vulnérabilité"], e: SHIELD, po: BANG },
+  { name: "exclamationmark.shield", cat: "securite", tags: ["risque", "alerte de sécurité", "vulnérabilité"], e: SHIELD, po: word("!", 12, 12, 8) },
   { name: "checkmark.seal", cat: "securite", tags: ["certifié", "vérifié", "badge", "authentique"], e: SEAL, po: TICK },
   { name: "xmark.seal", cat: "securite", tags: ["révoqué", "non vérifié", "refusé", "badge"], e: SEAL, p: CROSS },
   { name: "touchid", cat: "securite", tags: ["empreinte", "biométrie", "authentification", "doigt"], p: "M4 7.88A9.5 9.5 0 0 1 20 7.88", po: out("M5.75 18.5V13A6.25 6.25 0 0 1 12 6.75A6.25 6.25 0 0 1 18.25 13V17", "both") + out("M8.9 21V13A3.1 3.1 0 0 1 12 9.9A3.1 3.1 0 0 1 15.1 13V20", "both") + out("M12 13V19", "end") },
@@ -581,9 +589,9 @@ const DRAWINGS: readonly Omit<SymbolSource, "sq">[] = [
 
   // ——— Statut
   { name: "info.circle", cat: "statut", tags: ["information", "aide", "détails", "à propos"], e: CIRCLE, po: shard(12, 8.5, "foot", 1, 1.15) + out("M12 10.75V17", "start") },
-  { name: "questionmark.circle", cat: "statut", tags: ["aide", "question", "support", "inconnu"], e: CIRCLE, po: out("M9.67 8.31A2.75 2.75 0 0 1 12.25 6.5A2.75 2.75 0 0 1 15 9.25A2.75 2.75 0 0 1 12.25 12H12V13.5", "end") + shard(12, 15.5, "top", 1.1, 0.9) },
-  { name: "exclamationmark.circle", cat: "statut", tags: ["erreur", "attention", "important", "alerte"], e: CIRCLE, po: BANG },
-  { name: "exclamationmark.triangle", cat: "statut", tags: ["attention", "avertissement", "erreur", "danger", "warning"], e: "M12 4.5L20.66 19.5H3.34z", po: out("M12 9.75V12.75", "end") + shard(12, 15, "top", 1.1, 0.9) },
+  { name: "questionmark.circle", cat: "statut", tags: ["aide", "question", "support", "inconnu"], e: CIRCLE, po: word("?", 12, 12, 10) },
+  { name: "exclamationmark.circle", cat: "statut", tags: ["erreur", "attention", "important", "alerte"], e: CIRCLE, po: word("!", 12, 12, 10) },
+  { name: "exclamationmark.triangle", cat: "statut", tags: ["attention", "avertissement", "erreur", "danger", "warning"], e: "M12 4.5L20.66 19.5H3.34z", po: word("!", 12, 13.6, 5.5) },
   { name: "ellipsis.circle", cat: "statut", tags: ["plus d'options", "menu", "davantage", "en cours"], e: CIRCLE, po: [8, 12, 16].map((x) => disc(x, 12, 0.25, 0.5)).join("") },
   { name: "nosign", cat: "statut", tags: ["interdit", "indisponible", "bloqué", "désactivé"], e: CIRCLE, p: "M5.64 5.64L18.36 18.36", keep: true },
   { name: "lightbulb", cat: "statut", tags: ["idée", "astuce", "conseil", "inspiration"], e: "M9.5 16.5V14.45A6 6 0 1 1 14.5 14.45V16.5z", p: "M9.5 19H14.5M10.75 21.5H13.25", cut: false, fade: "p" },

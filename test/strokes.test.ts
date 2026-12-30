@@ -72,6 +72,10 @@ describe("out: the outline of a stroke", () => {
     expect(out("M12 4L6 [20 -.5]", "", "end").match(/\[20 -\.5\]/g)).toHaveLength(2);
     expect(out("M4 [4 -.5]V[20 .5]")).toBe("M[4 -.5] [4 -.5]L[4 -.5] [20 .5]L[4 .5] [20 .5]L[4 .5] [4 -.5]z");
   });
+  it("the lips of a mouth are cut along the slope, and along its mirror", () => {
+    expect(out("M12 4A8 8 0 0 1 19.063 8.243", "end")).toContain("[19.063 -.423] [8.243 .27]L[19.063 .423] [8.243 -.27]");
+    expect(out("M12 20A8 8 0 0 0 19.063 15.757", "end")).toContain("[19.063 .423] [15.757 .27]L[19.063 -.423] [15.757 -.27]");
+  });
   it("refuses what would not be linear, or not be the same in both engines", () => {
     expect(() => out("M4 4H10A4 4 0 0 0 14 8")).toThrow("off its tangent");
     expect(() => out("M4 8A4 4 0 0 1 8 4", "start")).toThrow("off the slope");
