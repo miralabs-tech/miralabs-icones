@@ -1,1 +1,1 @@
-export default {"name":"decrease.indent","tags":["diminuer le retrait","désindenter"],"rtl":true,"p":"M3.5 6H20.5M10.5 10H20.5M10.5 14H20.5M7 9.25L4.25 12 7 14.75","po":"M3.5 [18 .5]L[17 -.781] [18 .5]L[17 .781] [18 -.5]L3.5 [18 -.5]z","sq":true};
+export default {"name":"decrease.indent","tags":["diminuer le retrait","désindenter"],"rtl":true,"p":"M3.5 6H20.5M10.5 10H20.5M10.5 14H20.5M7 9.25L4.25 12 7 14.75","po":"M3.5 [18 .5]L[17 -.32] [18 .5]L[17 .32] [18 -.5]L3.5 [18 -.5]z","sq":true};

@@ -1,1 +1,1 @@
-export default {"name":"character","tags":["caractère","lettre","glyphe","A"],"p":"M6 19.5V4.5H12.5A5.5 5.5 0 0 1 18 10V19.5M6 13.5H18","sq":true};
+export default {"name":"character","tags":["caractère","lettre","glyphe","A"],"p":"M6.55 19.5V4.5H12A5.45 5.45 0 0 1 17.45 9.95V19.5M6.55 15.41H17.45M6.5 19.5H6.55V18.5M6.6 19.5H6.55V18.5M17.4 19.5H17.45V18.5M17.5 19.5H17.45V18.5","sq":true};

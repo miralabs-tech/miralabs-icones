@@ -1,1 +1,1 @@
-export default {"name":"text.alignleft","tags":["aligner à gauche","paragraphe","alignement"],"rtl":true,"p":"M3.5 6H20.5M3.5 10H14.5M3.5 14H20.5","po":"M3.5 [18 .5]L[13 -.781] [18 .5]L[13 .781] [18 -.5]L3.5 [18 -.5]z","sq":true};
+export default {"name":"text.alignleft","tags":["aligner à gauche","paragraphe","alignement"],"rtl":true,"p":"M3.5 6H20.5M3.5 10H14.5M3.5 14H20.5","po":"M3.5 [18 .5]L[13 -.32] [18 .5]L[13 .32] [18 -.5]L3.5 [18 -.5]z","sq":true};
