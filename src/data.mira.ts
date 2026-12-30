@@ -197,6 +197,8 @@ const RECTANGLE = surface(3, 5, 21, 19), PAD = "M4.9 5H15.38A4.5 4.5 0 0 1 19.8 
 const TRIGGER = surface(4, 5, 20, 18.5), BUMPER = "M20 5.5V19H8.5A4.5 4.5 0 0 1 4 14.5V5.5z";
 const trigger = (label: string): Layers => ({ e: TRIGGER, co: lighter(word(label, 6.75, 8.75, 1, 2.5), 0.85) }), bumper = (label: string): Layers => ({ e: BUMPER, co: lighter(word(label, 6.75, 9.25, 1, 2.5), 0.85) });
 const button = (letter: string, x = 9.6): Layers => ({ e: CIRCLE, co: word(letter, x, 8.4, 1.2) });
+const cloud = (base: number): string => `M2.6 ${base}V${base - 4.25}A4.4 4.4 0 0 1 6.6 ${trim(base - 8.63, 2)}A6 6 0 0 1 18.2 ${trim(base - 7.94, 2)}A4 4 0 0 1 17.5 ${base}z`;
+const CLOUD = cloud(18.5), CLOUD_HIGH = cloud(16), CLOUD_LOW = "M2.7 20.5V16.7A3.8 3.8 0 0 1 6.1 12.92A5.25 5.25 0 0 1 16.1 13.55A3.5 3.5 0 0 1 15.5 20.5z";
 const DPAD = "M9 3H15V9H21V15H15V21H9V15H3V9H9z";
 /** The arrow of an arm of the pad, `x` and `y` the way it points. */
 const arm = (x: number, y: number): string => {
@@ -540,6 +542,56 @@ const DRAWINGS: Partial<Record<SymbolName, Layers>> = {
   "person.crop.circle": { e: CIRCLE, p: `${circle(12, 9, 2.75)}M6.28 18.95A6 6 0 0 1 17.72 18.95` },
   "person.crop.square": { e: SQUARE, p: `${circle(12, 9.25, 2.75)}M6.02 20.5A6 6 0 0 1 17.98 20.5` },
   "person.wave.2": { e: PERSON_LEFT, p: "M16.32 4.96A7.5 7.5 0 0 1 16.32 13.04M19.27 3.07A11 11 0 0 1 19.27 14.93", cut: false, fade: "p" },
+
+  map: { e: "M3.5 6.5L9 4 15 6.5 20.5 4V17.5L15 20 9 17.5 3.5 20z", c: "M9 4V17.5M15 6.5V20" },
+  mappin: { e: "M12 20.75L6.64 12.92A6.5 6.5 0 1 1 17.36 12.92z", c: circle(12, 9.25, 2.5) },
+  "mappin.and.ellipse": { e: "M12 16.5L7.9 10.61A5 5 0 1 1 16.1 10.61z", c: circle(12, 7.75, 2), p: "M6.5 17.2A8.25 2.75 0 1 0 17.5 17.2", cut: false, fade: "p" },
+  location: { p: "M19.5 4.5L4.75 10.75 11.5 12.5 13.25 19.25z", pf: "=" },
+  "location.north": { p: "M12 5.5L18 19.5 12 16 6 19.5z", pf: "=" },
+  compass: { e: CIRCLE, c: "M15 9L13.5 13.5 9 15 10.5 10.5z" },
+  globe: { e: CIRCLE, c: "M3 12H21M12 3A12.67 12.67 0 0 0 12 21A12.67 12.67 0 0 0 12 3" },
+  "signpost.right": { e: "M5 5.5H16L19.5 9 16 12.5H5z", p: "M10.5 12.43V21M7 21H14", po: out("M10.5 5.57V2.75", "end"), cut: false },
+  car: { e: "M4 17V10.5L6 5H15.9A3 3 0 0 1 18.72 6.97L20 10.5V17z", c: "M4 10.5H20M7 13.75H9M15 13.75H17", p: "M6.5 16.93V20M17.5 16.93V20", cut: false },
+  bus: { e: surface(4, 3, 20, 18.5), c: "M4 8H20M4 13H20M7 15.9H9M15 15.9H17", p: "M7 18.43V21M17 18.43V21", cut: false },
+  flag: { e: surface(4.25, 5, 19.75, 14.5), po: out("M4.25 21V2.75", "end"), cut: false },
+  "building.2": { e: `M3.5 20.5V9.5H11.5V20.5z${surface(11.5, 3.5, 20.5, 20.5)}`, c: "M6.5 13H8.5M6.5 16.5H8.5M15 7.5H17M15 11H17M15 14.5H17" },
+  bicycle: { p: `${circle(5.25, 15.5, 3.5)}${circle(18.75, 15.5, 3.5)}M5.25 15.5H11.75L16 7.75H9.25L11.75 15.5M18.75 15.5L15.5 5.5H18.25M9.25 7.75L8.5 5.5M6.5 5.5H10.5` },
+  motorcycle: { e: "M5.5 9.25H11.5L13 7.75H16.2L12 14.75H9.75L7.5 11.25z", p: `${circle(5.25, 15.25, 3.5)}${circle(18.75, 15.25, 3.5)}M5.25 15.25L7.54 11.18M18.75 15.25L15.6 5.75H18.35`, cut: false },
+  sailboat: { e: "M3 16.5H21L18.5 20.5H5.5zM12 5.5V14H5zM12 7A7 7 0 0 1 19 14H12z", po: out("M12 16.57V2.75", "end"), cut: false },
+  helicopter: { e: surface(9.75, 8.25, 20.75, 15.75, 4.5), c: "M16.25 8.25V12.75H20.75", p: "M6 4.75H20M13 4.75V8.32M10 19H20.5M12.5 15.68V19M18 15.68V19", po: out("M9.82 10.75H3.5V7.5", "end"), cut: false },
+  "truck.box": { e: `${surface(2.5, 5, 14.5, 15)}${surface(14.5, 8.5, 21, 15, 3.5)}`, c: "M14.5 8.5V15M14.5 12H21", p: circle(7, 17, 2) + circle(17, 17, 2), cut: false },
+
+  cloud: { e: CLOUD },
+  "cloud.arrow.up": { e: CLOUD, co: out("M12 16V10", "start") + out("M9 13L12 10L15 13") },
+  "cloud.arrow.down": { e: CLOUD, co: out("M12 9V15", "start") + out("M9 12L12 15L15 12") },
+  "cloud.rain": { e: CLOUD_HIGH, po: [8, 12, 16].map((x) => out(`M${x} 18.75V21.5`, "both")).join(""), cut: false, fade: "p" },
+  "cloud.bolt": { e: CLOUD_HIGH, po: out("M13 15.93L11 19H14L12 22"), cut: false, fade: "p" },
+  "cloud.sun": { e: CLOUD_LOW, p: "M12.48 7.59A3 3 0 1 1 17.38 10.86M15.25 3.7V1.75M20.3 8.75H22.25M18.82 5.18L20.2 3.8M11.68 5.18L10.3 3.8", cut: false, fade: "p" },
+  "cloud.moon": { e: CLOUD_LOW, p: "M13.39 7.43A4 4 0 0 1 16.16 2.77A4 4 0 0 0 21.13 7.74A4 4 0 0 1 17.3 10.6", cut: false, fade: "p" },
+  "cloud.fog": { e: CLOUD_HIGH, p: "M4.5 18.75H19.5", po: out("M7.5 21.75H16.5", "end"), cut: false, fade: "p" },
+  "cloud.snow": { e: CLOUD_HIGH, po: [[7.5, 18.75], [12, 18.75], [16.5, 18.75], [9.75, 21.75], [14.25, 21.75]].map(([x, y]) => disc(x, y, 0.1, 0.5)).join(""), cut: false, fade: "p" },
+  snowflake: { p: `M12 3V21M${polar(9, -30)}L${polar(9, 150)}M${polar(9, 30)}L${polar(9, 210)}${Array.from({ length: 6 }, (_, i) => `M${polar(8.07, i * 60 - 106.2)}L${polar(5.5, i * 60 - 90)}L${polar(8.07, i * 60 - 73.8)}`).join("")}` },
+  wind: { po: out("M3 8.5H14.5A2.75 2.75 0 0 0 17.25 5.75A2.75 2.75 0 0 0 14.5 3H12.5", "end") + out("M3 12.5H17.5A3 3 0 0 1 20.5 15.5A3 3 0 0 1 17.5 18.5H15.5", "end") + out("M3 16.5H9.5A2.5 2.5 0 0 1 12 19A2.5 2.5 0 0 1 9.5 21.5H7.5", "end") },
+  thermometer: { e: "M9.5 14.5V5A2.5 2.5 0 0 1 14.5 5V14.5A4 4 0 1 1 9.5 14.5z", co: out("M12 17.04V8.5", "end") + disc(12, 17.62, 0.6, 0.5) },
+  umbrella: { e: "M3 12A9 9 0 0 1 21 12z", po: out("M12 11.93V18.5A2.25 2.25 0 0 0 14.25 20.75A2.25 2.25 0 0 0 16.5 18.5V17.5", "end"), cut: false, fade: "p" },
+  drop: { p: "M12 3.75L17.02 10.53A6.25 6.25 0 1 1 6.98 10.53z", pf: "=" },
+  flame: { p: "M5.5 14.5A11.05 11.05 0 0 1 8 7.5L10.25 10 13.25 3.25A14.68 14.68 0 0 1 18.5 14.5A6.5 6.5 0 0 1 12 21A6.5 6.5 0 0 1 5.5 14.5z", pf: "=" },
+
+  crown: { e: "M3.5 19V7.5L7.75 11 12 5 16.25 11 20.5 7.5V19z", c: "M3.5 15H20.5" },
+  rocket: { e: "M12 3.25A12.8 12.8 0 0 1 16.5 13V17H7.5V13A12.8 12.8 0 0 1 12 3.25zM7.5 12.25L3.75 16V20.25L7.5 17zM16.5 12.25L20.25 16V20.25L16.5 17z", c: circle(12, 10, 1.75), po: out("M12 16.93V21", "end"), cut: false },
+  scope: { p: `${circle(12, 12, 8.5)}${circle(12, 12, 4)}M12 2V5M12 19V22M2 12H5M19 12H22` },
+  "wand.and.stars": { p: "M3.5 20.5L12.5 11.5", f: spark(16, 7, 4.25, 1.2) + spark(19, 14.5, 2.5, 0.75) + spark(6.5, 6, 2.5, 0.75) },
+  cursorarrow: { p: "M5 5L18.5 10.5 12.25 12.25 10.5 18.5z", pf: "=" },
+  leaf: { e: "M19.5 4.5V11A8.5 8.5 0 0 1 11 19.5H4.5V13A8.5 8.5 0 0 1 13 4.5z", c: "M4.5 19.5L14.5 9.5" },
+  graduationcap: { e: "M3.75 9.5L12 5.25 20.25 9.5 12 13.75z", p: "M6.5 10.85V16A8.5 8.5 0 0 0 17.5 16V10.85", po: out("M20.25 9.43V16.5", "end"), cut: false, fade: "p" },
+  book: { e: "M12 7.5V19.5H3.5V4.5H9A3 3 0 0 1 12 7.5zM12 7.5V19.5H20.5V4.5H15A3 3 0 0 0 12 7.5z", h: "M[12 -.5] 4V20H[12 .5]V4z" },
+  ticket: { e: "M3.5 6.5H17A3.5 3.5 0 0 1 20.5 10A2 2 0 0 0 20.5 14V17.5H3.5V14A2 2 0 0 0 3.5 10z", c: "M9.5 6.5V17.5" },
+  "fork.knife": { p: "M4 3.5V8.5A3 3 0 0 0 10 8.5V3.5M7 3.5V20.5M14.5 20.5V3.5A4.5 4.5 0 0 1 19 8V13.5H14.5" },
+  mug: { e: "M15 4.5V16.5H8A4.5 4.5 0 0 1 3.5 12V4.5z", p: "M14.93 7H17.5A2.75 2.75 0 0 1 17.5 12.5H14.93M3.5 20H15", cut: false },
+  "cross.case": { e: surface(3, 7.5, 21, 20), c: "M12 11V16.5M9.25 13.75H14.75", p: "M8.5 7.57V4.5H13.5A2 2 0 0 1 15.5 6.5V7.57", cut: false },
+  pawprint: { e: `M6.75 20.5V17.5A5.25 5.25 0 0 1 17.25 17.5V20.5z${circle(4.75, 10.75, 2)}${circle(19.25, 10.75, 2)}${circle(8.75, 5.25, 2)}${circle(15.25, 5.25, 2)}` },
+  "moon.stars": { p: "M17 15.5A7 7 0 0 1 8.5 7A7 7 0 1 0 17 15.5z", pf: "=", f: spark(17.5, 6.25, 3.25, 0.95) + spark(20, 12.25, 2, 0.6) },
+  equal: { p: "M4.5 9H19.5M4.5 15H19.5" },
 };
 
 export const SYMBOLS_MIRA: readonly SymbolSource[] = Object.entries(DRAWINGS).map(([name, layers]) => {
