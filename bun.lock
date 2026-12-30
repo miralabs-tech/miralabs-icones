@@ -5,7 +5,7 @@
     "": {
       "name": "miralabs-icones-site",
       "dependencies": {
-        "@miralabs-tech/icones": "^0.8.1",
+        "@miralabs-tech/icones": "^0.8.2",
         "@standarx/nav": "^0.5.0",
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
@@ -20,7 +20,7 @@
     },
   },
   "packages": {
-    "@miralabs-tech/icones": ["@miralabs-tech/icones@0.8.1", "", {}, "sha512-s0kEjCRzF96l5KOpsfrJxAF8gViYv2QoiyWoym+xQPs5hdzK5z6Z9/R28JJFOVMN03NgTDOVxxaWRIiwerqLuA=="],
+    "@miralabs-tech/icones": ["@miralabs-tech/icones@0.8.2", "", {}, "sha512-58mPV7vXzhNRK2gjmrr/DVodoZdUYPcLl8IYG6ovsx8EF8UlU70840rZKXL6Fp48CPnT6e6C45ZxunRAIOErNA=="],
 
     "@standarx/nav": ["@standarx/nav@0.5.0", "", { "peerDependencies": { "@angular/core": ">=20.0.0", "react": ">=18.3.0", "react-dom": ">=18.3.0", "svelte": ">=5.0.0", "vue": ">=3.3.0" }, "optionalPeers": ["@angular/core", "react", "react-dom", "svelte", "vue"] }, "sha512-VcpnlEBrWELTFvf9w3mIEZAteEnaAYhyMrxNSjDRqxwwjJuxBYmmZiuuAPtHL5I+maW8OGbIFZX5oQnMyJdoyA=="],
 

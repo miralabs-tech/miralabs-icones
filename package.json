@@ -12,7 +12,7 @@
     "e2e": "bun e2e/check.ts"
   },
   "dependencies": {
-    "@miralabs-tech/icones": "^0.8.1",
+    "@miralabs-tech/icones": "^0.8.2",
     "@standarx/nav": "^0.5.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
