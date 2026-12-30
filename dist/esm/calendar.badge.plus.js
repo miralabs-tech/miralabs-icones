@@ -1,1 +1,0 @@
-export default {"name":"calendar.badge.plus","tags":["nouvel événement","ajouter au calendrier","planifier"],"e":"M3.5 20.5V5.5H15.5A5 5 0 0 1 20.5 10.5V20.5z","c":"M3.5 10.5H20.5M12 12.75V18.25M9.25 15.5H14.75","po":"M[8 .5] 5.57L[8 .5] [2.75 -.32]L[8 -.5] [2.75 .32]L[8 -.5] 5.57zM[16 .5] 5.57L[16 .5] [2.75 -.32]L[16 -.5] [2.75 .32]L[16 -.5] 5.57z","cut":false,"sq":true};

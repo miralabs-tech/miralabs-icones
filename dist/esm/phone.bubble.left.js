@@ -1,1 +1,0 @@
-export default {"name":"phone.bubble.left","tags":["whatsapp","appel","messagerie","téléphone","contact"],"e":"M3.5 20.5V12A8.5 8.5 0 1 1 12 20.5z","co":"M7.6 7.1H10.5L11.4 9.45 10.2 10.3A7.4 7.4 0 0 0 13.7 13.8L14.55 12.6 16.9 13.5V16.4A9.3 9.3 0 0 1 7.6 7.1z","sq":true};

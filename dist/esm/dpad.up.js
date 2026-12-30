@@ -1,1 +1,0 @@
-export default {"name":"dpad.up","tags":["d-pad haut","direction haut","appuyé"],"e":"M9 3H15V9H21V15H15V21H9V15H3V9H9z","f":"M9 3H15V[9 .5]H9z","h":"M12 [5.1 -.2]L[12.9 .25] [6.6 .2]L[11.1 -.25] [6.6 .2]z","sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"person.2","tags":["groupe","équipe","contacts","partagé"],"e":"M5.5 8a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0zM2.5 19.5A6.5 6.5 0 0 1 15.5 19.5z","p":"M15.5 4.5A3.5 3.5 0 0 1 15.5 11.5M17.55 13.86A6 6 0 0 1 21.5 19.5V[19.5 .5]","keep":true,"fade":"p","sq":true};

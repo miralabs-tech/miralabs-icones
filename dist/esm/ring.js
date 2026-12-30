@@ -1,1 +1,0 @@
-export default {"name":"ring","tags":["bague","doigts","alliance","bijou","accessoire"],"e":"M9.5 3H14.5L16.75 6 12 9.5 7.25 6z","p":"M6.5 15a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0z","cut":false,"sq":true};

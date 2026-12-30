@@ -1,1 +1,0 @@
-export default {"name":"r1.rectangle.roundedbottom","tags":["R1","gâchette","bouton d'épaule","manette"],"e":"M4 5.5h16v8.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z","c":"M6.75 15.25V9.25H9.15A1.5 1.5 0 0 1 9.15 12.25H6.75M8.95 12.25L10.75 15.25M14.05 10.55L15.45 9.25V15.25"};

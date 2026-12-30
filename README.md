@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@miralabs-tech/icones)](https://www.npmjs.com/package/@miralabs-tech/icones)
 [![CI](https://github.com/miralabs-tech/miralabs-icones/actions/workflows/ci.yml/badge.svg)](https://github.com/miralabs-tech/miralabs-icones/actions/workflows/ci.yml)
-[![icons](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmiralabs-tech%2Fmiralabs-icones%2Fmain%2Fdist%2Fmetadata.json&query=%24.symbols.length&label=icons&color=purple)](https://miralabs-tech.github.io/miralabs-icones/)
+[![icons](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40miralabs-tech%2Ficones%2Fdist%2Fmetadata.json&query=%24.symbols.length&label=icons&color=purple)](https://miralabs-tech.github.io/miralabs-icones/)
 [![native](https://img.shields.io/badge/native-C99-blue)](./native/README.md)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 

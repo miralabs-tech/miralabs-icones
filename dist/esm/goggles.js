@@ -1,1 +1,0 @@
-export default {"name":"goggles","tags":["masque","masque de motocross","lunettes de ski","protection","accessoire"],"e":"M3.5 16V11.5A3.5 3.5 0 0 1 7 8H17A3.5 3.5 0 0 1 20.5 11.5V16H15L13.5 14.5H10.5L9 16z","p":"M3.57 12H1.75M20.43 12H22.25","cut":false,"sq":true};

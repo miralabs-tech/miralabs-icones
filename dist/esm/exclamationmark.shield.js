@@ -1,1 +1,0 @@
-export default {"name":"exclamationmark.shield","tags":["risque","alerte de sécurité","vulnérabilité"],"e":"M12 3L19.5 6V9A13.35 13.35 0 0 1 12 21A13.35 13.35 0 0 1 4.5 9V6z","po":"M[12 .5] [16 -.015]L[12 -.5] [16 .625]V[15.779 -.375]L[12 .5] [15.779 -1.015]zM[12 .5] [8 -.625]V[15.195 -1.265]L[12 -.5] [15.195 -.625]V[8 -.625]z","sq":true};

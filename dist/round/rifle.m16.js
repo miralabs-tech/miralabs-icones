@@ -1,1 +1,0 @@
-export default {"name":"rifle.m16","tags":["m16","fusil d'assaut","poignée de transport","arme"],"e":"M2.5 9.5 8 9h7v3H8l-5.5 2zM11.5 12h3l.5 4.5h-3z","p":"M9 9l1-3h4v3M15 10.5h7M19 10.5V8.25M8.75 12 8 15.5","cut":false};

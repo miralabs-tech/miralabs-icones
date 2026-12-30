@@ -1,1 +1,0 @@
-export default {"name":"pill","tags":["pilule","gélule","médicament","soin","santé"],"e":"M5.6 18.4A3.54 3.54 0 0 1 5.6 13.4L13.4 5.6A3.54 3.54 0 0 1 18.4 10.6L10.6 18.4A3.54 3.54 0 0 1 5.6 18.4z","c":"M9.5 9.5L14.5 14.5","sq":true};

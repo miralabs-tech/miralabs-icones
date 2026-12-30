@@ -1,1 +1,0 @@
-export default {"name":"square.on.square","tags":["superposer","dupliquer","copie","calque"],"e":"M8.5 20.5V8.5H16.5A4 4 0 0 1 20.5 12.5V20.5z","p":"M8.5 15.5H3.5V3.5H11.5A4 4 0 0 1 15.5 7.5V8.5","pf":"M8.5 15.5H3.5V3.5H11.5A4 4 0 0 1 15.5 7.5V8.5H8.5z","fade":"p","sq":true};

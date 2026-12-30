@@ -1,1 +1,0 @@
-export default {"name":"clipboard","tags":["presse-papiers","coller","bloc-notes"],"e":"M5 20.5V5.5H9V3.5H15V5.5A4 4 0 0 1 19 9.5V20.5z","c":"M9 5.5V7.5H15V5.5M8.5 12H15.5","co":"M8.5 [16 .5]L[13 -.32] [16 .5]L[13 .32] [16 -.5]L8.5 [16 -.5]z","sq":true};

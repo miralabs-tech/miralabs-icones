@@ -1,1 +1,0 @@
-export default {"name":"record.circle","tags":["enregistrer","rec","capture","en direct"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","f":"M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z","h":"M6.25 12a5.75 5.75 0 1 0 11.5 0a5.75 5.75 0 1 0 -11.5 0zM16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12z","sq":true};

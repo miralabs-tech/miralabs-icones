@@ -1,1 +1,0 @@
-export default {"name":"piggybank","tags":["tirelire","épargne","économies","livret"],"e":"M10 6.5h4.5l3.5-2v3.7c.9.7 1.6 1.6 2 2.6h1.5v4h-1.9c-.5.9-1.2 1.7-2.1 2.3V20H14v-1.5h-4V20H6.5v-2.6A6 6 0 0 1 10 6.5z","c":"M10.5 9.5H14M16.5 11.5h.01","p":"M4.5 10a2 2 0 0 1-2-2","cut":false};

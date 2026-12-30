@@ -1,1 +1,0 @@
-export default {"name":"building.2","tags":["bâtiment","bureau","entreprise","ville","immeuble"],"e":"M3.5 20.5V9.5H11.5V20.5zM11.5 20.5V3.5H17.5A3 3 0 0 1 20.5 6.5V20.5z","c":"M6.5 13H8.5M6.5 16.5H8.5M15 7.5H17M15 11H17M15 14.5H17","sq":true};

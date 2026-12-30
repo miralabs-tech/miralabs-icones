@@ -1,1 +1,0 @@
-export default {"name":"bubble.left.and.bubble.right","tags":["conversation","discussion","chat","messagerie","discord"],"e":"M3.5 15.38V3.5H12A3.5 3.5 0 0 1 15.5 7V12.5H8z","p":"M17.75 8.5H18A2.5 2.5 0 0 1 20.5 11V20.38L16 17.5H9.5V15","cut":false,"fade":"p","sq":true};

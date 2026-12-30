@@ -1,1 +1,0 @@
-export default {"name":"exclamationmark.circle","tags":["erreur","attention","important","alerte"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","po":"M[12 .5] [17 -.015]L[12 -.5] [17 .625]V[16.724 -.375]L[12 .5] [16.724 -1.015]zM[12 .5] [7 -.625]V[15.993 -1.265]L[12 -.5] [15.993 -.625]V[7 -.625]z","sq":true};

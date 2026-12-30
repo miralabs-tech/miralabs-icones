@@ -21,10 +21,10 @@ describe("generate() — déterminisme et forme", () => {
     expect(files.length).toBe(935);
   });
 
-  it("chaque fichier généré == le fichier commité sous dist/, octet pour octet", async () => {
+  it("chaque fichier généré == celui de dist/, octet pour octet : sinon, bun run build", async () => {
     for (const f of files) {
-      const committed = await Bun.file(`dist/${f.path}`).text();
-      expect(f.content).toBe(committed);
+      const built = await Bun.file(`dist/${f.path}`).text();
+      expect(f.content).toBe(built);
     }
   });
 
@@ -114,8 +114,8 @@ describe("miralabs-m", () => {
 
   it("deux générations identiques, égales à dist/font/miralabs-m.ttf, octet pour octet", async () => {
     expect(miralabsMFont(data)).toEqual(font);
-    const committed = new Uint8Array(await Bun.file("dist/font/miralabs-m.ttf").arrayBuffer());
-    expect(Buffer.from(committed).equals(font)).toBe(true);
+    const built = new Uint8Array(await Bun.file("dist/font/miralabs-m.ttf").arrayBuffer());
+    expect(Buffer.from(built).equals(font)).toBe(true);
   });
 
   it("le glyphe tient sur les métriques de Mira Sans", () => {

@@ -1,1 +1,0 @@
-export default {"name":"speaker.wave.2","tags":["son","volume","haut-parleur","audio"],"e":"M3.5 9H7L12 5V19L7 15H3.5z","p":"M15.13 9.04A5.5 5.5 0 0 1 15.13 14.96M18.5 6.88A9.5 9.5 0 0 1 18.5 17.12","cut":false,"fade":"p","sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"sailboat","tags":["bateau","voilier","mer","navigation","transport"],"e":"M3 16.5H21L18.5 20.5H5.5zM12 5.5V14H5zM12 7A7 7 0 0 1 19 14H12z","po":"M[12 .5] 16.57L[12 .5] [2.75 -.32]L[12 -.5] [2.75 .32]L[12 -.5] 16.57z","cut":false,"sq":true};

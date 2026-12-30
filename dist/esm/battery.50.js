@@ -1,1 +1,0 @@
-export default {"name":"battery.50","tags":["batterie moitié","énergie"],"e":"M2.5 16.5V7.5H16.5A3 3 0 0 1 19.5 10.5V16.5z","p":"M21.75 10.5V13.5","cut":false,"f":"M5 9.75H11V14.25H5z","h":"M12 9.75H17V14.25H12z","sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"wrench","tags":["outil","réparer","réglage","maintenance","clé"],"p":"M17 4A5.5 5.5 0 0 0 9.82 11.18L3.75 17.25 6.75 20.25 12.82 14.18A5.5 5.5 0 0 0 20 7L16.25 10.75 13.25 7.75z","pf":"=","sq":true};

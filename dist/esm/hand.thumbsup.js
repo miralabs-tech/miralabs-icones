@@ -1,1 +1,0 @@
-export default {"name":"hand.thumbsup","tags":["pouce levé","j'aime","approuver","like","bravo","facebook"],"e":"M3.5 10.5H8.25L10.75 3.5H11A2.5 2.5 0 0 1 13.5 6V9.5H17.5A3 3 0 0 1 20.5 12.5V20H3.5z","c":"M7.5 10.5V20","sq":true};

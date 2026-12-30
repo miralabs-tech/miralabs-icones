@@ -1,1 +1,0 @@
-export default {"name":"sun.max","tags":["soleil","mode clair","luminosité","jour"],"e":"M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z","p":"M12 2V5M12 19V22M2 12H5M19 12H22M4.93 4.93L7.05 7.05M16.95 16.95L19.07 19.07M4.93 19.07L7.05 16.95M16.95 7.05L19.07 4.93","cut":false,"fade":"p","sq":true};

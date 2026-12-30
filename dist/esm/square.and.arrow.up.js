@@ -1,1 +1,0 @@
-export default {"name":"square.and.arrow.up","tags":["partager","exporter","envoyer"],"e":"M8.5 10H5V21H19V13.5A3.5 3.5 0 0 0 15.5 10","po":"M[12 .5] [15 -.32]L[12 .5] 4L[12 -.5] 4L[12 -.5] [15 .32]zM[8 .354] [8 .354]L12 [4 .707]L[16 -.354] [8 .354]L[16 .354] [8 -.354]L12 [4 -.707]L[8 -.354] [8 -.354]z","keep":true,"fade":"e","sq":true};

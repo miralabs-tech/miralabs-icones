@@ -1,1 +1,0 @@
-export default {"name":"tablecells","tags":["tableau","grille","cellules","feuille de calcul"],"e":"M3.5 19.5V4.5H15.5A5 5 0 0 1 20.5 9.5V19.5z","c":"M3.5 9.5H20.5M3.5 14.5H20.5M9 4.5V19.5M15 4.5V19.5","sq":true};

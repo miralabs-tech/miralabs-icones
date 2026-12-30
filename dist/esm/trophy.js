@@ -1,1 +1,0 @@
-export default {"name":"trophy","tags":["trophée","victoire","récompense","classement","succès","achievement"],"e":"M7.5 3.5H16.5V9A4.5 4.5 0 0 1 7.5 9zM8.5 20.5V17H15.5V20.5z","p":"M7.57 5.5H4.25V7A3.25 3.25 0 0 0 7.5 10.25H7.75M16.43 5.5H19.75V7A3.25 3.25 0 0 1 16.5 10.25H16.25M12 13.43V17.07M6.5 20.5H17.5","cut":false,"sq":true};

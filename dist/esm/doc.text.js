@@ -1,1 +1,0 @@
-export default {"name":"doc.text","tags":["document","fichier","page","texte","note"],"e":"M5 21V3H14A5 5 0 0 1 19 8V21z","c":"M14 3V8H19","co":"M8.5 [13 .5]L15.5 [13 .5]L15.5 [13 -.5]L8.5 [13 -.5]zM8.5 [16.5 .5]L[13 -.32] [16.5 .5]L[13 .32] [16.5 -.5]L8.5 [16.5 -.5]z","sq":true};

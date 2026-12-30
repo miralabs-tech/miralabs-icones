@@ -1,1 +1,0 @@
-export default {"name":"mappin.and.ellipse","tags":["lieu","position actuelle","destination"],"e":"M12 16.5L7.9 10.61A5 5 0 1 1 16.1 10.61z","c":"M10 7.75a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z","p":"M6.5 17.2A8.25 2.75 0 1 0 17.5 17.2","cut":false,"fade":"p","sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"backpack","tags":["sac à dos","sac","bagage","randonnée","accessoire"],"e":"M5 21V6.5H14A5 5 0 0 1 19 11.5V21z","c":"M5 11.5H19M8.5 14.5H15.5V18H8.5z","p":"M9.5 6.57V3.5H12.5A2 2 0 0 1 14.5 5.5V6.6","cut":false,"sq":true};

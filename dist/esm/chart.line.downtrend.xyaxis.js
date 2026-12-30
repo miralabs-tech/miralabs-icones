@@ -1,1 +1,0 @@
-export default {"name":"chart.line.downtrend.xyaxis","tags":["baisse","perte","tendance","cours"],"p":"M7.5 7L11 12 14 9 19 16M14.75 16H19V11.75","po":"M[4 -.5] [4 .32]L[4 -.5] [20 .5]L20 [20 .5]L20 [20 -.5]L[4 .5] [20 -.5]L[4 .5] [4 -.32]z","sq":true};

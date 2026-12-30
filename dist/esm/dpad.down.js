@@ -1,1 +1,0 @@
-export default {"name":"dpad.down","tags":["d-pad bas","direction bas","appuyé"],"e":"M9 3H15V9H21V15H15V21H9V15H3V9H9z","f":"M9 [15 -.5]H15V21H9z","h":"M12 [18.9 .2]L[11.1 -.25] [17.4 -.2]L[12.9 .25] [17.4 -.2]z","sq":true};

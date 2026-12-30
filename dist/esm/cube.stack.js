@@ -1,1 +1,0 @@
-export default {"name":"cube.stack","tags":["docker","conteneurs","pile","empiler","infrastructure"],"e":"M9 9.5V4.5H13A2 2 0 0 1 15 6.5V9.5H18V14.5H21V19.5H3V14.5H6V9.5z","c":"M12 9.5V14.5M9 14.5V19.5M15 14.5V19.5","co":"M5.93 [9.5 .5]L18.07 [9.5 .5]L18.07 [9.5 -.5]L5.93 [9.5 -.5]zM2.93 [14.5 .5]L21.07 [14.5 .5]L21.07 [14.5 -.5]L2.93 [14.5 -.5]z","sq":true};

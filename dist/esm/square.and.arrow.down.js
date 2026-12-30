@@ -1,1 +1,0 @@
-export default {"name":"square.and.arrow.down","tags":["importer","enregistrer dans","télécharger"],"e":"M8.5 10H5V21H19V13.5A3.5 3.5 0 0 0 15.5 10","po":"M[12 -.5] [3.5 .32]L[12 -.5] 16L[12 .5] 16L[12 .5] [3.5 -.32]zM[8.5 -.354] [12.5 .354]L12 [16 .707]L[15.5 .354] [12.5 .354]L[15.5 -.354] [12.5 -.354]L12 [16 -.707]L[8.5 .354] [12.5 -.354]z","keep":true,"fade":"e","sq":true};

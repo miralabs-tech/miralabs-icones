@@ -1,1 +1,0 @@
-export default {"name":"text.aligncenter","tags":["centrer","paragraphe","alignement"],"p":"M3.5 6H20.5M6.5 10H17.5M3.5 14H20.5","po":"M6.5 [18 .5]L[16.5 -.32] [18 .5]L[16.5 .32] [18 -.5]L6.5 [18 -.5]z","sq":true};

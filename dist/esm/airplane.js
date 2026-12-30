@@ -1,1 +1,0 @@
-export default {"name":"airplane","tags":["mode avion","voyage","vol"],"p":"M10.5 9V4.5A1.5 1.5 0 0 1 13.5 4.5V9L21 13.5V16L13.5 13.5V17.5L15.5 19V21L12 20 8.5 21V19L10.5 17.5V13.5L3 16V13.5z","pf":"=","sq":true};

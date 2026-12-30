@@ -1,1 +1,0 @@
-export default {"name":"gamecontroller.split","tags":["manette","switch","nintendo","joy-con","console portable","écran"],"e":"M5.5 6.5h13a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h-13a3 3 0 0 1 -3 -3v-5a3 3 0 0 1 3 -3z","c":"M8 6.5v11M16 6.5v11M5.25 10h.01M5.25 14h.01M18.75 10h.01M18.75 14h.01"};

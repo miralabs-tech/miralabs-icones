@@ -1,1 +1,0 @@
-export default {"name":"megaphone","tags":["annonce","promotion","haut-parleur","campagne"],"e":"M3.5 8.5H8L17 4V20L8 15.5H3.5z","p":"M8 15.43V20.5H11.5V17.18M19.5 9A4.5 4.5 0 0 1 19.5 15","cut":false,"fade":"p","sq":true};

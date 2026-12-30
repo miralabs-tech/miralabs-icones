@@ -1,1 +1,0 @@
-export default {"name":"square.3.layers.3d","tags":["calques","couches","empiler","niveaux"],"e":"M4 8.5L12 4 20 8.5 12 13z","p":"M4 12.5L12 17 20 12.5M4 16.5L12 21 20 16.5","cut":false,"fade":"p","sq":true};

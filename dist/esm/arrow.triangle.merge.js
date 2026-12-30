@@ -1,1 +1,0 @@
-export default {"name":"arrow.triangle.merge","tags":["git","fusionner","merge","version"],"e":"M3.5 4.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM15.5 4.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM9.5 19.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z","p":"M6 6.93V9.5A4 4 0 0 0 10 13.5H14A4 4 0 0 0 18 9.5V6.93M12 13.5V17.07","cut":false,"sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"doc.on.doc","tags":["copier","dupliquer","presse-papiers","clipboard"],"e":"M9.5 21V8.5H16.5A3.5 3.5 0 0 1 20 12V21z","p":"M9.5 17H4V4H11.5A3.5 3.5 0 0 1 15 7.5V8.5","pf":"M9.5 17H4V4H11.5A3.5 3.5 0 0 1 15 7.5V8.5H9.5z","fade":"p","sq":true};

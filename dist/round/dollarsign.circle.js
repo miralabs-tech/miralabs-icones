@@ -1,1 +1,0 @@
-export default {"name":"dollarsign.circle","tags":["dollar","prix","monnaie","coût"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","p":"M12 6v12M14.7 9.25A2.25 2.25 0 0 0 12.45 7.5h-.9a2.25 2.25 0 0 0 0 4.5h.9a2.25 2.25 0 0 1 0 4.5h-.9A2.25 2.25 0 0 1 9.3 14.75"};

@@ -1,1 +1,0 @@
-export default {"name":"eye.slash","tags":["masquer","invisible","caché","mot de passe"],"e":"M2.5 12A10.75 10.75 0 0 1 21.5 12A10.75 10.75 0 0 1 2.5 12z","p":"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM3.5 3.5L20.5 20.5","keep":true,"sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"music.note.circle","tags":["spotify","musique","lecture","playlist","audio"],"e":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","c":"M10.5 15V8l5-1v6.5M8.7 15a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0zM9.6 15h.01M13.7 13.5a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0zM14.6 13.5h.01"};

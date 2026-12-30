@@ -1,1 +1,0 @@
-export default {"name":"rectangle.portrait.and.arrow.left","tags":["connexion","se connecter","entrer","login"],"rtl":true,"p":"M14 17V20.5H4V3.5H10.5A3.5 3.5 0 0 1 14 7","po":"M[20 .32] [12 -.5]L8.5 [12 -.5]L8.5 [12 .5]L[20 -.32] [12 .5]zM[12 -.354] [8.5 -.354]L[8.5 -.707] 12L[12 -.354] [15.5 .354]L[12 .354] [15.5 -.354]L[8.5 .707] 12L[12 .354] [8.5 .354]z","sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"car","tags":["voiture","trajet","transport","route"],"e":"M4 17V10.5L6 5H15.9A3 3 0 0 1 18.72 6.97L20 10.5V17z","c":"M4 10.5H20M7 13.75H9M15 13.75H17","p":"M6.5 16.93V20M17.5 16.93V20","cut":false,"sq":true};

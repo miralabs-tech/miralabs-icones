@@ -1,1 +1,0 @@
-export default {"name":"cloud.moon","tags":["nuit nuageuse","nuage et lune","météo"],"e":"M6.5 20.5h9a3.5 3.5 0 0 0 .6-6.95A5.25 5.25 0 0 0 6.1 13 3.8 3.8 0 0 0 6.5 20.5z","p":"M13.39 7.43A4 4 0 0 1 15.73 2.92A4 4 0 0 0 20.98 8.17A4 4 0 0 1 17.3 10.6","cut":false,"fade":"p"};

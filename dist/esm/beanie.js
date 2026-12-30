@@ -1,1 +1,0 @@
-export default {"name":"beanie","tags":["bonnet","pompon","hiver","couvre-chef","tenue"],"e":"M5 15.5V12A7 7 0 0 1 19 12V15.5zM4 15.5H20V20H4z","c":"M4 15.5H20M8 15.5V20M12 15.5V20M16 15.5V20","f":"M10.25 3.75a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0z","sq":true};

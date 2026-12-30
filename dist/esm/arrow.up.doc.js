@@ -1,1 +1,0 @@
-export default {"name":"arrow.up.doc","tags":["envoyer un fichier","importer un document","téléverser","upload"],"e":"M5 21V3H14A5 5 0 0 1 19 8V21z","c":"M14 3V8H19","co":"M[12 .5] [17.5 -.32]L[12 .5] 10.5L[12 -.5] 10.5L[12 -.5] [17.5 .32]zM[9 .354] [13.5 .354]L12 [10.5 .707]L[15 -.354] [13.5 .354]L[15 .354] [13.5 -.354]L12 [10.5 -.707]L[9 -.354] [13.5 -.354]z","sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"rifle.kar98k","tags":["kar98k","mauser","fusil à verrou","arme"],"e":"M2.5 10L8 9H18V12H9L2.5 15z","p":"M17.93 10H22M12.5 11.93L13.25 13.5","f":"M12.35 14.75a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z","cut":false,"sq":true};

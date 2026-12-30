@@ -1,1 +1,0 @@
-export default {"name":"flame","tags":["feu","tendance","populaire","chaud","flamme"],"p":"M5.5 14.5A11.05 11.05 0 0 1 8 7.5L10.25 10 13.25 3.25A14.68 14.68 0 0 1 18.5 14.5A6.5 6.5 0 0 1 12 21A6.5 6.5 0 0 1 5.5 14.5z","pf":"=","sq":true};

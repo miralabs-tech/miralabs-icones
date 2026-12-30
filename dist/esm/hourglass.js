@@ -1,1 +1,0 @@
-export default {"name":"hourglass","tags":["sablier","attente","chargement","délai"],"e":"M7.5 3.5H16.5V7L12 12 7.5 7zM7.5 20.5H16.5V17L12 12 7.5 17z","p":"M6 3.5H18M6 20.5H18","cut":false,"sq":true};

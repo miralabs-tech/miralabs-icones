@@ -1,1 +1,0 @@
-export default {"name":"sunglasses","tags":["lunettes de soleil","solaires","lunettes","accessoire"],"f":"M3.5 8.5H10.5V12A3.5 3.5 0 0 1 3.5 12zM13.5 8.5H20.5V12A3.5 3.5 0 0 1 13.5 12z","p":"M2.5 8.5H21.5","sq":true};

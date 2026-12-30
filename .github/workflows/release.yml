@@ -41,6 +41,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run codegen:check
       - run: bun run build:check
+      - run: bun run build
       - run: bun run typecheck
       - run: bun run typecheck:dist
       - run: bun test
@@ -71,7 +72,7 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      # dist/ is committed and checked by verify, so the tarball needs no build.
+      # `prepack` builds dist/, which git does not hold.
       - name: Publish to npm
         run: npm publish --access public --loglevel verbose
 

@@ -1,1 +1,0 @@
-export default {"name":"person.wave.2","tags":["présentation","bienvenue","saluer","onboarding"],"e":"M6 7.5a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM2.5 20.5A7.5 7.5 0 0 1 17.5 20.5z","p":"M16.32 4.96A7.5 7.5 0 0 1 16.32 13.04M19.27 3.07A11 11 0 0 1 19.27 14.93","cut":false,"fade":"p","sq":true};

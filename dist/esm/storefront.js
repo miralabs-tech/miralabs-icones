@@ -1,1 +1,0 @@
-export default {"name":"storefront","tags":["boutique","magasin","commerce","vitrine"],"e":"M4 9.87V20.5H20V9.87","p":"M16.5 8A2.25 2.25 0 0 0 21 8V7L19 3.5H5L3 7V8A2.25 2.25 0 0 0 7.5 8M7.5 8A2.25 2.25 0 0 0 12 8M12 8A2.25 2.25 0 0 0 16.5 8","c":"M9.75 20.5V14H12.25A2 2 0 0 1 14.25 16V20.5","cut":false,"fade":"e","sq":true};

@@ -1,1 +1,0 @@
-export default {"name":"zl.rectangle.roundedtop","tags":["ZL","gâchette","switch","manette"],"e":"M4 18.5h16V10a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5z","c":"M6.75 8.75H10.75L6.75 14.75H10.75M13.25 8.75V14.75H17.25"};

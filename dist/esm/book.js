@@ -1,1 +1,0 @@
-export default {"name":"book","tags":["livre","documentation","lecture","guide","manuel","docs"],"e":"M12 7.5V19.5H3.5V4.5H9A3 3 0 0 1 12 7.5zM12 7.5V19.5H20.5V4.5H15A3 3 0 0 0 12 7.5z","h":"M[12 -.5] 4V20H[12 .5]V4z","sq":true};
