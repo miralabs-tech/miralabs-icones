@@ -1,4 +1,4 @@
-/* mira_symbols_data.h — GÉNÉRÉ par scripts/build.ts depuis src/data.ts (0.8.0). Ne pas éditer. */
+/* mira_symbols_data.h — GÉNÉRÉ par scripts/build.ts depuis src/data.ts (0.8.1). Ne pas éditer. */
 #ifndef MIRA_SYMBOLS_DATA_H
 #define MIRA_SYMBOLS_DATA_H
 

@@ -4,6 +4,8 @@ All notable changes to `@miralabs-tech/icones`. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-30
+
 ### Fixed
 
 - The letters and figures are the ones of Mira Sans, with its heights and its proportions: in a label they share one head and one foot at every weight, and the label sits in the middle of its frame. It concerns the buttons and triggers of the controllers, `2g` to `5g`, `lte`, `edge`, `list.number`, `bold`, `underline`, `strikethrough`, `character`, `textformat`, `textformat.size`, `dollarsign.circle` and `bitcoinsign.circle`.
@@ -120,7 +122,8 @@ The set grows from 359 to 436 symbols and from 22 to 25 collections; existing na
 
 - First public release under the `@miralabs-tech` scope: layered source on a 24 grid, six weights, outline and fill, mono and hierarchical tones; web renderer, `<mira-symbol>` web component, sprites, font, JSON data, framework adapters and the C99 native engine.
 
-[Unreleased]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/miralabs-tech/miralabs-icones/compare/v0.6.1...v0.7.0
